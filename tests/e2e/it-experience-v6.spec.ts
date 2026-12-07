@@ -13,6 +13,12 @@ for (const { locale, data, disk, dates } of cases) {
   test(`IT career content and systems CV: ${locale}`, async ({ page, request }) => {
     const roles = data.experience.roles;
     expect(roles.find(r => r.id === "deinta-2013")?.period).toBe(dates);
+    for (const id of ["deinta-2013", "vodafone-2010"]) {
+      const highlights = roles.find(r => r.id === id)?.highlights.join(" ") ?? "";
+      for (const term of ["IP", "DVR/NVR", "RJ45", "RJ11", "USB"]) expect(highlights).toContain(term);
+      const patterns = { de: /Videoüberwachung.*Tor.*Schranken.*sprech/i, en: /video surveillance.*gate.*barrier.*intercom/i, es: /videovigilancia.*portones.*barreras.*interfonos/i };
+      expect(highlights).toMatch(patterns[locale]);
+    }
     expect(roles.find(r => r.id === "nsc-2017")?.highlights.join(" ")).toMatch(disk);
     const integration = roles.find(r => r.id === "servo-carejob-2023");
     expect(integration?.company).toBe("");
