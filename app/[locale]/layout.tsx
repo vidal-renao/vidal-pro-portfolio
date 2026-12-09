@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { GeistSans } from "geist/font/sans";
 import { routing } from "@/i18n/routing";
@@ -68,7 +68,7 @@ export function generateStaticParams() {
 }
 
 /** One consistent identity graph; avoid asserting an unverified registered local business. */
-function structuredData(locale: string) {
+function structuredData(locale: string, degreeNames: string[]) {
   const pageUrl = `${BASE_URL}/${locale}`;
   return {
     "@context": "https://schema.org",
@@ -87,6 +87,16 @@ function structuredData(locale: string) {
         knowsLanguage: ["de", "en", "es"],
         workLocation: [{ "@type": "Country", name: "Switzerland" }, { "@type": "Country", name: "Liechtenstein" }],
         sameAs: [SITE.linkedin, SITE.github],
+        hasCredential: degreeNames.map((name) => ({
+          "@type": "EducationalOccupationalCredential", name, credentialCategory: "degree",
+        })),
+        makesOffer: [
+          "IT Systems Administration & Cloud Infrastructure (Microsoft 365, Entra ID, Windows Server)",
+          "Full-Stack Web Engineering & AI Automation for Businesses",
+        ].map((name) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name, areaServed: ["Switzerland", "Liechtenstein"] },
+        })),
       },
       {
         "@type": "ProfilePage", "@id": `${pageUrl}#webpage`,
@@ -108,11 +118,14 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   // Static rendering per locale: copy is resolved on the server; client components get plain props.
   setRequestLocale(locale);
+  const education = await getTranslations({ locale, namespace: "cvSystems" });
+  // Only the verified ASIR and DAI degrees; continuing training is excluded.
+  const degreeNames = [education("education.0.title"), education("education.1.title")];
 
   return (
     <html lang={locale} className={GeistSans.variable}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale)).replace(/</g, "\\u003c") }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale, degreeNames)).replace(/</g, "\\u003c") }} />
         {children}
       </body>
     </html>
