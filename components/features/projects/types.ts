@@ -3,6 +3,7 @@ import type { ProjectCategory, ProjectStatus } from "@/content/projects";
 /** A project with its copy resolved for the current locale (serialisable for the client explorer). */
 export interface LocalizedProject {
   slug: string;
+  detailUrl: string;
   title: string;
   summary: string;
   highlights: string[];

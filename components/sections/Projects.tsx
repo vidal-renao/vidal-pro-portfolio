@@ -12,6 +12,7 @@ export async function Projects({ locale }: { locale: string }) {
   ]);
   const projects: LocalizedProject[] = PROJECTS.map((p) => ({
     ...p,
+    detailUrl: `/${locale}/projects/${p.slug}`,
     url: p.slug === "jobpilot-ai" ? `${p.url}?lang=${locale}` : p.url,
     featured: Boolean(p.featured),
     bridge: Boolean(p.bridge),

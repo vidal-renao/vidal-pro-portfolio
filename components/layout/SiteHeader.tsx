@@ -8,6 +8,10 @@ import { Flag } from "@/components/ui/Flag";
 interface Props {
   locale: string;
   brand: string;
+  /** On detail pages, section links return to the localized home. */
+  sectionBasePath?: string;
+  /** Locale-independent path retained by the language switch. */
+  languagePath?: string;
   sections: { id: string; label: string }[];
   labels: {
     cv: string; menu: string; close: string; language: string;
@@ -21,14 +25,14 @@ const LOCALES = [
   { code: "es", name: "Español" },
 ] as const;
 
-interface LanguageSwitchProps { locale: string; label: string; mobile: boolean; onNavigate?: () => void }
+interface LanguageSwitchProps { locale: string; label: string; mobile: boolean; languagePath: string; onNavigate?: () => void }
 
 /**
  * Language menu. On desktop with a mouse it opens on hover (all languages visible, like the "More" menu),
  * on touch and keyboard it stays a native details toggle. The panel is attached to the trigger by padding,
  * not margin, so the pointer never crosses a gap that would close it.
  */
-function LanguageSwitch({ locale, label, mobile, onNavigate }: LanguageSwitchProps) {
+function LanguageSwitch({ locale, label, mobile, languagePath, onNavigate }: LanguageSwitchProps) {
   const ref = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -74,7 +78,7 @@ function LanguageSwitch({ locale, label, mobile, onNavigate }: LanguageSwitchPro
       <div className={mobile ? "mt-2" : "lang-panel absolute right-0 top-full z-[60] pt-2"}>
         <div role="group" aria-label={label} className="flex gap-1 rounded-2xl border border-line-strong bg-raised p-2 shadow-2xl shadow-black/50">
           {LOCALES.map((l) => (
-            <a key={l.code} href={"/" + l.code} hrefLang={l.code} lang={l.code} title={l.name}
+            <a key={l.code} href={`/${l.code}${languagePath}`} hrefLang={l.code} lang={l.code} title={l.name}
               aria-current={l.code === locale ? "page" : undefined}
               onClick={onNavigate}
               className={"lang-option flex h-12 w-14 items-center justify-center rounded-xl border focus-visible:outline-2 focus-visible:outline-accent " + (l.code === locale ? "border-sw/60 bg-sw/15" : "border-transparent")}>
@@ -91,7 +95,7 @@ const PRIMARY_IDS = new Set(["specializations", "services", "projects", "experie
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** One navigation model for all viewports: primary desktop links, native More, accessible mobile sheet. */
-export function SiteHeader({ locale, brand, sections, labels }: Props) {
+export function SiteHeader({ locale, brand, sections, labels, sectionBasePath = "", languagePath = "" }: Props) {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -187,7 +191,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
   }, []);
 
   const languageSwitch = (mobile = false) => (
-    <LanguageSwitch locale={locale} label={labels.language} mobile={mobile} onNavigate={mobile ? () => setOpen(false) : undefined} />
+    <LanguageSwitch locale={locale} label={labels.language} mobile={mobile} languagePath={languagePath} onNavigate={mobile ? () => setOpen(false) : undefined} />
   );
 
   return (
@@ -197,7 +201,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
       </a>
       <header data-enterprise-header className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-200 ${scrolled || open ? "border-line-strong bg-bg/95 shadow-lg shadow-black/10" : "border-line bg-bg/95"}`}>
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 xl:px-8">
-          <a data-site-brand href="#top" aria-label={`VIDAL ECOSYSTEM — ${brand}`} className="group flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1.5 text-ink transition-colors hover:bg-white/[0.035]">
+          <a data-site-brand href={`${sectionBasePath}#top`} aria-label={`VIDAL ECOSYSTEM — ${brand}`} className="group flex shrink-0 items-center gap-2.5 rounded-xl px-1 py-1.5 text-ink transition-colors hover:bg-white/[0.035]">
             <BrandMark className="h-10 w-11 shrink-0" />
             <span className="flex flex-col leading-tight">
               <strong className="text-sm tracking-[0.14em] sm:text-base">VIDAL</strong>{" "}
@@ -207,7 +211,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
 
           <nav data-header-primary aria-label="Main" className="hidden items-center gap-0.5 rounded-2xl border border-line bg-white/[0.025] p-1 xl:flex">
             {primary.map((s) => (
-              <a key={s.id} href={`#${s.id}`} aria-current={active === s.id ? "location" : undefined}
+              <a key={s.id} href={`${sectionBasePath}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
                 className={`relative nav-link inline-flex min-h-10 items-center rounded-xl px-3 py-2 text-[13px] font-medium transition-[background-color,color,box-shadow] duration-200 ${active === s.id ? "bg-accent/10 text-accent shadow-[inset_0_0_0_1px_rgba(91,141,184,0.18)]" : "text-muted hover:bg-white/[0.06] hover:text-ink"}`}>
                 {s.label}
               </a>
@@ -228,7 +232,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
               <div className="absolute right-0 top-full min-w-56 pt-2">
                 <div className="rounded-2xl border border-line-strong bg-raised/95 p-2 shadow-2xl shadow-black/35 backdrop-blur-xl">
                 {secondary.map((s) => (
-                  <a key={s.id} href={`#${s.id}`}
+                  <a key={s.id} href={`${sectionBasePath}#${s.id}`}
                     onClick={() => { if (moreRef.current) moreRef.current.open = false; }}
                     className="block min-h-11 rounded-xl px-4 py-3 text-sm text-muted transition-colors hover:bg-white/[0.06] hover:text-ink">
                     {s.label}
@@ -241,10 +245,10 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
 
           <div className="flex items-center gap-2">
             <div className="hidden sm:block">{languageSwitch()}</div>
-            <a href="#cv" className="hidden min-h-10 items-center gap-1.5 rounded-xl border border-line-strong px-3 text-xs font-semibold text-ink transition-colors hover:bg-white/[0.06] xl:inline-flex">
+            <a href={`${sectionBasePath}#cv`} className="hidden min-h-10 items-center gap-1.5 rounded-xl border border-line-strong px-3 text-xs font-semibold text-ink transition-colors hover:bg-white/[0.06] xl:inline-flex">
               <Download size={15} />{labels.cv}
             </a>
-            <a href="#contact" className="cta-sw hidden min-h-11 items-center rounded-xl px-4 text-sm font-semibold text-white xl:inline-flex">
+            <a href={`${sectionBasePath}#contact`} className="cta-sw hidden min-h-11 items-center rounded-xl px-4 text-sm font-semibold text-white xl:inline-flex">
               {labels.contact}
             </a>
             <button data-mobile-menu-trigger ref={menuTriggerRef} type="button" onClick={() => setOpen((value) => !value)}
@@ -273,7 +277,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
           <nav aria-label="Mobile" className="space-y-5">
             <div data-mobile-primary className="grid gap-1">
               {primary.map((s, i) => (
-                <a key={s.id} href={"#" + s.id} aria-current={active === s.id ? "location" : undefined}
+                <a key={s.id} href={`${sectionBasePath}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
                   onClick={() => setOpen(false)}
                   className={"group flex min-h-12 items-center gap-3 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors " + (active === s.id ? "border-accent/30 bg-accent/10 text-accent" : "border-transparent text-ink hover:border-line hover:bg-white/[0.04]")}>
                   <span aria-hidden="true" className="w-6 shrink-0 font-mono text-[11px] text-dim">{"0" + (i + 1)}</span>
@@ -286,7 +290,7 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
               <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-dim">{labels.more}</p>
               <div data-mobile-secondary className="grid gap-1">
                 {secondary.map((s) => (
-                  <a key={s.id} href={"#" + s.id} aria-current={active === s.id ? "location" : undefined}
+                  <a key={s.id} href={`${sectionBasePath}#${s.id}`} aria-current={active === s.id ? "location" : undefined}
                     onClick={() => setOpen(false)}
                     className={"flex min-h-11 items-center rounded-xl px-3 text-sm transition-colors " + (active === s.id ? "bg-accent/10 font-semibold text-accent" : "text-muted hover:bg-white/[0.04] hover:text-ink")}>
                     {s.label}
@@ -296,8 +300,8 @@ export function SiteHeader({ locale, brand, sections, labels }: Props) {
             </div>
           </nav>
           <div data-mobile-actions className="mt-5 grid gap-2 border-t border-line pt-5">
-            <a href="#contact" onClick={() => setOpen(false)} className="cta-sw flex min-h-12 items-center justify-center rounded-xl px-4 text-base font-semibold text-white">{labels.contact}</a>
-            <a href="#cv" onClick={() => setOpen(false)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-white/[0.06]">
+            <a href={`${sectionBasePath}#contact`} onClick={() => setOpen(false)} className="cta-sw flex min-h-12 items-center justify-center rounded-xl px-4 text-base font-semibold text-white">{labels.contact}</a>
+            <a href={`${sectionBasePath}#cv`} onClick={() => setOpen(false)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-line-strong px-4 text-sm font-semibold text-ink hover:bg-white/[0.06]">
               <Download size={16} />{labels.cv}
             </a>
           </div>

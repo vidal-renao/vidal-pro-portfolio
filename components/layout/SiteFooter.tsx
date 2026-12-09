@@ -3,7 +3,7 @@ import { SECTIONS, SITE } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { ArrowUp, GitHub, LinkedIn } from "@/components/ui/icons";
 
-export async function SiteFooter({ locale }: { locale: string }) {
+export async function SiteFooter({ locale, sectionBasePath = "" }: { locale: string; sectionBasePath?: string }) {
   const [ui, nav] = await Promise.all([
     getTranslations({ locale, namespace: "ui.footer" }),
     getTranslations({ locale, namespace: "ui.nav" }),
@@ -13,7 +13,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
       <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr]">
         <div data-footer-brand className="max-w-sm">
-          <a href="#top" className="group inline-flex items-center gap-3 rounded-xl focus-visible:outline-offset-4">
+          <a href={`${sectionBasePath}#top`} className="group inline-flex items-center gap-3 rounded-xl focus-visible:outline-offset-4">
             <BrandMark className="h-11 w-14" />
             <span className="flex flex-col leading-tight">
               <strong className="text-lg tracking-[0.15em] text-ink">VIDAL</strong>{" "}
@@ -27,7 +27,7 @@ export async function SiteFooter({ locale }: { locale: string }) {
           <h2 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-accent">{ui("explore")}</h2>
           <nav aria-label={ui("explore")} className="grid grid-cols-2 gap-x-4 gap-y-1">
             {SECTIONS.map(({ id, key }) => (
-              <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-ink">{nav(key)}</a>
+              <a key={id} href={`${sectionBasePath}#${id}`} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-muted transition-colors hover:bg-white/[0.04] hover:text-ink">{nav(key)}</a>
             ))}
           </nav>
         </div>

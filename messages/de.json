@@ -590,6 +590,23 @@
     ]
   },
   "ui": {
+    "projectDetail": {
+      "home": "Startseite",
+      "breadcrumb": "Brotkrümelnavigation",
+      "caseStudyLabel": "Projektdetails",
+      "highlightsLabel": "Projekt im Detail",
+      "techStackLabel": "Technologien",
+      "sourceCodeLabel": "Öffentliches Repository",
+      "backToProjects": "Zurück zu den Projekten",
+      "discussProjectCta": "Projekt besprechen",
+      "screenshotAlt": "Screenshot von {title}",
+      "open": {
+        "production": "Website besuchen",
+        "demo": "Demo öffnen",
+        "staging": "Staging-Website öffnen",
+        "lab": "Labor-Dokumentation lesen"
+      }
+    },
     "nav": {
       "projects": "Projekte",
       "experience": "Erfahrung",

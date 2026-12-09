@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PROJECTS } from "../../content/projects";
 import en from "../../messages/en.json";
 import de from "../../messages/de.json";
 import es from "../../messages/es.json";
@@ -46,15 +47,21 @@ test.describe("SEO indexability and internationalization", () => {
     });
   }
 
-  test("sitemap publishes only canonical locales and matching x-default alternates", async ({ request }) => {
+  test("sitemap publishes canonical home and project URLs with matching alternates", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
-    for (const locale of locales) {
-      expect(xml).toContain(`<loc>${origin}/${locale}</loc>`);
-      expect(xml).toContain(`hreflang="x-default" href="${origin}/en"`);
+    const entries = xml.match(/<url>[^]*?<\/url>/g) ?? [];
+    expect(entries).toHaveLength(36);
+    for (const suffix of ["", ...PROJECTS.map(({ slug }) => `/projects/${slug}`)]) {
+      for (const locale of locales) {
+        const entry = entries.find((value) => value.includes(`<loc>${origin}/${locale}${suffix}</loc>`));
+        expect(entry).toBeDefined();
+        for (const lang of locales) expect(entry).toContain(`hreflang="${lang}" href="${origin}/${lang}${suffix}"`);
+        expect(entry).toContain(`hreflang="x-default" href="${origin}/en${suffix}"`);
+      }
     }
-    expect((xml.match(/<loc>/g) ?? [])).toHaveLength(locales.length);
+    expect(xml).not.toContain("<lastmod>");
   });
 
   test("robots allows public pages and points to sitemap", async ({ request }) => {
