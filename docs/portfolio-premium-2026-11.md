@@ -1,5 +1,42 @@
 # VE-PORTFOLIO-PREMIUM-001 — Design specification & delivery plan
 
+## VE-PORTFOLIO-SEO-008 — SEO hardening (2026-12-09)
+
+Scope and execution authorized by the owner on 2026-12-09. Branch: `feat/seo-hardening-2026-12`, based on `main` at `1dbcc47`. No publication or production release authorized.
+
+### Audit and specification QA
+- Initial working tree clean; HEAD and the local `origin/main` reference have counts `0 0`. Fetch omitted at the owner's request; remote state was not independently refreshed.
+- Existing robots allowed `/` and blocked only `/api/`; print pages had no explicit robots metadata. The identity graph already included WebSite, Person and localized ProfilePage nodes, canonical URLs and language alternates.
+- All three `cvSystems.education` arrays contain ASIR and DAI, not DAW. CCNA is continuing training and is excluded. Only localized degree names are reused, without personal details or claims of Swiss equivalence.
+- Blocking crawling and declaring noindex are distinct controls: robots restrictions can prevent crawlers from reading noindex. This change does not establish removal of previously indexed URLs or verify search-engine indexing.
+
+### EARS acceptance criteria
+- SEO-008-01: WHEN robots.txt is requested, it SHALL allow `/`, disallow `/api/` and each `routing.locales` print path without wildcards, and retain the SITE.url host and sitemap.
+- SEO-008-02: WHEN either print variant is rendered in EN/DE/ES, it SHALL expose noindex, nofollow and nocache metadata without changing CV markup, styling or variant logic.
+- SEO-008-03: WHEN a localized identity graph renders, Person SHALL retain its existing fields and stable ID and include exactly two degree credentials using the existing localized ASIR/DAI titles.
+- SEO-008-04: WHEN a localized identity graph renders, Person SHALL include exactly two Offer/Service entries for the approved systems/cloud and software/AI services, each serving Switzerland and Liechtenstein.
+- SEO-008-05: The change SHALL preserve dependencies, the career-profile schema v1 and all existing graph IDs.
+
+### Plan and implementation
+Audience: search crawlers and readers of structured profile data. Architecture: existing Next.js metadata routes and server layout, using next-intl translations; no new packages or APIs.
+1. Audit Git, routes, localized education, metadata and existing tests.
+2. Add behavioral E2E assertions before implementation for robots, both CV variants and localized credentials/offers.
+3. Update only robots, print metadata and the Person additions; document the scope.
+4. Run lint, typecheck, build and both SEO suites sequentially; run project-wide E2E and dependency audit as regression gates.
+5. Review the complete diff and record exact verification results and limitations before handoff.
+
+Exclusions: new services, credential claims, HTML/CSS changes, career-profile changes, Search Console operations, push, merge and deployment. Dependencies: installed packages, production build and an available Playwright browser/server. Verification results are recorded in the task handoff; a blocked gate is not a pass.
+
+### Verification evidence (local, 2026-12-09)
+- `npm run lint`, `npm run typecheck`, `npm run build`: exit 0, executed sequentially.
+- `npx playwright test tests/e2e/seo-indexability.spec.ts tests/e2e/seo-dual-audience.spec.ts`: exit 0; 30 passed (1.5m), desktop and mobile, all three locales and both CV variants. Covers SEO-008-01 through SEO-008-04 and graph identity regression.
+- `npm run test:e2e`: exit 0; 280 passed, 58 skipped (9.4m). Includes JobPilot schema v1, CV selection/download, contact and navigation regression checks. Skips follow existing per-device conditions and the separate `ENTERPRISE_VISUAL_EVIDENCE` job.
+- `npm run audit`: exit 0; 0 vulnerabilities in the configured production-dependency audit.
+- Browser runs used the existing `PW_CHROMIUM_PATH` override with installed Chrome at `C:\Program Files\Google\Chrome\Application\chrome.exe`, outside the sandbox socket restriction. No packages or browser binaries were installed. The first unsandboxed attempt without this override ended with 6 passed / 24 failed because the Playwright browser executable was missing; the corrected run above passed.
+- Tests were edited before implementation, but the baseline run was interrupted because sandbox socket permissions blocked localhost; no pre-implementation red result is claimed.
+- `git diff --check`: passed. No changes to package manifests, messages, content or career-profile files (SEO-008-05). Review was performed by the implementing agent, not an independent reviewer.
+- Not performed: remote fetch (explicitly omitted), commit/push, Vercel Preview, merge, production deployment, manual real-device visual review or search-engine indexing verification.
+
 Status: Approved scope (2026-11-08). Implementation branch: `feat/portfolio-premium-dual-career`. Production release: **not yet authorized**.
 
 ## Objective and audiences

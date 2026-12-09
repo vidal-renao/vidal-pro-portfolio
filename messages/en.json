@@ -590,6 +590,23 @@
     ]
   },
   "ui": {
+    "projectDetail": {
+      "home": "Home",
+      "breadcrumb": "Breadcrumb",
+      "caseStudyLabel": "Project details",
+      "highlightsLabel": "Project highlights",
+      "techStackLabel": "Technology stack",
+      "sourceCodeLabel": "Public repository",
+      "backToProjects": "Back to projects",
+      "discussProjectCta": "Discuss a project",
+      "screenshotAlt": "Screenshot of {title}",
+      "open": {
+        "production": "Visit live site",
+        "demo": "Open demo",
+        "staging": "Open staging site",
+        "lab": "Read lab documentation"
+      }
+    },
     "nav": {
       "projects": "Projects",
       "experience": "Experience",

@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import PrintTrigger from "@/components/ui/PrintTrigger";
 import { EMAIL_ADDRESSES, resolveEmailVariant } from "@/lib/cv/emailVariants";
 import { loadCvProjects } from "@/lib/cv/cvProjects";
 import { cvLocation, otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole, type CvVariant } from "@/lib/cv/profileContent";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false, nocache: true },
+};
 
 export default async function PrintPage({
   params,

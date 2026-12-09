@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, CheckCircle, GitHub, Lock } from "@/components/ui/icons";
 import type { ExplorerLabels, LocalizedProject } from "./types";
 
@@ -51,7 +52,9 @@ export function ProjectCard({ project: p, labels, onStack, priority = false, cla
           {p.bridge && <span data-project-bridge className="rounded-full border border-teal-300/30 bg-teal-300/[0.06] px-2.5 py-0.5 text-xs font-medium text-teal-200">{labels.bridge}</span>}
           <span className="text-sm text-muted">{p.categories.map((c) => labels.category[c]).join(" · ")}</span>
         </div>
-        <h3 className="text-2xl font-bold tracking-tight text-ink">{p.title}</h3>
+        <h3 className="text-2xl font-bold tracking-tight text-ink">
+          <Link href={p.detailUrl} className="underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent">{p.title}</Link>
+        </h3>
         <p className="mt-3 text-base leading-relaxed text-muted">{p.summary}</p>
         {/* Desktop: all facts visible. Phones: first fact + the rest on demand, so the section stays short. */}
         <ul className="mt-5 hidden flex-col gap-3 sm:flex">

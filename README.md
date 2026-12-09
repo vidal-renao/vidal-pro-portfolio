@@ -77,6 +77,7 @@ The e2e suite checks that every project has a safe outbound link and every certi
 | Route | Purpose |
 |---|---|
 | `/es` · `/de` · `/en` | Portfolio |
+| `/[locale]/projects/[slug]` | Localized project details, metadata and structured data from existing project content |
 | `/[locale]/print?variant=..&email=..` | Printable CV |
 | `/api/download?format=word&locale=..&email=..` | CV `.docx` |
 | `/[locale]/opengraph-image` · `/[locale]/twitter-image` | 1200×630 share card per locale, prerendered from the messages |
@@ -84,6 +85,14 @@ The e2e suite checks that every project has a safe outbound link and every certi
 | `POST /api/contact` | Contact form; returns 503 if SMTP is not configured (form shows the e-mail fallback) |
 
 Legacy `/[locale]/consultation`, `/brand` and `/labs/*` redirect (308) to `/[locale]#contact`.
+
+Project detail pages reuse `content/projects.ts` and `projects.items` translations. The sitemap includes
+the three homepages and all 33 localized project pages, with language alternates and no fabricated
+modification dates. Project titles link to details while existing external links and filters remain available.
+Details retain all source highlights and use CreativeWork for the documented lab and client projects,
+SoftwareApplication for the other projects. Shared header/footer section links return to the localized
+homepage; language switching retains the project slug. See
+[`docs/project-detail-seo-2026-12.md`](docs/project-detail-seo-2026-12.md) for scope and validation.
 
 ## Environment variables
 

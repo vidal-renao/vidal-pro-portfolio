@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/content/site";
+import { routing } from "@/i18n/routing";
 
 const BASE_URL = SITE.url;
 
@@ -9,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", ...routing.locales.map((locale) => `/${locale}/print`)],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
