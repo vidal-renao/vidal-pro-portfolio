@@ -7,11 +7,17 @@ import { CvGenerator } from "@/components/features/cv/CvGenerator";
 import { parseCvOptions } from "@/lib/cv/options";
 import { routing } from "@/i18n/routing";
 
-// Not indexed and not linked from the navigation until Word parity ships (PR C).
-export const metadata: Metadata = {
-  title: "CV",
-  robots: { index: false, follow: false },
+const TITLES: Record<string, string> = {
+  en: "CV generator | Vidal Reñao",
+  de: "Lebenslauf-Generator | Vidal Reñao",
+  es: "Generador de CV | Vidal Reñao",
 };
+
+// A configurable tool page: not indexed (every option combination would be a near-duplicate); reached from the contact section.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return { title: TITLES[locale] ?? TITLES.en, robots: { index: false, follow: true } };
+}
 
 type Query = Record<string, string | undefined>;
 

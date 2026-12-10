@@ -2,6 +2,18 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/cv-generator-word (PR C, SPEC-CV-GEN-001)
+
+### Añadido
+- Word con paridad: mismas plantillas (ATS, Modern con barra lateral real, Executive), paletas, color propio, perfil General y foto (circular/rectangular/enmarcada) que el PDF; datos desde `cvView.ts`.
+- `/api/download` acepta `variant`, `template`, `palette`, `accent`, `photo`, `shape`, `email`, `locale` (validados con Zod).
+- Botón Word en `/cv`; enlace «Personalizar» en la caja de descarga de Contacto.
+- Pruebas: `tests/unit/cv-docx.spec.ts` (9), E2E de descarga Word, `docs/adr/0006-cv-generator.md`, `docs/qa/cv-generator-validation.md`.
+
+### Cambiado
+- Los enlaces Word de Contacto fijan `template=executive&palette=petrol` (como el PDF).
+- `/cv`: título localizado, `noindex, follow`.
+
 ## [Unreleased] — feat/cv-generator-ui (PR B, SPEC-CV-GEN-001)
 
 ### Añadido

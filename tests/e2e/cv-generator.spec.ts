@@ -36,6 +36,22 @@ test.describe("CV generator (PR B)", () => {
     });
   }
 
+  test("word download follows the chosen profile, template and palette", async ({ request }) => {
+    for (const [variant, suffix] of [["general", "_General"], ["systems", "_Systems"], ["fullstack", ""]]) {
+      const res = await request.get(`/api/download?format=word&locale=en&variant=${variant}&template=modern&palette=forest&photo=1&shape=circle`);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-disposition"]).toContain(`Vidal_Renao_CV_EN${suffix}.docx`);
+      const body = await res.body();
+      expect(body.subarray(0, 2).toString()).toBe("PK");
+      expect(body.length).toBeGreaterThan(20_000);
+    }
+  });
+
+  test("word download ignores invalid options and rejects unknown languages", async ({ request }) => {
+    expect((await request.get("/api/download?format=word&locale=en&template=nope&palette=x&accent=red&shape=%3C")).status()).toBe(200);
+    expect((await request.get("/api/download?format=word&locale=fr")).status()).toBe(400);
+  });
+
   test("/cv is not indexable and shows the preview", async ({ page }) => {
     await page.goto("/de/cv");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);

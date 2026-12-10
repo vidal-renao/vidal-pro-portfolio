@@ -34,7 +34,7 @@ Unknown: cómo se ve hoy el CV impreso en cada variante en 2 páginas reales (se
 - D-14 **Datos de contacto del CV:** email elegido (Outlook/GMX), teléfono, ubicación (la actual; configurable en un único punto de datos porque cambiará) y permiso de trabajo/disponibilidad (la frase se verifica antes de reutilizarla).
 - D-15 **Idioma de descarga:** selector visible en el generador (ES/DE/EN), con el idioma del sitio marcado como valor inicial editable e independiente después.
 - D-17 **Permiso:** «EU citizen | Permit B» (sin plazo, para no quedar desfasado). **Carnet:** «Permiso de conducir Cat. B» se muestra siempre. **Teléfono vigente** confirmado; los datos de contacto (teléfono, ubicación, permiso, enlaces) se centralizan en un único módulo (hoy el teléfono está duplicado en `print/page.tsx` y `buildCvDocx.ts`).
-- D-16 **Proyectos:** 3–4 proyectos clave por perfil (en General, mezcla de ambos).
+- D-16 **Proyectos:** Sistemas = M365 Lab + HelpDesk AI; Fullstack = 5 proyectos de IA/SaaS; General = unión agrupada «Sistemas» / «IA y automatización» (6), en una línea cada uno para caber en 2 páginas. General se condensa: 4 puestos clave con viñetas seleccionadas, 4+4 competencias, 7 filas de conocimientos.
 - D-11 **Contacto:** se mantiene la elección de email (Outlook / GMX) y se añade un perfil **General** (ver FR-13).
 - D-3 **Toda la experiencia visible**: los roles relevantes al perfil primero y con detalle; el resto condensado a 1–2 líneas. Objetivo 2 páginas.
 - D-4 Alemán: «Deutsch B2 · uso diario»; curso ECAP como «Kursbestätigung», nunca «certificado B2». CCNA como formación, no certificación.
@@ -78,7 +78,7 @@ Unknown: cómo se ve hoy el CV impreso en cada variante en 2 páginas reales (se
 - Aceptación: 3 perfiles × 2 emails × 3 idiomas generan CV válidos; el email elegido es el único que aparece; los enlaces son los del portfolio.
 - Límite: el perfil General se ajusta a 2 páginas con la misma regla de condensación (FR-12).
 
-**FR-14 Ubicación y navegación.** El sistema servirá el generador en `/[locale]/cv` (ES/DE/EN), con enlace «CV» en la navegación y un acceso directo desde la página de contacto; los parámetros de la URL (perfil, plantilla, color, foto, idioma, email) permitirán compartir la configuración.
+**FR-14 Ubicación y navegación.** El sistema servirá el generador en `/[locale]/cv` (ES/DE/EN), con un acceso directo desde la caja de descarga de CV de la página de contacto (sin enlace nuevo en la cabecera: los botones «Descargar CV» existentes siguen apuntando a esa caja) y `noindex` por ser una herramienta con infinitas combinaciones; los parámetros de la URL (perfil, plantilla, color, foto, idioma, email) permitirán compartir la configuración.
 - Aceptación: la página funciona sin JavaScript para la descarga básica (enlaces a PDF/Word); `sitemap`, `hreflang` y metadatos se actualizan; no se rompe `/print` ni las URLs actuales.
 
 **FR-10 Idioma.** El sistema ofrecerá un selector de idioma de descarga (ES/DE/EN) siempre visible y generará el CV completo en el idioma elegido, con la terminología propia de cada uno. La vista previa y ambas descargas usan ese mismo idioma.
