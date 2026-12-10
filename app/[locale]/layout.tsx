@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { GeistSans } from "geist/font/sans";
+import { geistSans } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/content/site";
 import "@/app/globals.css";
@@ -123,7 +123,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const degreeNames = [education("education.0.title"), education("education.1.title")];
 
   return (
-    <html lang={locale} className={GeistSans.variable}>
+    <html lang={locale} className={geistSans.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale, degreeNames)).replace(/</g, "\\u003c") }} />
         {children}

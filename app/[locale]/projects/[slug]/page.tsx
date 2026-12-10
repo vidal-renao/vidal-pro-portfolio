@@ -4,7 +4,7 @@ import Link from "next/link";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { PROJECTS } from "@/content/projects";
+import { PROJECTS, isCreativeWork } from "@/content/projects";
 import { SITE, SECTIONS } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const home = `/${locale}`;
   const path = `/projects/${project.slug}`;
   const canonical = `${SITE.url}${home}${path}`;
-  const creativeWork = project.status === "lab" || project.categories.includes("client");
+  const creativeWork = isCreativeWork(project);
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -134,7 +134,7 @@ export default async function ProjectDetailPage({ params }: Props) {
             </header>
             {project.image && (
               <div className="relative mt-10 aspect-video overflow-hidden rounded-2xl border border-line-strong bg-raised">
-                <Image src={project.image} alt={ui("screenshotAlt", { title })} fill priority sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover object-top" />
+                <Image src={project.image} alt={ui("screenshotAlt", { title })} fill priority fetchPriority="high" sizes="(max-width: 1200px) 100vw, 1152px" className="object-cover object-top" />
               </div>
             )}
             <div className="grid gap-10 py-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-16">
