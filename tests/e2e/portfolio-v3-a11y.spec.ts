@@ -33,6 +33,7 @@ async function audit(page: Page, testInfo: TestInfo) {
 
 for (const locale of locales) {
   test(`${locale}: home has no serious or critical axe violations`, async ({ page }, testInfo) => {
+    test.setTimeout(60_000); // axe on the full home page is slow when workers compete for CPU
     await page.goto(`/${locale}`);
     await page.waitForLoadState("networkidle");
     await audit(page, testInfo);

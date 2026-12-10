@@ -22,7 +22,7 @@ for (const [locale, copy] of Object.entries(PILLARS)) {
     await expect(page.locator('#skills [data-skill-group="systems"]')).toContainText("Acronis Cyber Protect");
 
     await expect(page.locator("#projects [data-project-bridge]")).toHaveCount(PROJECTS.filter((p) => p.bridge).length);
-    await expect(page.locator("#projects article", { hasText: "Enterprise M365 & Hybrid Identity Lab" })).toHaveCount(1);
+    await expect(page.locator("#projects article", { hasText: "Microsoft 365 & Hybrid Identity Lab" })).toHaveCount(1);
     await expect(page.locator("#projects article", { hasText: "MatchPoint AI" })).toHaveCount(0);
   });
 

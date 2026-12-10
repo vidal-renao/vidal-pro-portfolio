@@ -2,8 +2,9 @@
 # Uso: .\docs\qa\run-tests.ps1 -Filter portfolio-v3-status        (build + esa spec)
 #      .\docs\qa\run-tests.ps1 -Filter portfolio-v3-status -SkipBuild
 #      .\docs\qa\run-tests.ps1 -Filter "a b" -Checks                (varias specs + lint + typecheck)
+#      .\docs\qa\run-tests.ps1 -Filter portfolio -Workers 2       (menos paralelismo si la maquina va justa)
 #      .\docs\qa\run-tests.ps1                                    (suite completa)
-param([string]$Filter = "", [switch]$SkipBuild, [switch]$Checks)
+param([string]$Filter = "", [switch]$SkipBuild, [switch]$Checks, [int]$Workers = 0)
 $ErrorActionPreference = "Continue"
 $root = (Get-Location).Path
 if (-not (Test-Path (Join-Path $root "package.json"))) { Write-Host "ERROR: ejecuta el script en la raiz de vidal-pro-portfolio." -ForegroundColor Red; exit 1 }
@@ -13,6 +14,10 @@ Write-Host "Rama: $(git rev-parse --abbrev-ref HEAD) / commit $(git rev-parse --
 Write-Host "Filtro: $(if ($Filter) { $Filter } else { '(suite completa)' }) / build: $(if ($SkipBuild) { 'omitido' } else { 'si' })"
 $ok = Read-Host "Continuar? (s/si/n)"
 if ($ok -notin @("s", "si", "S", "SI", "Si", "y")) { Write-Host "Cancelado."; exit 0 }
+
+# Un servidor antiguo en 3101 serviria un build viejo (reuseExistingServer) o se corromperia durante el build.
+$busy = Get-NetTCPConnection -LocalPort 3101 -State Listen -ErrorAction SilentlyContinue
+if ($busy) { Write-Host "ERROR: el puerto 3101 ya esta en uso (PID $($busy[0].OwningProcess)). Cierra ese proceso y reintenta." -ForegroundColor Red; exit 1 }
 
 $raw = Join-Path $root "docs/qa/baseline-raw"
 New-Item -ItemType Directory -Force -Path $raw | Out-Null
@@ -35,7 +40,8 @@ if (-not $SkipBuild) {
 
 Write-Host "`n== playwright ==" -ForegroundColor Yellow
 $log = "$raw\last-e2e.log"
-$cmd = "npx playwright test $Filter --reporter=list > `"$log`" 2>&1"
+$w = if ($Workers -gt 0) { "--workers=$Workers" } else { "" }
+$cmd = "npx playwright test $Filter $w --reporter=list > `"$log`" 2>&1"
 $sw = [Diagnostics.Stopwatch]::StartNew()
 cmd /c $cmd
 $code = $LASTEXITCODE

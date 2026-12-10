@@ -34,7 +34,7 @@
       {
         "title": "IT-Support und Systeme",
         "desc": "1st- & 2nd-Level-Support vor Ort und remote sowie Administration von Microsoft 365, Entra ID, Windows Server, Netzwerken und Backup, mit Ticket- und SLA-basierter Störungsbearbeitung.",
-        "evidence": "Lutelco, Nationale Nederlanden Bank, NSC, Enterprise M365 & Hybrid Identity Lab",
+        "evidence": "Lutelco, Nationale Nederlanden Bank, NSC, Microsoft 365 & Hybrid Identity Lab",
         "tags": [
           "Windows Server",
           "Microsoft 365",
@@ -293,11 +293,11 @@
       },
       "reservafacil": {
         "title": "ReservaFácil",
-        "summary": "Eine mandantenfähige Buchungs-App für Friseursalons als PWA. Konten und Anmeldung sind vorhanden; der Buchungsablauf ist noch nicht umgesetzt.",
+        "summary": "Eine mandantenfähige Buchungs-App für Friseursalons, als PWA konzipiert. Sie befindet sich in Spezifikation und Planung: der Buchungsablauf ist noch nicht umgesetzt.",
         "highlights": [
           "Mehrere Unternehmen mit Row Level Security in Supabase",
           "Next.js 16 und Supabase; Spezifikation und Plan vor der Umsetzung freigegeben",
-          "Status: in Entwicklung. Nur Konten und Anmeldung, Buchungen noch nicht umgesetzt"
+          "Status: in Entwicklung. Der Buchungsablauf ist noch nicht umgesetzt"
         ]
       },
       "solarpilot": {
@@ -328,7 +328,7 @@
         ]
       },
       "m365-lab": {
-        "title": "Enterprise M365 & Hybrid Identity Lab",
+        "title": "Microsoft 365 & Hybrid Identity Lab",
         "summary": "Simuliertes Unternehmen mit 12 Mitarbeitenden, um Microsoft-365-Administration und hybride Identität durchgängig umzusetzen, Schritt für Schritt dokumentiert.",
         "highlights": [
           "Entra-ID-Benutzer, -Gruppen und -Rollen für 12 simulierte Mitarbeitende, MFA erzwungen",
@@ -798,7 +798,7 @@
           "Ich betreibe Windows Server, Active Directory, Linux und virtualisierte Umgebungen.",
           "Ich sichere Daten mit Backup und Recovery über Veeam und Acronis sowie NAS/SAN-Storage."
         ],
-        "proof": "Berufserfahrung: Lutelco, Nationale Nederlanden Bank und NSC. Labor: Enterprise M365 & Hybrid Identity Lab.",
+        "proof": "Berufserfahrung: Lutelco, Nationale Nederlanden Bank und NSC. Labor: Microsoft 365 & Hybrid Identity Lab.",
         "action": "Systemerfahrung ansehen",
         "href": "#experience",
         "technical": [
@@ -853,6 +853,6 @@
       }
     ],
     "technicalLabel": "Technologien und Tools anzeigen",
-    "bridge": "HelpDesk AI und das Enterprise M365 & Hybrid Identity Lab verbinden beide Schwerpunkte: IT-Betriebswissen, das in Software einfliesst."
+    "bridge": "HelpDesk AI und das Microsoft 365 & Hybrid Identity Lab verbinden beide Schwerpunkte: IT-Betriebswissen, das in Software einfliesst."
   }
 }
