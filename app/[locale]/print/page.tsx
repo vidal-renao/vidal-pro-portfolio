@@ -3,7 +3,8 @@ import { getTranslations } from "next-intl/server";
 import PrintTrigger from "@/components/ui/PrintTrigger";
 import { EMAIL_ADDRESSES, resolveEmailVariant } from "@/lib/cv/emailVariants";
 import { loadCvProjects } from "@/lib/cv/cvProjects";
-import { cvLocation, otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole, type CvVariant } from "@/lib/cv/profileContent";
+import { cvContactLines } from "@/lib/cv/cvData";
+import { otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole, type CvVariant } from "@/lib/cv/profileContent";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false, nocache: true },
@@ -34,14 +35,7 @@ export default async function PrintPage({
   const education = ts.raw("education") as { title: string; detail: string }[];
   const projects = await loadCvProjects(locale, cvVariant);
 
-  const contact = [
-    cvLocation(locale),
-    "+41 77 972 62 99",
-    emailAddress,
-    "linkedin.com/in/vidalrenao",
-    "github.com/vidal-renao",
-    ...(isSystemsVariant ? [ts("residency")] : []),
-  ];
+  const contact = cvContactLines({ locale, email: emailAddress, residency: ts("residency") });
 
   return (
     <>

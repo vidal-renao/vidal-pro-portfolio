@@ -2,6 +2,17 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/cv-generator-data (PR A, SPEC-CV-GEN-001)
+
+### Añadido
+- `lib/cv/cvData.ts`: fuente única de teléfono, enlaces, ubicación y línea de contacto del CV (antes duplicados en `print` y Word).
+- Perfil `general` (roles y viñetas = unión de Systems y Full-Stack, certificaciones de ambos, 4 proyectos) y textos `cvGeneral` ES/DE/EN pendientes de aprobación; aún sin exponer en la interfaz.
+- `lib/cv/options.ts`: validación Zod de las opciones del generador con valores por defecto seguros (10 paletas, 3 plantillas).
+- Tests unitarios (`npm run test:unit`, paso nuevo en CI) y `docs/specs`, `docs/plans` del generador.
+
+### Cambiado
+- Línea de permiso: «EU citizen | Permit B» (sin plazo) en ES/DE/EN; ahora aparece en la cabecera de todos los perfiles.
+
 ## [Unreleased] — feat/german-course-ecap
 
 ### Añadido

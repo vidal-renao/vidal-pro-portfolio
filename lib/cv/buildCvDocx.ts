@@ -15,7 +15,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import { EMAIL_ADDRESSES, type EmailVariant } from "./emailVariants";
 import { loadCvProjects } from "./cvProjects";
-import { cvLocation, otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole, type CvVariant } from "./profileContent";
+import { cvContactLines } from "./cvData";
+import { otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole, type CvVariant } from "./profileContent";
 
 export type { CvVariant };
 
@@ -80,14 +81,7 @@ export async function buildCvDocx(
   const specialties = isSystemsVariant ? ts("specialties") : t("cvSpecialties");
   const profile = isSystemsVariant ? ts("profile") : t("cvProfile");
 
-  const contactParts = [
-    cvLocation(locale),
-    "+41 77 972 62 99",
-    email,
-    "linkedin.com/in/vidalrenao",
-    "github.com/vidal-renao",
-  ];
-  if (isSystemsVariant) contactParts.push(ts("residency"));
+  const contactParts = cvContactLines({ locale, email, residency: ts("residency") });
   const contactLine = contactParts.join("  ·  ");
 
   const doc = new Document({

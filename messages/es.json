@@ -526,11 +526,16 @@
     ],
     "footerNote": "Referencias disponibles a petición"
   },
+  "cvGeneral": {
+    "role": "IT Systems Administrator & Full-Stack Developer",
+    "specialties": "Microsoft 365 · Entra ID · Windows Server · Active Directory · Next.js · TypeScript · Supabase · Automatización con IA",
+    "profile": "Profesional IT que combina administración de sistemas con automatización con IA y desarrollo full-stack: más de una década en IT, con más de 8 años en operación y soporte IT para pymes y empresas. Sistemas: Windows Server, Active Directory, Microsoft 365, identidad híbrida y soporte de 1.er y 2.º nivel, con soporte a más de 500 usuarios en varias sedes, además de automatización con PowerShell. IA y desarrollo: automatización de flujos de trabajo con IA en proyectos propios como FlowPilot AI, orquestación de agentes con la API de Claude, Claude Code y Codex CLI, y aplicaciones SaaS con Next.js, TypeScript y Supabase. Inglés C1, alemán B2, español nativo. Ciudadano de la UE con permiso B suizo."
+  },
   "cvSystems": {
     "role": "IT System Engineer · Microsoft 365, Cloud e Infraestructura",
     "specialties": "Microsoft 365 · Entra ID / Identidad híbrida · Windows Server · Active Directory · Backup y recuperación · Soporte 1.er/2.º nivel",
     "profile": "IT System Engineer con más de 8 años de experiencia en operación y soporte IT para pymes y empresas: planificación, implantación, migración y soporte de 1.er y 2.º nivel, presencial y remoto. Experiencia profesional con Windows Server, Active Directory y GPO, altas y bajas de usuarios e identidad híbrida: configuración y supervisión de la sincronización de usuarios locales con Microsoft Entra ID mediante Entra Connect, incluida la resolución de accesos durante el onboarding. Administración de Microsoft 365 (Exchange, Teams, SharePoint, Intune, Defender, MFA), VMware vSphere e Hyper-V, almacenamiento NAS/SAN, copias de seguridad y restauración con Veeam Backup & Replication y Acronis Cyber Protect, redes y firewalls. Automatización con PowerShell de altas, configuraciones e instalaciones. Gestión de incidencias y peticiones según ITIL en ServiceNow y Jira, con cerca de 1,5 años en el service desk de un banco y soporte a más de 500 usuarios en varias sedes. Explicaciones claras, empatía y escucha activa con los usuarios. Disponibilidad inmediata en Suiza y Liechtenstein (80–100 %). Inglés C1, alemán B2, español nativo. Ciudadano de la UE con permiso B suizo.",
-    "residency": "Ciudadano UE | Permiso B (5 años)",
+    "residency": "Ciudadano UE | Permiso B",
     "nationality": "Nacionalidad: Española (ciudadano UE)",
     "license": "Permiso de conducir Cat. B",
     "educationTitle": "Formación",
