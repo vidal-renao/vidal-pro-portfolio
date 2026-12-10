@@ -7,10 +7,10 @@
     </linearGradient>
   </defs>
   <rect width="128" height="128" rx="28" fill="#080E1C"/>
-  <g transform="translate(9 19)" fill="url(#ve)">
-    <path d="M3 7h21l28 47L82 7h23L52 85z"/>
-    <path d="M75 7h35L99 24H65z"/>
-    <path d="M62 35h38L89 52H52z"/>
-    <path d="M50 63h47L85 80H39z"/>
+  <g transform="translate(10.5 24.9) scale(.9)" fill="url(#ve)">
+    <path d="M3 7 L24 7 L52 54 L82 7 L105 7 L55.4 80 L48.9 80 Z"/>
+    <path d="M82 7 L116 7 L105.1 24 L71.1 24 Z"/>
+    <path d="M64.1 35 L106 35 L95.1 52 L53.3 52 Z"/>
+    <path d="M46 63 L101 63 L90.1 80 L50 80 Z"/>
   </g>
 </svg>

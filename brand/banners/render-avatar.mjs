@@ -18,8 +18,8 @@ radial-gradient(circle at 78% 18%,rgba(129,140,248,.26),transparent 55%),
 radial-gradient(circle at 14% 72%,rgba(34,211,238,.15),transparent 55%),
 radial-gradient(circle at 50% 50%,rgba(21,158,255,.10),transparent 48%),
 linear-gradient(180deg,#0B1425,#080E1C)}
-svg{width:440px;height:${Math.round((440 * 78) / 107)}px;filter:drop-shadow(0 0 28px rgba(36,178,255,.35))}
-</style><svg viewBox="3 7 107 78" id="mark"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0.9">${stops}</linearGradient></defs><g fill="url(#g)">${paths}</g></svg>`;
+svg{width:440px;height:${Math.round((440 * 73) / 113)}px;filter:drop-shadow(0 0 28px rgba(36,178,255,.35))}
+</style><svg viewBox="3 7 113 73" id="mark"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0.9">${stops}</linearGradient></defs><g fill="url(#g)">${paths}</g></svg>`;
 
 const browser = await chromium.launch(CHROME && existsSync(CHROME) ? { executablePath: CHROME } : {});
 const page = await browser.newPage({ viewport: { width: 800, height: 800 }, deviceScaleFactor: 1 });

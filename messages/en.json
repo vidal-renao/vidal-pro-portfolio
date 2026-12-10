@@ -34,7 +34,7 @@
       {
         "title": "IT support and systems",
         "desc": "1st & 2nd-level support on-site and remote, plus administration of Microsoft 365, Entra ID, Windows Server, networks and backup, with incidents handled through tickets and SLAs.",
-        "evidence": "Lutelco, Nationale Nederlanden Bank, NSC, Enterprise M365 & Hybrid Identity Lab",
+        "evidence": "Lutelco, Nationale Nederlanden Bank, NSC, Microsoft 365 & Hybrid Identity Lab",
         "tags": [
           "Windows Server",
           "Microsoft 365",
@@ -111,7 +111,7 @@
           "Building helpdesk and workflow systems with SLA-aligned processes, role-based access control, and structured service logic",
           "Hands-on Microsoft 365 / Azure lab for a simulated 12-person company: bulk user import into Entra ID, security groups, admin roles, MFA and Microsoft Defender",
           "Translating infrastructure and operational thinking into modern SaaS environments — automation and continuous optimization",
-          "Project portfolio: HelpDesk AI (Ticket System) and JobPilot AI in production, plus Invoice Auto (public demo) and MatchPoint AI",
+          "Project portfolio with public links: HelpDesk AI (Ticket System), JobPilot AI and Invoice Auto",
           "Hands-on hybrid identity synchronisation between on-premises Active Directory and Microsoft Entra ID using Microsoft Entra Connect in my own lab."
         ]
       },
@@ -291,6 +291,15 @@
           "Public demo with sample data"
         ]
       },
+      "reservafacil": {
+        "title": "ReservaFácil",
+        "summary": "A multi-company booking app for hair salons, designed as a PWA. It is in specification and planning: the booking flow is not implemented yet.",
+        "highlights": [
+          "Multi-company design with Row Level Security in Supabase",
+          "Next.js 16 and Supabase; specification and plan approved before coding",
+          "Status: in development. The booking flow is not implemented yet"
+        ]
+      },
       "solarpilot": {
         "title": "SolarPilot",
         "summary": "Solar pre-study that calculates panels, output, savings and payback, showing the source and confidence of every figure.",
@@ -319,21 +328,12 @@
         ]
       },
       "m365-lab": {
-        "title": "Enterprise M365 & Hybrid Identity Lab",
+        "title": "Microsoft 365 & Hybrid Identity Lab",
         "summary": "A simulated company with 12 employees for running Microsoft 365 administration and hybrid identity end to end, documented step by step.",
         "highlights": [
           "Entra ID users, groups and roles for 12 simulated employees, with MFA enforced",
           "Hybrid identity: on-premises Active Directory synchronised to Entra ID with Entra Connect",
           "Microsoft Defender, Intune enrolment and compliance policies, with PowerShell scripts in the repository"
-        ]
-      },
-      "matchpoint-ai": {
-        "title": "MatchPoint AI",
-        "summary": "AI recruitment platform: a candidate uploads a CV once and is scored against every open role.",
-        "highlights": [
-          "Claude extracts skills, roles and achievements from the uploaded CV",
-          "Scoring across four dimensions instead of keyword matching, with the breakdown shown to recruiters",
-          "Next.js, Supabase and Claude, deployed on Vercel"
         ]
       }
     }
@@ -604,7 +604,8 @@
         "production": "Visit live site",
         "demo": "Open demo",
         "staging": "Open staging site",
-        "lab": "Read lab documentation"
+        "lab": "Read lab documentation",
+        "in-development": "Open current version"
       }
     },
     "nav": {
@@ -655,7 +656,8 @@
         "production": "In production",
         "demo": "Public demo",
         "staging": "Staging",
-        "lab": "Documented lab"
+        "lab": "Documented lab",
+        "in-development": "In development"
       },
       "category": {
         "systems": "IT Systems & Cloud",
@@ -730,7 +732,7 @@
           "I use specialized agents and controlled validation to build and improve applications.",
           "I make digital tools accessible on desktop and mobile."
         ],
-        "proof": "Projects: HelpDesk AI, JobPilot AI, Invoice Auto, MatchPoint AI, D’NAMAR and NATURÆ.",
+        "proof": "Projects: HelpDesk AI, JobPilot AI, Invoice Auto, D’NAMAR and NATURÆ.",
         "action": "Explore software & AI projects",
         "href": "#projects",
         "technical": [
@@ -796,7 +798,7 @@
           "I run Windows Server, Active Directory, Linux and virtualized environments.",
           "I secure data with backup and recovery on Veeam and Acronis, plus NAS/SAN storage."
         ],
-        "proof": "Experience: Lutelco, Nationale Nederlanden Bank and NSC. Lab: Enterprise M365 & Hybrid Identity Lab.",
+        "proof": "Experience: Lutelco, Nationale Nederlanden Bank and NSC. Lab: Microsoft 365 & Hybrid Identity Lab.",
         "action": "Explore systems experience",
         "href": "#experience",
         "technical": [
@@ -851,6 +853,6 @@
       }
     ],
     "technicalLabel": "View technical stack",
-    "bridge": "HelpDesk AI and the Enterprise M365 & Hybrid Identity Lab connect both pillars: IT operations know-how built into software."
+    "bridge": "HelpDesk AI and the Microsoft 365 & Hybrid Identity Lab connect both pillars: IT operations know-how built into software."
   }
 }

@@ -15,6 +15,8 @@ import { Credentials } from "@/components/sections/Credentials";
 import { Services } from "@/components/sections/Services";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
+import { PROJECTS } from "@/content/projects";
+import { projectsItemList } from "@/lib/seo/projectsItemList";
 
 /** One page, one section per concern; order follows what a recruiter or client looks for first. */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
@@ -23,6 +25,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const nav = await getTranslations({ locale, namespace: "ui.nav" });
   const scroll = await getTranslations({ locale, namespace: "ui.scroll" });
+  const projectTexts = await getTranslations({ locale, namespace: "projects.items" });
+  const itemList = projectsItemList(locale, PROJECTS, (slug) => projectTexts(`${slug}.title`));
 
   return (
     <>
@@ -42,6 +46,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         <Credentials locale={locale} />
         <Testimonials locale={locale} />
         <Contact locale={locale} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList).replace(/</g, "\\u003c") }} />
       </main>
       <ScrollArrow sections={["top", ...SECTIONS.map((s) => s.id)]} labels={{ navigation: scroll("navigation"), previous: scroll("previous"), next: scroll("next"), toTop: scroll("toTop"), toBottom: scroll("toBottom") }} />
       <SiteFooter locale={locale} />

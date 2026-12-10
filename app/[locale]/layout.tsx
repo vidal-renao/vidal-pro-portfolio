@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { GeistSans } from "geist/font/sans";
+import { geistSans } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import { SITE } from "@/content/site";
 import "@/app/globals.css";
@@ -12,17 +12,17 @@ const BASE_URL = SITE.url;
 const META: Record<string, { title: string; description: string; keywords: string[] }> = {
   en: {
     title: "Vidal Reñao | IT Systems Administrator & Full-Stack Developer",
-    description: "Reliable IT today. AI-ready tomorrow. IT Systems Administrator and Full-Stack Developer for Switzerland and Liechtenstein: Microsoft 365, Entra ID and networks, plus web applications and AI automation for businesses.",
+    description: "Reliable IT today. AI-ready tomorrow. Systems administration, full-stack development for Switzerland and Liechtenstein: Microsoft 365, Entra ID, AI automation.",
     keywords: ["Vidal Reñao", "VIDAL ECOSYSTEM", "VIDALECOSYSTEM", "Fullstack Developer Switzerland", "AI Solutions Switzerland", "AI Automation Liechtenstein", "Systems Administrator Switzerland", "IT Infrastructure Switzerland", "Microsoft 365", "Entra ID", "Next.js", "Supabase"],
   },
   de: {
     title: "Vidal Reñao | IT-Systemadministrator & Full-Stack-Entwickler",
-    description: "Zuverlässige IT heute. Bereit für KI morgen. IT-Systemadministrator und Full-Stack-Entwickler für die Schweiz und Liechtenstein: Microsoft 365, Entra ID und Netzwerke sowie Webanwendungen und KI-Automatisierung für KMU.",
+    description: "Zuverlässige IT heute. Bereit für KI morgen. Systemadministration, Full-Stack und KI-Automatisierung in der Schweiz und Liechtenstein: Microsoft 365, Entra ID.",
     keywords: ["Vidal Reñao", "VIDAL ECOSYSTEM", "VIDALECOSYSTEM", "Fullstack Entwickler Schweiz", "KI Automatisierung Schweiz", "KI Lösungen", "Systemadministrator Liechtenstein", "IT System Engineer Schweiz", "Microsoft 365", "Entra ID", "Next.js", "Supabase"],
   },
   es: {
     title: "Vidal Reñao | Administrador de Sistemas IT y Desarrollador Full-Stack",
-    description: "IT fiable hoy. Preparada para la IA mañana. Administrador de Sistemas IT y Desarrollador Full-Stack para Suiza y Liechtenstein: Microsoft 365, Entra ID y redes, además de aplicaciones web y automatización con IA para empresas.",
+    description: "IT fiable hoy. Preparada para la IA mañana. Sistemas IT y desarrollo full-stack para Suiza y Liechtenstein: Microsoft 365, Entra ID y automatización con IA.",
     keywords: ["Vidal Reñao", "VIDAL ECOSYSTEM", "VIDALECOSYSTEM", "Fullstack Developer", "AI Solutions", "IA para empresas", "Automation", "automatización empresarial", "Administrador de Sistemas", "System Admin", "Suiza", "Liechtenstein", "Next.js", "Microsoft 365"],
   },
 };
@@ -123,7 +123,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   const degreeNames = [education("education.0.title"), education("education.1.title")];
 
   return (
-    <html lang={locale} className={GeistSans.variable}>
+    <html lang={locale} className={geistSans.variable}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale, degreeNames)).replace(/</g, "\\u003c") }} />
         {children}

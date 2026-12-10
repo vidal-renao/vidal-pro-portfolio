@@ -3,10 +3,15 @@
  * see docs/portfolio-audit-2026-10.md). Copy lives in `messages/*.json` under `projects.items.<slug>`.
  * To add a project: add an entry here, its texts in the three message files and, optionally,
  * a screenshot in /public/screenshots.
+ * Order: featured first, then the systems pillar, software and AI, and client sites last.
+ * Only repositories verified as public are linked; private ones stay `repo: null`.
  */
 export type ProjectCategory = "systems" | "ai" | "saas" | "client";
-/** "lab": a documented, reproducible lab in a public repository (no hosted demo). */
-export type ProjectStatus = "production" | "demo" | "staging" | "lab";
+/**
+ * "lab": a documented, reproducible lab in a public repository (no hosted demo).
+ * "in-development": a public site and repository exist, but the core features are not implemented yet.
+ */
+export type ProjectStatus = "production" | "demo" | "staging" | "lab" | "in-development";
 
 export interface Project {
   slug: string;
@@ -27,22 +32,11 @@ export const PROJECTS: Project[] = [
   {
     slug: "helpdesk-ai",
     categories: ["systems", "ai", "saas"],
-    status: "production",
+    status: "demo",
     stack: ["Next.js", "TypeScript", "Supabase", "MCP", "Claude", "Zod"],
     url: "https://ticket-system-sigma-pink.vercel.app",
-    repo: "https://github.com/vidal-renao/ticket-system",
+    repo: "https://github.com/vidal-renao/helpdesk-ai-ticket-system",
     image: "/screenshots/helpdesk-ai.png",
-    featured: true,
-    bridge: true,
-  },
-  {
-    slug: "m365-lab",
-    categories: ["systems"],
-    status: "lab",
-    stack: ["Microsoft 365", "Entra ID", "Entra Connect", "Intune", "Defender", "PowerShell"],
-    url: "https://github.com/vidal-renao/m365-enterprise-lab",
-    repo: "https://github.com/vidal-renao/m365-enterprise-lab",
-    image: null,
     featured: true,
     bridge: true,
   },
@@ -52,7 +46,7 @@ export const PROJECTS: Project[] = [
     status: "production",
     stack: ["Next.js", "TypeScript", "Supabase", "PWA"],
     url: "https://jobpilot-ai-lake.vercel.app/install",
-    repo: null,
+    repo: "https://github.com/vidal-renao/jobpilot-ai",
     image: "/screenshots/jobpilot-ai-en.png",
     featured: true,
   },
@@ -63,9 +57,19 @@ export const PROJECTS: Project[] = [
     status: "staging",
     stack: ["Next.js", "Supabase", "n8n", "Docker Compose", "pgvector", "Zod"],
     url: "https://flowpilot-ai-teal-seven.vercel.app",
-    repo: null,
+    repo: "https://github.com/vidal-renao/flowpilot-ai",
     image: null,
     featured: true,
+  },
+  {
+    slug: "m365-lab",
+    categories: ["systems"],
+    status: "lab",
+    stack: ["Microsoft 365", "Entra ID", "Entra Connect", "Intune", "Defender", "PowerShell"],
+    url: "https://github.com/vidal-renao/m365-enterprise-lab",
+    repo: "https://github.com/vidal-renao/m365-enterprise-lab",
+    image: null,
+    bridge: true,
   },
   {
     slug: "invoice-auto",
@@ -75,15 +79,6 @@ export const PROJECTS: Project[] = [
     url: "https://invoice-auto-xi.vercel.app/es/demo/payments",
     repo: "https://github.com/vidal-renao/invoice-auto",
     image: "/screenshots/invoicepilot-pagos.png",
-  },
-  {
-    slug: "matchpoint-ai",
-    categories: ["ai", "saas"],
-    status: "demo",
-    stack: ["Next.js", "TypeScript", "Supabase", "Claude"],
-    url: "https://matchpoint-ai.vercel.app",
-    repo: "https://github.com/vidal-renao/matchpoint-ai",
-    image: null,
   },
   {
     slug: "waai",
@@ -104,6 +99,16 @@ export const PROJECTS: Project[] = [
     image: "/screenshots/aura-ai.png",
   },
   {
+    slug: "reservafacil",
+    categories: ["saas"],
+    // Public site and repository exist; accounts and sign-in only, bookings are not implemented yet.
+    status: "in-development",
+    stack: ["Next.js", "Supabase", "PWA"],
+    url: "https://reservafacil-sigma.vercel.app",
+    repo: "https://github.com/vidal-renao/reservafacil",
+    image: null,
+  },
+  {
     slug: "solarpilot",
     categories: ["saas"],
     status: "demo",
@@ -118,7 +123,7 @@ export const PROJECTS: Project[] = [
     status: "production",
     stack: ["Next.js", "TypeScript", "Nodemailer", "SEO"],
     url: "https://www.dnamar.ch",
-    repo: "https://github.com/vidal-renao/limpiezas-najip-maritza",
+    repo: null,
     image: "/screenshots/dnamar.webp",
   },
   {
@@ -131,5 +136,15 @@ export const PROJECTS: Project[] = [
     image: "/screenshots/naturae-cosmetics-hero.png",
   },
 ];
+
+/** Labs, client sites and projects still in development are described as CreativeWork in structured data. */
+export function isCreativeWork(project: Pick<Project, "status" | "categories">): boolean {
+  return project.status === "lab" || project.status === "in-development" || project.categories.includes("client");
+}
+
+/** Whether a project counts in the hero statistic: labs and projects in development are excluded. */
+export function countsAsProject(project: Pick<Project, "status">): boolean {
+  return project.status !== "lab" && project.status !== "in-development";
+}
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = ["systems", "ai", "saas", "client"];

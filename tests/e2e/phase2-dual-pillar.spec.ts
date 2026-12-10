@@ -22,8 +22,8 @@ for (const [locale, copy] of Object.entries(PILLARS)) {
     await expect(page.locator('#skills [data-skill-group="systems"]')).toContainText("Acronis Cyber Protect");
 
     await expect(page.locator("#projects [data-project-bridge]")).toHaveCount(PROJECTS.filter((p) => p.bridge).length);
-    await expect(page.locator("#projects article", { hasText: "Enterprise M365 & Hybrid Identity Lab" })).toHaveCount(1);
-    await expect(page.locator("#projects article", { hasText: "MatchPoint AI" })).toHaveCount(1);
+    await expect(page.locator("#projects article", { hasText: "Microsoft 365 & Hybrid Identity Lab" })).toHaveCount(1);
+    await expect(page.locator("#projects article", { hasText: "MatchPoint AI" })).toHaveCount(0);
   });
 
   test(`systems CV states 8+ years, 1st/2nd level and ${copy.licence} in ${locale}`, async ({ request }) => {

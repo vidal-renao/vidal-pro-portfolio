@@ -45,7 +45,12 @@ test.describe("projects explorer", () => {
       expect(l.rel).toContain("noopener");
     }
     const jobpilot = page.locator("#projects article", { hasText: "JobPilot AI" });
-    await expect(jobpilot.getByText("Private code")).toBeVisible();
+    await expect(jobpilot.getByRole("link", { name: /Code/ })).toHaveAttribute("href", "https://github.com/vidal-renao/jobpilot-ai");
+    await expect(jobpilot.getByText("Private code")).toHaveCount(0);
+    const dnamar = page.locator("#projects article", { has: page.locator('a[href="/en/projects/dnamar"]') });
+    // Cards past the first ones are collapsed on phones, so assert presence in the DOM, not visibility.
+    await expect(dnamar.getByText("Private code")).toHaveCount(1);
+    await expect(dnamar.getByRole("link", { name: /^Code/ })).toHaveCount(0);
     await expect(jobpilot.getByRole("link", { name: /Open/ })).toHaveAttribute("href", "https://jobpilot-ai-lake.vercel.app/install?lang=en");
     await expect(jobpilot).toContainText("Rule-based matching");
     await expect(jobpilot).toContainText("English, German or Spanish");
@@ -93,7 +98,7 @@ test.describe("content", () => {
     await expect(page.locator(".cv")).toContainText("Other Experience");
     await page.goto("/en/print?variant=fullstack");
     await expect(page.locator(".cv")).toContainText("BIG School");
-    await expect(page.locator(".cv .cv-project")).toHaveCount(6);
+    await expect(page.locator(".cv .cv-project")).toHaveCount(5);
     await expect(page.locator(".cv")).toContainText("FlowPilot AI");
     await expect(page.locator(".cv")).not.toContainText("Microsoft labs");
     await expect(page.locator(".cv")).not.toContainText("Systems administration —");

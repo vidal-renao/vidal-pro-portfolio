@@ -74,7 +74,8 @@ test("TRUTH-03 no cyan leftovers and no overstated production claims", async ({ 
   expect(html).not.toContain("116,222,244");
   expect(html).not.toContain("116, 222, 244");
   await expect(page.locator("#experience")).not.toContainText("Active production portfolio");
-  await expect(page.locator("#experience")).toContainText("Invoice Auto (public demo)");
+  await expect(page.locator("#experience")).toContainText("with public links: HelpDesk AI (Ticket System), JobPilot AI and Invoice Auto");
+  await expect(page.locator("#experience")).not.toContainText("in production, plus");
 });
 
 test("SYNC-01 Deinta period matches approved CV V6 (Mar 2013 – Feb 2014)", async ({ page }) => {

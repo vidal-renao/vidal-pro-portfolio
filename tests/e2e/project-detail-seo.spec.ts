@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PROJECTS } from "../../content/projects";
+import { PROJECTS, isCreativeWork } from "../../content/projects";
 import { SITE } from "../../content/site";
 import en from "../../messages/en.json";
 import de from "../../messages/de.json";
@@ -52,7 +52,7 @@ for (const locale of locales) {
       }
       const nodes: Array<Record<string, unknown>> = (await page.locator('script[type="application/ld+json"]').allTextContents())
         .flatMap((text) => JSON.parse(text)["@graph"]);
-      const type = project.status === "lab" || project.categories.includes("client") ? "CreativeWork" : "SoftwareApplication";
+      const type = isCreativeWork(project) ? "CreativeWork" : "SoftwareApplication";
       const entity = nodes.find((node) => node["@type"] === type);
       expect(entity).toMatchObject({ name: copy.title, description: copy.summary, inLanguage: locale, url: project.url, author: { "@id": `${SITE.url}/#person` }, keywords: project.stack });
       if (type === "SoftwareApplication") expect(entity?.applicationCategory).toBeTruthy();
