@@ -20,6 +20,8 @@ Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 - Descripciones meta de la home acortadas (156–159 caracteres) y título del laboratorio renombrado a «Microsoft 365 & Hybrid Identity Lab» (el repositorio `m365-enterprise-lab` conserva su nombre).
 - ReservaFácil: se retiran las afirmaciones de cuentas e inicio de sesión (el README del repositorio solo confirma fase de especificación y plan aprobados, T-01 hecha, reservas sin implementar).
 
+- `app/favicon.ico` sustituido: seguía siendo el icono por defecto de Create Next App y el `<head>` lo declara antes que el SVG y los PNG.
+
 ### Eliminado
 - MatchPoint AI del portfolio y del CV generado (`lib/cv/profileContent.ts`).
 
