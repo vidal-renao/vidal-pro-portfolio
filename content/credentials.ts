@@ -3,7 +3,7 @@
  * /public/assets/certs (or, when `pdf` is null, by the original kept by the owner).
  * Copy lives in `messages/*.json` under `certifications.<key>_*`.
  */
-export type CredentialGroup = "ai" | "network" | "degree";
+export type CredentialGroup = "ai" | "network" | "degree" | "language";
 
 export interface Credential {
   key: string;
@@ -21,6 +21,7 @@ export const CREDENTIALS: Credential[] = [
   { key: "ccna", group: "network", pdf: "/assets/certs/CCNA-Cisco.pdf" },
   { key: "asir", group: "degree", pdf: null },
   { key: "diploma", group: "degree", pdf: "/assets/certs/Diplom.pdf" },
+  { key: "german_course", group: "language", pdf: null },
 ];
 
-export const CREDENTIAL_GROUPS: CredentialGroup[] = ["ai", "network", "degree"];
+export const CREDENTIAL_GROUPS: CredentialGroup[] = ["ai", "network", "degree", "language"];

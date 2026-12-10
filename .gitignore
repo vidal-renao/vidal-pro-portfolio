@@ -67,3 +67,5 @@ Desktop.ini
 # Build
 .standalone/
 .next/standalone/
+
+docs/private-certs/

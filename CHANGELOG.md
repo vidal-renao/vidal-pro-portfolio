@@ -2,6 +2,17 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/german-course-ecap
+
+### Añadido
+- Credencial «Deutsch Standardkurs B2.1/B2.2 — ECAP Basel (Kursbestätigung, 2026)» en grupo «Idiomas», sin enlace (PDF disponible bajo petición). `content/credentials.ts`, `messages/*`.
+- Entrada `de-ecap-b2` en los certificados de ambas variantes de CV (`cv.certs`, `lib/cv/profileContent.ts`).
+
+### Cambiado
+- Idiomas: alemán «B2 · uso diario» (ES/DE/EN). No se presenta como certificado B2.
+- PDF estático `Vidal_Renao_CV_EN.pdf`: sin MatchPoint ni «(PRODUCTION)», CCNA como formación, sin «100/100 Lighthouse» ni «zero downtime», alemán «B2 · daily use».
+- `.gitignore`: `docs/private-certs/` (la Kursbestätigung no se publica).
+
 ## [Unreleased] — fix/remove-framer-motion-claim
 
 ### Cambiado

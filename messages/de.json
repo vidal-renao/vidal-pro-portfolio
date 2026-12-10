@@ -93,7 +93,11 @@
     "asir_title": "Höherer Berufsabschluss in Administration vernetzter Computersysteme (ASIR)",
     "asir_issuer": "Höhere Berufsbildung",
     "asir_year": "2014",
-    "asir_meaning": "Systeme und Netzwerke von Grund auf"
+    "asir_meaning": "Systeme und Netzwerke von Grund auf",
+    "german_course_title": "Deutsch Standardkurs B2.1/B2.2",
+    "german_course_issuer": "ECAP Basel",
+    "german_course_year": "2026",
+    "german_course_meaning": "Kursbestätigung, 80 Lektionen"
   },
   "experience": {
     "title": "Berufserfahrung",
@@ -480,6 +484,11 @@
         "id": "ccna-training",
         "title": "CCNA-Kurse",
         "detail": "Cisco Networking Academy · CCNA Discovery · 2013 und 2017"
+      },
+      {
+        "id": "de-ecap-b2",
+        "title": "Deutsch Standardkurs B2.1/B2.2",
+        "detail": "ECAP Basel · Kursbestätigung · 80 Lektionen · 2026"
       }
     ],
     "languagesTitle": "Sprachen",
@@ -497,7 +506,7 @@
       {
         "id": "de",
         "lang": "Deutsch",
-        "level": "B2"
+        "level": "B2 · täglicher Gebrauch"
       },
       {
         "id": "fr",
@@ -695,6 +704,7 @@
       "ai": "Künstliche Intelligenz",
       "network": "Netzwerke",
       "degree": "Abschlüsse",
+      "language": "Sprachen",
       "noPdf": "PDF auf Anfrage"
     },
     "testimonials": {

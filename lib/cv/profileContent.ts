@@ -50,7 +50,7 @@ const PLANS: Record<CvVariant, VariantPlan> = {
       "sprinet-2016": [4, 5],
       "deinta-2013": [0, 4],
     },
-    certIds: ["ccna-training"],
+    certIds: ["ccna-training", "de-ecap-b2"],
     competencies: "all",
     projects: [],
   },
@@ -60,7 +60,7 @@ const PLANS: Record<CvVariant, VariantPlan> = {
       "freelance-2025": [0, 1, 3],
       "web-freelance-2016": "all",
     },
-    certIds: ["big-school-agent-programming", "big-school-zero-to-agents", "big-school-zero-to-production"],
+    certIds: ["big-school-agent-programming", "big-school-zero-to-agents", "big-school-zero-to-production", "de-ecap-b2"],
     // Web, AI automation, backend, cloud delivery and trilingual client work; systems skills stay in the systems CV.
     competencies: [0, 1, 2, 6, 7],
     projects: ["helpdesk-ai", "jobpilot-ai", "flowpilot-ai", "invoice-auto", "aura-ai"],
