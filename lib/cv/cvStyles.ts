@@ -5,7 +5,7 @@
 export const CV_CSS = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: "Segoe UI", Aptos, "Helvetica Neue", Arial, sans-serif; color: #1F2937; background: #EEF1F5; }
-.cv { position: relative; width: 210mm; max-width: 100%; margin: 24px auto; background: #fff; font-size: 10pt; line-height: 1.35; }
+.cv { position: relative; width: 210mm; max-width: none; margin: 24px auto; background: #fff; font-size: 10pt; line-height: 1.35; }
 .cv-preview body, body.cv-preview { background: #fff; }
 body.cv-preview .cv { margin: 0 auto; }
 
