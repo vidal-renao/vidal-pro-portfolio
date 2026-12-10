@@ -20,11 +20,12 @@ test.describe("SEO indexability and internationalization", () => {
         await expect(page.locator(`link[rel="alternate"][hreflang="${alternate}"]`)).toHaveAttribute("href", `${origin}/${alternate}`);
       }
       await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute("href", `${origin}/en`);
-      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
+      // Identity graph from the locale layout plus the projects ItemList (VE-PORTFOLIO-V3 RF-SEO-02).
+      await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(2);
       await expect(page).toHaveTitle(/Vidal Reñao/);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Liechtenstein/);
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", `${origin}/${locale}`);
-      const identity = await page.locator('script[type="application/ld+json"]').textContent();
+      const identity = await page.locator('script[type="application/ld+json"]').first().textContent();
       const graph = JSON.parse(identity ?? "{}")["@graph"] as Array<Record<string, unknown>>;
       const person = graph.find((node) => node["@type"] === "Person");
       expect(person?.name).toBe("Vidal Reñao");
@@ -52,7 +53,7 @@ test.describe("SEO indexability and internationalization", () => {
     expect(response.status()).toBe(200);
     const xml = await response.text();
     const entries = xml.match(/<url>[^]*?<\/url>/g) ?? [];
-    expect(entries).toHaveLength(36);
+    expect(entries).toHaveLength(locales.length * (1 + PROJECTS.length));
     for (const suffix of ["", ...PROJECTS.map(({ slug }) => `/projects/${slug}`)]) {
       for (const locale of locales) {
         const entry = entries.find((value) => value.includes(`<loc>${origin}/${locale}${suffix}</loc>`));
