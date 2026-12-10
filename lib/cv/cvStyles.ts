@@ -75,8 +75,8 @@ section { padding: 0 30px; margin-top: 10px; }
 
 /* ── Modern: tinted sidebar on the left, main column on the right ── */
 .cv-t-modern { display: grid; grid-template-columns: 64mm 1fr; min-height: 297mm; }
-.cv-t-modern .cv-aside { background: var(--cv-accent); color: var(--cv-on); padding: 22px 16px; order: 0; }
-.cv-t-modern .cv-main { order: 1; padding-bottom: 12px; }
+.cv-t-modern .cv-aside { background: var(--cv-accent); color: var(--cv-on); padding: 22px 16px; }
+.cv-t-modern .cv-main { min-width: 0; }
 .cv-t-modern .cv-aside section, .cv-t-modern .cv-main section { padding: 0; margin-top: 12px; }
 .cv-t-modern .cv-main { padding: 22px 26px 12px 22px; }
 .cv-t-modern .cv-aside .cv-bar { background: none; color: var(--cv-on); padding: 0 0 2px; border-bottom: 1px solid currentColor; border-radius: 0; opacity: 0.95; }

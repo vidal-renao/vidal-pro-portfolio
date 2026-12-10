@@ -3,7 +3,7 @@ import { cvContactLines } from "./cvData";
 import { loadCvProjectGroups, type CvProjectGroup } from "./cvProjects";
 import { EMAIL_ADDRESSES } from "./emailVariants";
 import type { CvOptions } from "./options";
-import { otherRoleLine, selectCerts, selectCompetencies, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole } from "./profileContent";
+import { otherRoleLine, selectCerts, selectCompetencies, selectGeneralCompetencies, selectGeneralKnowledge, selectKnowledge, selectRoles, type CvCert, type CvKnowledge, type CvRole } from "./profileContent";
 
 export interface CvLabels {
   available: string;
@@ -36,13 +36,10 @@ export interface CvView {
   roles: CvRole[];
   otherRoles: string[];
   projectGroups: CvProjectGroup[];
+  /** General profile lists projects as title · stack only, to stay within two pages. */
+  compactProjects: boolean;
   footerLine: string;
   labels: CvLabels;
-}
-
-function uniq<T>(items: T[], key: (item: T) => string): T[] {
-  const seen = new Set<string>();
-  return items.filter((i) => (seen.has(key(i)) ? false : (seen.add(key(i)), true)));
 }
 
 /** Resolves every localized string and selection once, so each template only lays them out. */
@@ -58,10 +55,10 @@ export async function loadCvView(locale: string, options: CvOptions): Promise<Cv
   const systems = variant === "systems";
 
   const competencies = general
-    ? uniq([...selectCompetencies(t.raw("competencies") as string[], "fullstack"), ...selectCompetencies(ts.raw("competencies") as string[], "systems")], (c) => c)
+    ? selectGeneralCompetencies(t.raw("competencies") as string[], ts.raw("competencies") as string[])
     : selectCompetencies((systems ? ts : t).raw("competencies") as string[], variant);
   const knowledge = general
-    ? uniq([...selectKnowledge(ts.raw("knowledge") as CvKnowledge[], "systems"), ...selectKnowledge(t.raw("knowledge") as CvKnowledge[], "fullstack")], (k) => k.area)
+    ? selectGeneralKnowledge(t.raw("knowledge") as CvKnowledge[], ts.raw("knowledge") as CvKnowledge[])
     : selectKnowledge((systems ? ts : t).raw("knowledge") as CvKnowledge[], variant);
   const { full, other } = selectRoles(te.raw("roles") as CvRole[], variant);
 
@@ -80,6 +77,7 @@ export async function loadCvView(locale: string, options: CvOptions): Promise<Cv
     roles: full,
     otherRoles: other.map(otherRoleLine),
     projectGroups: await loadCvProjectGroups(locale, variant),
+    compactProjects: general,
     footerLine: `${ts("nationality")} · ${ts("license")}`,
     labels: {
       available: t("available"),

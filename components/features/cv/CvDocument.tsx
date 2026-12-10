@@ -40,7 +40,7 @@ const Projects: Block = ({ v }) =>
                   {p.status} · {p.host}
                 </span>
               </div>
-              <p className="cv-project-summary">{p.summary}</p>
+              {!v.compactProjects && <p className="cv-project-summary">{p.summary}</p>}
               <p className="cv-project-stack">{p.stack.join(" · ")}</p>
             </div>
           ))}

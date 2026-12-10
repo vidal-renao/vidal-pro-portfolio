@@ -29,6 +29,13 @@ test.describe("CV generator (PR B)", () => {
     await expect.poll(async () => Number(await page.locator(".cv").getAttribute("data-cv-pages"))).toBeLessThanOrEqual(2);
   });
 
+  for (const template of ["ats", "modern", "executive"]) {
+    test(`general profile in the ${template} template stays within two pages`, async ({ page }) => {
+      await page.goto(`/en/print?variant=general&template=${template}`);
+      await expect.poll(async () => Number(await page.locator(".cv").getAttribute("data-cv-pages"))).toBeLessThanOrEqual(2);
+    });
+  }
+
   test("/cv is not indexable and shows the preview", async ({ page }) => {
     await page.goto("/de/cv");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
