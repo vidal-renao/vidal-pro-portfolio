@@ -2,6 +2,11 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — fix/remove-framer-motion-claim
+
+### Cambiado
+- Texto público «Technical Knowledge» (ES/DE/EN): se retira «Framer Motion», que no está instalado (ADR-0004). Sin cambios de código ni de dependencias.
+
 ## [Unreleased] — feat/portfolio-v3-2026-12
 
 ### Añadido
