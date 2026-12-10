@@ -11,8 +11,8 @@ export const ROLE_STACK: Record<string, readonly string[]> = {
   "nsc-2017": ["Active Directory", "Azure AD", "Intune", "ServiceNow", "Sophos"],
   "web-freelance-2016": ["MySQL", "Web Apps", "App Support"],
   "sprinet-2016": ["Windows", "Linux", "macOS", "iOS", "ESET"],
-  "deinta-2013": ["3CX", "SLA", "Remote Support"],
-  "vodafone-2010": ["Fiber Optic", "Copper Cabling", "Datacenter"],
+  "deinta-2013": ["3CX", "SLA", "Remote Support", "CCTV", "IP Cameras", "DVR/NVR", "Intercom", "RJ45", "RJ11", "USB"],
+  "vodafone-2010": ["Fiber Optic", "Copper Cabling", "Datacenter", "CCTV", "IP Cameras", "DVR/NVR", "Intercom", "RJ45", "RJ11", "USB"],
 };
 
 /**

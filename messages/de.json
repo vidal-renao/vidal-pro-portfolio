@@ -216,7 +216,10 @@
           "Vorbereitung und Konfiguration von Kommunikations- und Sicherheitstechnik für Kunden sowie Unterstützung bei Vor-Ort-Installation, Inbetriebnahme und Funktionsprüfung.",
           "Nachverfolgung von Störungen und Service-Level-Vereinbarungen (SLA); Arbeit mit dem Telefonsystem 3CX.",
           "Fernbearbeitung von Störungen an Toren, Eingängen, Schranken und Telefoniesystemen über eine Verwaltungsanwendung.",
-          "Support und Wartung von Druckern und Kundengeräten: Konfiguration, Treiber, Verbrauchsmaterial, Fehlerdiagnose und Koordination technischer Einsätze."
+          "Support und Wartung von Druckern und Kundengeräten: Konfiguration, Treiber, Verbrauchsmaterial, Fehlerdiagnose und Koordination technischer Einsätze.",
+          "Technischer Remote- und Vor-Ort-Support für elektronische Sicherheitssysteme und Videoüberwachungsanlagen.",
+          "Konfiguration und Fehlerdiagnose von IP-Kameras, DVR/NVR und Videoüberwachungssoftware; Support für automatische Tor- und Schrankenanlagen sowie Türsprech- und Gegensprechanlagen.",
+          "Netzwerk- und Kommunikationsverkabelung sowie Prüfung von Anschlüssen (RJ45, RJ11, USB)."
         ]
       },
       {
@@ -228,7 +231,10 @@
         "highlights": [
           "Glasfaser- und Kupferkabelinfrastruktur in Rechenzentren",
           "Rack-Installation und Netzwerkinfrastrukturwartung",
-          "Vorbereitung und Konfiguration von PCs und Mobilgeräten für die Netzwerkanbindung."
+          "Vorbereitung und Konfiguration von PCs und Mobilgeräten für die Netzwerkanbindung.",
+          "Technischer Remote- und Vor-Ort-Support für elektronische Sicherheitssysteme und Videoüberwachungsanlagen.",
+          "Konfiguration und Fehlerdiagnose von IP-Kameras, DVR/NVR und Videoüberwachungssoftware; Support für automatische Tor- und Schrankenanlagen sowie Türsprech- und Gegensprechanlagen.",
+          "Netzwerk- und Kommunikationsverkabelung sowie Prüfung von Anschlüssen (RJ45, RJ11, USB)."
         ]
       }
     ]
@@ -497,7 +503,7 @@
       {
         "id": "de",
         "lang": "Deutsch",
-        "level": "B2"
+        "level": "B2 (fortgeschritten)"
       },
       {
         "id": "fr",
@@ -520,7 +526,7 @@
   "cvSystems": {
     "role": "IT System Engineer · Microsoft 365, Cloud & Infrastruktur",
     "specialties": "Microsoft 365 · Entra ID / Hybrid Identity · Windows Server · Active Directory · Backup & Recovery · 1st/2nd-Level-Support",
-    "profile": "IT System Engineer mit über 8 Jahren Erfahrung in IT-Betrieb und Support für KMU und Unternehmen: Planung, Implementierung, Migration sowie 1st- & 2nd-Level-Support vor Ort und remote. Berufliche Erfahrung mit Windows Server, Active Directory und GPO, Benutzeranlage und -deaktivierung sowie hybrider Identität: Konfiguration und Überwachung der Synchronisierung lokaler Benutzer mit Microsoft Entra ID über Entra Connect, inklusive Behebung von Zugriffsproblemen beim Onboarding. Administration von Microsoft 365 (Exchange, Teams, SharePoint, Intune, Defender, MFA), VMware vSphere und Hyper-V, NAS/SAN-Storage, Backup und Wiederherstellung mit Veeam Backup & Replication und Acronis Cyber Protect, Netzwerke und Firewalls. PowerShell-Automatisierung für Onboarding, Konfigurationen und Installationen. Incident- und Request-Management nach ITIL in ServiceNow und Jira, darunter rund 1,5 Jahre im Service Desk einer Bank und Support für 500+ Benutzer an mehreren Standorten. Verständliche Erklärungen, Empathie und aktives Zuhören im Umgang mit Anwendern. Sofort verfügbar in der Schweiz und Liechtenstein (80–100 %). Englisch C1, Deutsch B2, Spanisch Muttersprache. EU-Bürger mit Ausweis B.",
+    "profile": "IT System Engineer mit über 8 Jahren Erfahrung in IT-Betrieb und Support für KMU und Unternehmen: Planung, Implementierung, Migration sowie 1st- & 2nd-Level-Support vor Ort und remote. Berufliche Erfahrung mit Windows Server, Active Directory und GPO, Benutzeranlage und -deaktivierung sowie hybrider Identität: Konfiguration und Überwachung der Synchronisierung lokaler Benutzer mit Microsoft Entra ID über Entra Connect, inklusive Behebung von Zugriffsproblemen beim Onboarding. Administration von Microsoft 365 (Exchange, Teams, SharePoint, Intune, Defender, MFA), VMware vSphere und Hyper-V, NAS/SAN-Storage, Backup und Wiederherstellung mit Veeam Backup & Replication und Acronis Cyber Protect, Netzwerke und Firewalls. PowerShell-Automatisierung für Onboarding, Konfigurationen und Installationen. Incident- und Request-Management nach ITIL in ServiceNow und Jira, darunter rund 1,5 Jahre im Service Desk einer Bank und Support für 500+ Benutzer an mehreren Standorten. Verständliche Erklärungen, Empathie und aktives Zuhören im Umgang mit Anwendern. Sofort verfügbar in der Schweiz und Liechtenstein (80–100 %). Englisch C1, Deutsch B2 (fortgeschritten), Spanisch Muttersprache. EU-Bürger mit Ausweis B.",
     "residency": "EU-Bürger | Ausweis B (5 J.)",
     "nationality": "Nationalität: Spanisch (EU-Staatsbürger)",
     "license": "Führerschein Kat. B",
