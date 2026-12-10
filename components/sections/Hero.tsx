@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { SITE } from "@/content/site";
-import { PROJECTS } from "@/content/projects";
+import { PROJECTS, countsAsProject } from "@/content/projects";
 import { CREDENTIALS } from "@/content/credentials";
 import { ArrowDown, ArrowUpRight, Code, Download, Pin, Server } from "@/components/ui/icons";
 import { PILLAR, type Pillar } from "@/components/ui/pillar";
@@ -32,7 +32,7 @@ export async function Hero({ locale }: { locale: string }) {
   const tracks = specializations.raw("tracks") as HeroTrack[];
   const studio = ui.raw("studio") as { badge: string; text: string; cta: string };
   const stats = [
-    { value: PROJECTS.filter((p) => p.status !== "lab").length, label: ui("statProjects") },
+    { value: PROJECTS.filter(countsAsProject).length, label: ui("statProjects") },
     { value: CREDENTIALS.filter((c) => c.group === "ai").length, label: ui("statCerts") },
     { value: SITE.languages.length, label: ui("statLanguages") },
   ];

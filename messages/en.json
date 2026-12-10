@@ -111,7 +111,7 @@
           "Building helpdesk and workflow systems with SLA-aligned processes, role-based access control, and structured service logic",
           "Hands-on Microsoft 365 / Azure lab for a simulated 12-person company: bulk user import into Entra ID, security groups, admin roles, MFA and Microsoft Defender",
           "Translating infrastructure and operational thinking into modern SaaS environments — automation and continuous optimization",
-          "Project portfolio: HelpDesk AI (Ticket System) and JobPilot AI in production, plus Invoice Auto (public demo) and MatchPoint AI",
+          "Project portfolio with public links: HelpDesk AI (Ticket System), JobPilot AI and Invoice Auto",
           "Hands-on hybrid identity synchronisation between on-premises Active Directory and Microsoft Entra ID using Microsoft Entra Connect in my own lab."
         ]
       },
@@ -291,6 +291,15 @@
           "Public demo with sample data"
         ]
       },
+      "reservafacil": {
+        "title": "ReservaFácil",
+        "summary": "A multi-company booking app for hair salons, built as a PWA. Accounts and sign-in exist; the booking flow is not implemented yet.",
+        "highlights": [
+          "Multi-company design with Row Level Security in Supabase",
+          "Next.js 16 and Supabase; specification and plan approved before coding",
+          "Status: in development. Accounts and sign-in only, bookings not implemented yet"
+        ]
+      },
       "solarpilot": {
         "title": "SolarPilot",
         "summary": "Solar pre-study that calculates panels, output, savings and payback, showing the source and confidence of every figure.",
@@ -325,15 +334,6 @@
           "Entra ID users, groups and roles for 12 simulated employees, with MFA enforced",
           "Hybrid identity: on-premises Active Directory synchronised to Entra ID with Entra Connect",
           "Microsoft Defender, Intune enrolment and compliance policies, with PowerShell scripts in the repository"
-        ]
-      },
-      "matchpoint-ai": {
-        "title": "MatchPoint AI",
-        "summary": "AI recruitment platform: a candidate uploads a CV once and is scored against every open role.",
-        "highlights": [
-          "Claude extracts skills, roles and achievements from the uploaded CV",
-          "Scoring across four dimensions instead of keyword matching, with the breakdown shown to recruiters",
-          "Next.js, Supabase and Claude, deployed on Vercel"
         ]
       }
     }
@@ -604,7 +604,8 @@
         "production": "Visit live site",
         "demo": "Open demo",
         "staging": "Open staging site",
-        "lab": "Read lab documentation"
+        "lab": "Read lab documentation",
+        "in-development": "Open current version"
       }
     },
     "nav": {
@@ -655,7 +656,8 @@
         "production": "In production",
         "demo": "Public demo",
         "staging": "Staging",
-        "lab": "Documented lab"
+        "lab": "Documented lab",
+        "in-development": "In development"
       },
       "category": {
         "systems": "IT Systems & Cloud",
@@ -730,7 +732,7 @@
           "I use specialized agents and controlled validation to build and improve applications.",
           "I make digital tools accessible on desktop and mobile."
         ],
-        "proof": "Projects: HelpDesk AI, JobPilot AI, Invoice Auto, MatchPoint AI, D’NAMAR and NATURÆ.",
+        "proof": "Projects: HelpDesk AI, JobPilot AI, Invoice Auto, D’NAMAR and NATURÆ.",
         "action": "Explore software & AI projects",
         "href": "#projects",
         "technical": [

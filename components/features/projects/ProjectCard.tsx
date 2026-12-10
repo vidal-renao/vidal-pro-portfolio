@@ -8,6 +8,7 @@ const STATUS_STYLE = {
   demo: "border-sky-400/30 bg-sky-400/10 text-sky-300",
   staging: "border-amber-400/30 bg-amber-400/10 text-amber-300",
   lab: "border-teal-300/30 bg-teal-300/10 text-teal-200",
+  "in-development": "border-violet-300/30 bg-violet-300/10 text-violet-200",
 } as const;
 
 function Highlight({ text }: { text: string }) {

@@ -63,7 +63,7 @@ const PLANS: Record<CvVariant, VariantPlan> = {
     certIds: ["big-school-agent-programming", "big-school-zero-to-agents", "big-school-zero-to-production"],
     // Web, AI automation, backend, cloud delivery and trilingual client work; systems skills stay in the systems CV.
     competencies: [0, 1, 2, 6, 7],
-    projects: ["helpdesk-ai", "jobpilot-ai", "flowpilot-ai", "invoice-auto", "matchpoint-ai", "aura-ai"],
+    projects: ["helpdesk-ai", "jobpilot-ai", "flowpilot-ai", "invoice-auto", "aura-ai"],
   },
 };
 

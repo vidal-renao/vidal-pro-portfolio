@@ -111,7 +111,7 @@
           "Implementación de sistemas helpdesk y flujos de trabajo con procesos alineados a SLA, control de acceso por roles y lógica de servicio estructurada",
           "Laboratorio práctico Microsoft 365 / Azure para una empresa simulada de 12 empleados: alta masiva de usuarios en Entra ID, grupos de seguridad, roles de administración, MFA y Microsoft Defender",
           "Traslado del pensamiento de infraestructura y operaciones a entornos SaaS modernos — automatización y optimización continua",
-          "Portfolio de proyectos: HelpDesk AI (Ticket System) y JobPilot AI en producción, además de Invoice Auto (demo pública) y MatchPoint AI",
+          "Portfolio de proyectos con enlaces públicos: HelpDesk AI (Ticket System), JobPilot AI e Invoice Auto",
           "Práctica de sincronización híbrida de identidades entre Active Directory local y Microsoft Entra ID mediante Microsoft Entra Connect en mi laboratorio propio."
         ]
       },
@@ -291,6 +291,15 @@
           "Demo pública con datos de ejemplo"
         ]
       },
+      "reservafacil": {
+        "title": "ReservaFácil",
+        "summary": "App multiempresa de reservas para peluquerías, desarrollada como PWA. Existen las cuentas y el inicio de sesión; el flujo de reservas todavía no está implementado.",
+        "highlights": [
+          "Multiempresa con Row Level Security en Supabase",
+          "Next.js 16 y Supabase; especificación y plan aprobados antes de programar",
+          "Estado: en desarrollo. Solo cuentas e inicio de sesión, reservas aún no implementadas"
+        ]
+      },
       "solarpilot": {
         "title": "SolarPilot",
         "summary": "Preestudio solar que calcula paneles, producción, ahorro y amortización con el origen y la confianza de cada dato.",
@@ -325,15 +334,6 @@
           "Usuarios, grupos y roles de Entra ID para 12 empleados simulados, con MFA obligatorio",
           "Identidad híbrida: Active Directory local sincronizado con Entra ID mediante Entra Connect",
           "Microsoft Defender, inscripción en Intune y directivas de cumplimiento, con scripts de PowerShell en el repositorio"
-        ]
-      },
-      "matchpoint-ai": {
-        "title": "MatchPoint AI",
-        "summary": "Plataforma de selección con IA: el candidato sube su CV una vez y se evalúa frente a cada vacante abierta.",
-        "highlights": [
-          "Claude extrae habilidades, puestos y logros del CV subido",
-          "Puntuación en cuatro dimensiones en lugar de coincidencia de palabras clave, con el desglose visible para el reclutador",
-          "Next.js, Supabase y Claude, desplegado en Vercel"
         ]
       }
     }
@@ -604,7 +604,8 @@
         "production": "Visitar sitio web",
         "demo": "Abrir demo",
         "staging": "Abrir sitio en staging",
-        "lab": "Leer documentación del laboratorio"
+        "lab": "Leer documentación del laboratorio",
+        "in-development": "Abrir versión actual"
       }
     },
     "nav": {
@@ -655,7 +656,8 @@
         "production": "En producción",
         "demo": "Demo pública",
         "staging": "Staging",
-        "lab": "Laboratorio documentado"
+        "lab": "Laboratorio documentado",
+        "in-development": "En desarrollo"
       },
       "category": {
         "systems": "Sistemas IT y Cloud",
@@ -730,7 +732,7 @@
           "Aplico agentes especializados y validaciones controladas para desarrollar y mejorar aplicaciones.",
           "Preparo aplicaciones para su uso en móvil y escritorio."
         ],
-        "proof": "Proyectos: HelpDesk AI, JobPilot AI, Invoice Auto, MatchPoint AI, D’NAMAR y NATURÆ.",
+        "proof": "Proyectos: HelpDesk AI, JobPilot AI, Invoice Auto, D’NAMAR y NATURÆ.",
         "action": "Ver proyectos de software e IA",
         "href": "#projects",
         "technical": [
