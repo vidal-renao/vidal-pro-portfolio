@@ -35,7 +35,8 @@ export async function shapePhoto(source: Buffer, shape: CvPhotoShape, accentHex:
     const box = createElement("div", { style: { display: "flex", width: W, height: H, borderRadius: radius, overflow: "hidden", border: frame } }, img);
     const res = new ImageResponse(box, { width: W, height: H });
     return { data: Buffer.from(await res.arrayBuffer()), type: "png", width: w, height: h };
-  } catch {
+  } catch (error) {
+    console.error("cv-photo: shaping failed, using the plain JPEG", error instanceof Error ? error.message : String(error));
     return fallback;
   }
 }
