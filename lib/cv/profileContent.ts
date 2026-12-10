@@ -52,7 +52,8 @@ const PLANS: Record<Exclude<CvVariant, "general">, VariantPlan> = {
     },
     certIds: ["ccna-training", "de-ecap-b2"],
     competencies: "all",
-    projects: [],
+    // Only systems projects here; AI/automation projects stay in the fullstack and general profiles.
+    projects: ["m365-lab", "helpdesk-ai"],
   },
   fullstack: {
     full: {
@@ -90,8 +91,26 @@ const GENERAL_PLAN: VariantPlan = {
   ),
   certIds: [...new Set([...(PLANS.systems.certIds as readonly string[]), ...(PLANS.fullstack.certIds as readonly string[])])],
   competencies: "all",
-  projects: PLANS.fullstack.projects.slice(0, 4),
+  projects: [...new Set([...PLANS.systems.projects, ...PLANS.fullstack.projects])],
 };
+
+export type CvProjectGroupId = "systems" | "ai";
+export interface CvProjectGroupPlan {
+  /** null = a single ungrouped list (fullstack and systems profiles). */
+  id: CvProjectGroupId | null;
+  slugs: readonly string[];
+}
+
+/** Projects for the CV; the general profile groups them under Systems and AI & automation. */
+export function selectProjectGroups(variant: CvVariant): CvProjectGroupPlan[] {
+  if (variant !== "general") return planFor(variant).projects.length > 0 ? [{ id: null, slugs: planFor(variant).projects }] : [];
+  const systems = PLANS.systems.projects;
+  const ai = GENERAL_PLAN.projects.filter((slug) => !systems.includes(slug));
+  return [
+    { id: "systems", slugs: systems },
+    { id: "ai", slugs: ai },
+  ];
+}
 
 function planFor(variant: CvVariant): VariantPlan {
   return variant === "general" ? GENERAL_PLAN : PLANS[variant];

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { selectCerts, selectProjectSlugs, selectRoles, type CvCert, type CvRole } from "../../lib/cv/profileContent";
+import { selectCerts, selectProjectSlugs, selectProjectGroups, selectRoles, type CvCert, type CvRole } from "../../lib/cv/profileContent";
 
 const hl = (n: number) => Array.from({ length: n }, (_, i) => `h${i}`);
 const role = (id: string, n = 14): CvRole => ({ id, title: id, company: "", location: "", period: "", highlights: hl(n) });
@@ -27,8 +27,16 @@ test("general lists the certifications of both profiles without duplicates", () 
   expect(ids).toEqual(["ccna-training", "big-school-agent-programming", "big-school-zero-to-agents", "big-school-zero-to-production", "de-ecap-b2"]);
 });
 
-test("general lists 3 to 4 key projects", () => {
-  const n = selectProjectSlugs("general").length;
-  expect(n).toBeGreaterThanOrEqual(3);
-  expect(n).toBeLessThanOrEqual(4);
+test("general groups its projects under systems and AI without duplicates", () => {
+  const groups = selectProjectGroups("general");
+  expect(groups.map((g) => g.id)).toEqual(["systems", "ai"]);
+  expect(groups[0].slugs).toEqual(["m365-lab", "helpdesk-ai"]);
+  expect(groups[1].slugs).toEqual(["jobpilot-ai", "flowpilot-ai", "invoice-auto", "aura-ai"]);
+  const all = groups.flatMap((g) => [...g.slugs]);
+  expect(new Set(all).size).toBe(all.length);
+});
+
+test("systems profile lists only systems projects; fullstack keeps the AI ones", () => {
+  expect(selectProjectSlugs("systems")).toEqual(["m365-lab", "helpdesk-ai"]);
+  expect(selectProjectSlugs("fullstack")).not.toContain("m365-lab");
 });

@@ -39,7 +39,7 @@ export function CvDownload({ locale }: { locale: string }) {
         {LANGS.map((l) => (
           <li key={l.code} className="flex flex-col gap-2 rounded-2xl border border-line bg-bg/50 p-2.5 text-center">
             <span className="flex justify-center py-1" title={l.label}><Flag code={l.code} className="h-6 w-9" /><span className="sr-only">{l.label}</span></span>
-            <a href={`/${l.code}/print?print=1&email=${email}&variant=${variant}`} target="_blank" rel="noopener noreferrer" className={file}><FileText size={15} />PDF</a>
+            <a href={`/${l.code}/print?print=1&email=${email}&variant=${variant}&template=executive&palette=petrol`} target="_blank" rel="noopener noreferrer" className={file}><FileText size={15} />PDF</a>
             <a href={`/api/download?format=word&locale=${l.code}&email=${email}&variant=${variant}`} className={file}><FileText size={15} />Word</a>
           </li>
         ))}
