@@ -93,7 +93,11 @@
     "asir_title": "Higher Vocational Diploma in Networked Computer Systems Administration (ASIR)",
     "asir_issuer": "Higher vocational training",
     "asir_year": "2014",
-    "asir_meaning": "Systems and networks from the ground up"
+    "asir_meaning": "Systems and networks from the ground up",
+    "german_course_title": "German standard course B2.1/B2.2",
+    "german_course_issuer": "ECAP Basel",
+    "german_course_year": "2026",
+    "german_course_meaning": "Course confirmation (Kursbestätigung), 80 lessons"
   },
   "experience": {
     "title": "Experience",
@@ -480,6 +484,11 @@
         "id": "ccna-training",
         "title": "CCNA training",
         "detail": "Cisco Networking Academy · CCNA Discovery · 2013 and 2017"
+      },
+      {
+        "id": "de-ecap-b2",
+        "title": "German standard course B2.1/B2.2 — ECAP Basel (course confirmation, 2026)",
+        "detail": "ECAP Basel · Kursbestätigung · 80 lessons · 2026"
       }
     ],
     "languagesTitle": "Languages",
@@ -497,7 +506,7 @@
       {
         "id": "de",
         "lang": "German",
-        "level": "B2"
+        "level": "B2 · daily use"
       },
       {
         "id": "fr",
@@ -695,6 +704,7 @@
       "ai": "Artificial intelligence",
       "network": "Networking",
       "degree": "Degrees",
+      "language": "Languages",
       "noPdf": "PDF available on request"
     },
     "testimonials": {

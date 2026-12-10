@@ -93,7 +93,11 @@
     "asir_title": "Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)",
     "asir_issuer": "Formación Profesional de Grado Superior",
     "asir_year": "2014",
-    "asir_meaning": "Sistemas y redes desde la base"
+    "asir_meaning": "Sistemas y redes desde la base",
+    "german_course_title": "Curso estándar de alemán B2.1/B2.2",
+    "german_course_issuer": "ECAP Basel",
+    "german_course_year": "2026",
+    "german_course_meaning": "Confirmación de curso (Kursbestätigung), 80 lecciones"
   },
   "experience": {
     "title": "Experiencia",
@@ -480,6 +484,11 @@
         "id": "ccna-training",
         "title": "Formación CCNA",
         "detail": "Cisco Networking Academy · CCNA Discovery · 2013 y 2017"
+      },
+      {
+        "id": "de-ecap-b2",
+        "title": "Curso estándar de alemán B2.1/B2.2",
+        "detail": "ECAP Basel · Kursbestätigung · 80 lecciones · 2026"
       }
     ],
     "languagesTitle": "Idiomas",
@@ -497,7 +506,7 @@
       {
         "id": "de",
         "lang": "Alemán",
-        "level": "B2"
+        "level": "B2 · uso diario"
       },
       {
         "id": "fr",
@@ -695,6 +704,7 @@
       "ai": "Inteligencia artificial",
       "network": "Redes",
       "degree": "Titulaciones",
+      "language": "Idiomas",
       "noPdf": "PDF disponible bajo petición"
     },
     "testimonials": {
