@@ -18,7 +18,7 @@ Tono de los textos públicos: sobrio y verificable (estilo suizo); sin títulos 
 | Deployment | Vercel |
 | i18n | next-intl (ES / DE / EN) |
 | Styling | Tailwind CSS v4 |
-| Animation | Framer Motion 12 |
+| Animation | CSS transitions, respetando `prefers-reduced-motion` (Framer Motion no instalado, ver ADR-0004) |
 
 ## COMANDOS (TRIGGERS)
 | Comando | Acción |
@@ -71,7 +71,7 @@ middleware.ts           ← next-intl + Supabase session refresh
 ## ESTÁNDARES UI/UX
 - **Dark mode nativo**: background `#060606`, glassmorphism con `rgba(255,255,255,0.04)`
 - **Grid system**: max-w-6xl, px-6, gap-5/gap-6
-- **Animaciones**: Framer Motion `initial/animate/transition` — `once: true` en scroll triggers
+- **Animaciones**: CSS transitions mínimas; respetar `prefers-reduced-motion`. Sin Framer Motion (ver ADR-0004)
 - **Tipografía**: Geist Sans variable, tracking-tight en headings, text-white/50 para muted
 - **Badges Shields.io**: stack, compliance, deployment status en READMEs
 - **Diagramas Mermaid**: arquitectura, flujos de datos, ERD en docs/
@@ -89,6 +89,6 @@ middleware.ts           ← next-intl + Supabase session refresh
 | `invoice-auto` | Avanzado | Claude Vision AI, Supabase, PWA |
 | `cv-platform` | Production-ready | Node.js/Express, PostgreSQL, Twilio |
 | `matchpoint-ai` | Fase 3 MVP | Claude Sonnet 4.6, 4D matching |
-| `vidal-pro-portfolio` | Publicado | Next.js 16, next-intl, Framer Motion |
+| `vidal-pro-portfolio` | Publicado | Next.js 16, next-intl, Tailwind 4 |
 | `Ticket System` | En desarrollo | Next.js 15, AI Triaging, DSG |
 | `vidal-standards` | Referencia | Este repositorio |

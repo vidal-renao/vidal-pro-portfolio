@@ -1,0 +1,26 @@
+# Changelog
+
+Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
+
+## [Unreleased] — feat/portfolio-v3-2026-12
+
+### Añadido
+- Proyecto ReservaFácil con estado `in-development` (ES/DE/EN) y enlaces a demo y repositorio (ADR-0001).
+- `ItemList` JSON-LD en la home (ADR-0002).
+- Marca VE «A+» y nuevos iconos PNG (ADR-0005).
+- Tests `portfolio-v3-*` (estado, proyectos, ReservaFácil, ItemList, CLS, LCP, marca, a11y).
+- Documentación: spec, plan, auditoría, mapa de alineación, ADRs, informe de validación.
+
+### Cambiado
+- Orden y datos de los proyectos (11 en total); HelpDesk marcado como demo, enlace de repositorio corregido; dnamar sin enlace de código.
+- Fuente Geist con `display: "optional"` (CLS 0 en local) (ADR-0003).
+- Imagen de la página de detalle con `fetchPriority="high"`.
+- `CLAUDE.md`: sin Framer Motion (ADR-0004).
+
+### Eliminado
+- MatchPoint AI del portfolio y del CV generado (`lib/cv/profileContent.ts`).
+
+### Pendiente / conocido
+- LCP móvil local mediano 2,8 s frente al objetivo 2,5 s (coste en JS de hilo principal). Producción: Unknown.
+- PDF estático del CV y repo público `matchpoint-ai`: discrepancias D1–D14 en `docs/qa/alignment-map.md`.
+- Banners de marca con la marca antigua.
