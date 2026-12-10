@@ -44,6 +44,8 @@ test.describe("CV generator (PR B)", () => {
       const body = await res.body();
       expect(body.subarray(0, 2).toString()).toBe("PK");
       expect(body.length).toBeGreaterThan(20_000);
+      // the portrait is cropped to a PNG; a plain image1.jpg means the shaping step fell back
+      expect(body.includes("word/media/image1.png")).toBe(true);
     }
   });
 

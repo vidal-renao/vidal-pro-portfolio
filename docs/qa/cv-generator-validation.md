@@ -11,7 +11,7 @@ Fecha: 2026-12-10 · Rama PR C `feat/cv-generator-word`
 | 3 plantillas × 3 perfiles en PDF, ≤ 2 páginas | E2E `cv-generator.spec.ts` (CI) | Verified en CI (PR B, commit `d5f35a2`) |
 | Word: 3 plantillas × 3 perfiles, mismos hechos que PDF | `tests/unit/cv-docx.spec.ts` (9 casos); render LibreOffice de General Modern y Executive revisado a ojo | Verified (LibreOffice); Word real: Pending |
 | Descarga Word por API con opciones | E2E `cv-generator.spec.ts` | Pending (CI de la PR C) |
-| Foto circular/rect/enmarcada en Word | `lib/cv/cvPhoto.ts` | Implemented, no probado con `sharp` en esta VM (binario de Windows) |
+| Foto circular/rect/enmarcada en Word | `lib/cv/cvPhoto.ts` (`next/og`); E2E comprueba que el Word lleva `image1.png`; en la vista previa de `287f5ee` salió `image1.jpg` (sharp no disponible) | Corregido en la rama, Pending de CI |
 | `/cv` noindex, enlazado desde Contacto | E2E | Pending (CI de la PR C) |
 
 ## Límites conocidos

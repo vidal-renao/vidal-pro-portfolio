@@ -10,13 +10,13 @@ El CV existía como vista de impresión (PDF) y un generador Word independiente,
 - **Plantillas por CSS/variables** (ATS, Modern, Executive) y **tema derivado** de un color (`lib/cv/themes.ts`) con contraste WCAG ≥ 4,5 validado. Executive + petróleo conserva el diseño anterior.
 - **Opciones validadas en el servidor** con Zod y valores por defecto seguros (`lib/cv/options.ts`); nada llega sin validar a CSS ni a HTML.
 - **Perfil General** (tercer perfil): condensado a 2 páginas con selección explícita; `PageFit` aprieta el espaciado si aún se pasa.
-- **Word con paridad:** barra lateral real (celda sombreada), colores del tema y foto recortada con `sharp` (carga perezosa; si no está, se usa el JPEG original).
+- **Word con paridad:** barra lateral real (celda sombreada), colores del tema y foto recortada con `next/og` (PNG transparente; si falla, se usa el JPEG original).
 - **`/[locale]/cv` es `noindex`:** herramienta parametrizable; acceso desde la caja de descarga de Contacto.
 
 ## Consecuencias
 - Cambiar contenido de un perfil = un solo sitio. El test `cv-data.spec.ts` impide teléfonos/enlaces duplicados.
 - El número de páginas depende de la fuente (Segoe UI no existe en CI/Linux): la comprobación E2E mide en Chromium de CI con `PageFit` activo; la comprobación final de maquetación es visual.
-- `sharp` no es dependencia declarada (viene con Next.js): riesgo aceptado con fallback.
+- Se probó primero `sharp` (no declarado, viene con Next.js): en Vercel no estaba disponible y el Word salía con el JPEG sin recortar; se sustituyó por `next/og`.
 
 ## Pendiente
 - Validar a mano el Word en Microsoft Word (se probó con LibreOffice, no con Word).
