@@ -526,11 +526,16 @@
     ],
     "footerNote": "Referenzen auf Anfrage verfügbar"
   },
+  "cvGeneral": {
+    "role": "IT Systems Administrator & Full-Stack Developer",
+    "specialties": "Microsoft 365 · Entra ID · Windows Server · Active Directory · Next.js · TypeScript · Supabase · KI-Automatisierung",
+    "profile": "IT-Fachkraft, die Systemadministration mit KI-Automatisierung und Full-Stack-Entwicklung verbindet: über ein Jahrzehnt in der IT, davon mehr als 8 Jahre in IT-Betrieb und Support für KMU und Unternehmen. Systeme: Windows Server, Active Directory, Microsoft 365, hybride Identität sowie 1st- und 2nd-Level-Support, mit Support für 500+ Benutzer an mehreren Standorten, dazu PowerShell-Automatisierung. KI und Entwicklung: KI-Workflow-Automatisierung in eigenen Projekten wie FlowPilot AI, Orchestrierung von KI-Agenten mit der Claude API, Claude Code und OpenAI Codex CLI sowie SaaS-Anwendungen mit Next.js, TypeScript und Supabase. Englisch C1, Deutsch B2, Spanisch Muttersprache. EU-Bürger mit Ausweis B."
+  },
   "cvSystems": {
     "role": "IT System Engineer · Microsoft 365, Cloud & Infrastruktur",
     "specialties": "Microsoft 365 · Entra ID / Hybrid Identity · Windows Server · Active Directory · Backup & Recovery · 1st/2nd-Level-Support",
     "profile": "IT System Engineer mit über 8 Jahren Erfahrung in IT-Betrieb und Support für KMU und Unternehmen: Planung, Implementierung, Migration sowie 1st- & 2nd-Level-Support vor Ort und remote. Berufliche Erfahrung mit Windows Server, Active Directory und GPO, Benutzeranlage und -deaktivierung sowie hybrider Identität: Konfiguration und Überwachung der Synchronisierung lokaler Benutzer mit Microsoft Entra ID über Entra Connect, inklusive Behebung von Zugriffsproblemen beim Onboarding. Administration von Microsoft 365 (Exchange, Teams, SharePoint, Intune, Defender, MFA), VMware vSphere und Hyper-V, NAS/SAN-Storage, Backup und Wiederherstellung mit Veeam Backup & Replication und Acronis Cyber Protect, Netzwerke und Firewalls. PowerShell-Automatisierung für Onboarding, Konfigurationen und Installationen. Incident- und Request-Management nach ITIL in ServiceNow und Jira, darunter rund 1,5 Jahre im Service Desk einer Bank und Support für 500+ Benutzer an mehreren Standorten. Verständliche Erklärungen, Empathie und aktives Zuhören im Umgang mit Anwendern. Sofort verfügbar in der Schweiz und Liechtenstein (80–100 %). Englisch C1, Deutsch B2, Spanisch Muttersprache. EU-Bürger mit Ausweis B.",
-    "residency": "EU-Bürger | Ausweis B (5 J.)",
+    "residency": "EU-Bürger | Ausweis B",
     "nationality": "Nationalität: Spanisch (EU-Staatsbürger)",
     "license": "Führerschein Kat. B",
     "educationTitle": "Ausbildung",

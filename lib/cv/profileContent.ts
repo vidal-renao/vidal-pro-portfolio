@@ -3,7 +3,7 @@
  * Each CV variant shows its relevant roles in full and condenses the rest into one line.
  * Highlight indices refer to `experience.roles[].highlights`, which keep the same order in DE/EN/ES.
  */
-export type CvVariant = "fullstack" | "systems";
+export type CvVariant = "fullstack" | "systems" | "general";
 
 export interface CvRole {
   id: string;
@@ -38,7 +38,7 @@ interface VariantPlan {
   projects: readonly string[];
 }
 
-const PLANS: Record<CvVariant, VariantPlan> = {
+const PLANS: Record<Exclude<CvVariant, "general">, VariantPlan> = {
   systems: {
     full: {
       // Own projects: only the Microsoft 365 / hybrid identity labs belong to the systems CV.
@@ -67,12 +67,42 @@ const PLANS: Record<CvVariant, VariantPlan> = {
   },
 };
 
+/** Union of two highlight rules: every bullet either profile shows, in original order. */
+function mergeRules(a: HighlightRule | undefined, b: HighlightRule | undefined): HighlightRule | undefined {
+  if (a === undefined) return b;
+  if (b === undefined) return a;
+  const indices = (rule: HighlightRule): number[] | "all" =>
+    rule === "all" ? "all" : typeof rule === "number" ? Array.from({ length: rule }, (_, i) => i) : rule;
+  const ia = indices(a);
+  const ib = indices(b);
+  if (ia === "all" || ib === "all") return "all";
+  return [...new Set([...ia, ...ib])].sort((x, y) => x - y);
+}
+
+/**
+ * General profile: every role either profile shows in full, with the union of their bullets,
+ * the certifications of both and the four key software projects. Competencies and knowledge
+ * are composed from both profiles' own lists by the renderer (see `selectCompetencies`).
+ */
+const GENERAL_PLAN: VariantPlan = {
+  full: Object.fromEntries(
+    [...new Set([...Object.keys(PLANS.systems.full), ...Object.keys(PLANS.fullstack.full)])].map((id) => [id, mergeRules(PLANS.systems.full[id], PLANS.fullstack.full[id]) as HighlightRule]),
+  ),
+  certIds: [...new Set([...(PLANS.systems.certIds as readonly string[]), ...(PLANS.fullstack.certIds as readonly string[])])],
+  competencies: "all",
+  projects: PLANS.fullstack.projects.slice(0, 4),
+};
+
+function planFor(variant: CvVariant): VariantPlan {
+  return variant === "general" ? GENERAL_PLAN : PLANS[variant];
+}
+
 export function selectProjectSlugs(variant: CvVariant): readonly string[] {
-  return PLANS[variant].projects;
+  return planFor(variant).projects;
 }
 
 export function selectCompetencies(competencies: string[], variant: CvVariant): string[] {
-  const indices = PLANS[variant].competencies;
+  const indices = planFor(variant).competencies;
   return indices === "all" ? competencies : indices.map((i) => competencies[i]).filter((c): c is string => Boolean(c));
 }
 
@@ -88,7 +118,7 @@ function pick(highlights: string[], rule: HighlightRule): string[] {
 }
 
 export function selectRoles(roles: CvRole[], variant: CvVariant): { full: CvRole[]; other: CvRole[] } {
-  const plan = PLANS[variant].full;
+  const plan = planFor(variant).full;
   const full: CvRole[] = [];
   const other: CvRole[] = [];
   for (const role of roles) {
@@ -100,7 +130,7 @@ export function selectRoles(roles: CvRole[], variant: CvVariant): { full: CvRole
 }
 
 export function selectCerts(certs: CvCert[], variant: CvVariant): CvCert[] {
-  const ids = PLANS[variant].certIds;
+  const ids = planFor(variant).certIds;
   return ids === "all" ? certs : certs.filter((c) => ids.includes(c.id));
 }
 
@@ -110,9 +140,4 @@ export function otherRoleLine(role: CvRole): string {
   return `${head} (${role.period})`;
 }
 
-const CV_LOCATION: Record<string, string> = { de: "Schweiz & Liechtenstein", en: "Switzerland & Liechtenstein", es: "Suiza y Liechtenstein" };
-
-/** Home location in the CV's own language. */
-export function cvLocation(locale: string): string {
-  return CV_LOCATION[locale] ?? CV_LOCATION.en;
-}
+export { cvLocation } from "./cvData";
