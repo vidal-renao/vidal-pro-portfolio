@@ -1,0 +1,112 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { EMAIL_ADDRESSES } from "@/lib/cv/emailVariants";
+import { CV_LOCALES, CV_PALETTES, CV_PHOTO_SHAPES, CV_PROFILES, CV_TEMPLATES, type CvOptions } from "@/lib/cv/options";
+import { contrastRatio, resolveTheme } from "@/lib/cv/themes";
+
+type Copy = Record<string, string>;
+const COPY: Record<string, Copy> = {
+  en: { title: "CV generator", intro: "Choose profile, design, colour and language. The preview updates as you change it; the PDF opens the print view.", profile: "Profile", template: "Template", palette: "Colour", custom: "Custom colour", photo: "Photo", photoOn: "Show photo", shape: "Photo shape", lang: "Language", email: "Contact email", pdf: "Open PDF", pages: "pages", fits: "Fits the 2-page target", over: "Over 2 pages", lowContrast: "Low contrast: the text colour was adjusted automatically.", preview: "Preview",
+    fullstack: "Fullstack & AI", systems: "IT systems", general: "General", ats: "ATS (one column)", modern: "Modern (sidebar)", executive: "Executive (header band)", circle: "Circle", rect: "Rectangle", framed: "Framed" },
+  de: { title: "Lebenslauf-Generator", intro: "Profil, Design, Farbe und Sprache wählen. Die Vorschau aktualisiert sich sofort; das PDF öffnet die Druckansicht.", profile: "Profil", template: "Vorlage", palette: "Farbe", custom: "Eigene Farbe", photo: "Foto", photoOn: "Foto anzeigen", shape: "Fotoform", lang: "Sprache", email: "Kontakt-E-Mail", pdf: "PDF öffnen", pages: "Seiten", fits: "Im 2-Seiten-Ziel", over: "Mehr als 2 Seiten", lowContrast: "Schwacher Kontrast: Die Textfarbe wurde automatisch angepasst.", preview: "Vorschau",
+    fullstack: "Fullstack & KI", systems: "IT-Systeme", general: "Allgemein", ats: "ATS (einspaltig)", modern: "Modern (Seitenleiste)", executive: "Executive (Kopfband)", circle: "Kreis", rect: "Rechteck", framed: "Mit Rahmen" },
+  es: { title: "Generador de CV", intro: "Elige perfil, diseño, color e idioma. La vista previa se actualiza al instante; el PDF abre la vista de impresión.", profile: "Perfil", template: "Plantilla", palette: "Color", custom: "Color personalizado", photo: "Foto", photoOn: "Mostrar foto", shape: "Forma de la foto", lang: "Idioma", email: "Correo de contacto", pdf: "Abrir PDF", pages: "páginas", fits: "Cumple el objetivo de 2 páginas", over: "Más de 2 páginas", lowContrast: "Contraste bajo: el color del texto se ajustó automáticamente.", preview: "Vista previa",
+    fullstack: "Fullstack e IA", systems: "Sistemas IT", general: "General", ats: "ATS (una columna)", modern: "Moderna (barra lateral)", executive: "Ejecutiva (banda superior)", circle: "Círculo", rect: "Rectángulo", framed: "Con marco" },
+};
+const LANG_NAMES = { de: "Deutsch", en: "English", es: "Español" } as const;
+const PAGE_PX = 210 * (96 / 25.4);
+
+function toQuery(o: CvOptions): string {
+  const q = new URLSearchParams({ variant: o.variant, template: o.template, palette: o.palette, photo: o.photo ? "1" : "0", shape: o.shape, email: o.email });
+  if (o.accent) q.set("accent", o.accent);
+  return q.toString();
+}
+
+export function CvGenerator({ locale, initial }: { locale: string; initial: CvOptions }) {
+  const t = COPY[locale] ?? COPY.en;
+  const [o, setO] = useState<CvOptions>(initial);
+  const [pages, setPages] = useState<number | null>(null);
+  const [height, setHeight] = useState(1123);
+  const [scale, setScale] = useState(1);
+  const box = useRef<HTMLDivElement>(null);
+  const set = <K extends keyof CvOptions>(key: K, value: CvOptions[K]) => setO((prev) => ({ ...prev, [key]: value }));
+  const query = useMemo(() => toQuery(o), [o]);
+  const theme = useMemo(() => resolveTheme(o.palette, o.accent), [o.palette, o.accent]);
+  const adjusted = o.accent !== undefined && contrastRatio(o.accent, "#ffffff") < 4.5;
+
+  useEffect(() => {
+    window.history.replaceState(null, "", `?${query}&lang=${o.lang}`);
+  }, [query, o.lang]);
+
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin || e.data?.type !== "cv-pages") return;
+      setPages(Number(e.data.pages));
+      setHeight(Number(e.data.height) || 1123);
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, []);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setScale(Math.min(1, el.clientWidth / PAGE_PX)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const chip = (active: boolean) => `min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors ${active ? "border-sys/60 bg-sys/15 text-sys-soft" : "border-line-strong text-muted hover:border-white/40 hover:bg-white/[0.05] hover:text-ink"}`;
+  const row = "flex flex-wrap items-center gap-2";
+  const label = "w-full text-sm text-dim sm:w-auto sm:min-w-32";
+  const previewSrc = `/${o.lang}/print?${query}&preview=1`;
+
+  return (
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      <div className="flex flex-col gap-4 rounded-3xl border border-line-strong bg-raised p-5">
+        <div role="group" aria-label={t.profile} className={row}>
+          <span className={label}>{t.profile}</span>
+          {CV_PROFILES.map((v) => <button key={v} type="button" aria-pressed={o.variant === v} onClick={() => set("variant", v)} className={chip(o.variant === v)}>{t[v]}</button>)}
+        </div>
+        <div role="group" aria-label={t.template} className={row}>
+          <span className={label}>{t.template}</span>
+          {CV_TEMPLATES.map((v) => <button key={v} type="button" aria-pressed={o.template === v} onClick={() => set("template", v)} className={chip(o.template === v)}>{t[v]}</button>)}
+        </div>
+        <div role="group" aria-label={t.palette} className={row}>
+          <span className={label}>{t.palette}</span>
+          {CV_PALETTES.map((p) => (
+            <button key={p} type="button" aria-label={p} aria-pressed={o.palette === p && !o.accent} title={p} onClick={() => setO((prev) => ({ ...prev, palette: p, accent: undefined }))}
+              className={`h-9 w-9 rounded-full border-2 ${o.palette === p && !o.accent ? "border-white" : "border-transparent"}`} style={{ background: resolveTheme(p, undefined).accent }} />
+          ))}
+        </div>
+        <div className={row}>
+          <label htmlFor="cv-accent" className={label}>{t.custom}</label>
+          <input id="cv-accent" type="color" value={o.accent ?? theme.accent} onChange={(e) => set("accent", e.target.value)} className="h-10 w-14 cursor-pointer rounded border border-line-strong bg-transparent" />
+          <span className="text-sm text-muted">{o.accent ?? theme.accent}</span>
+          {adjusted && <p className="w-full text-xs text-dim">{t.lowContrast}</p>}
+        </div>
+        <div className={row}>
+          <span className={label}>{t.photo}</span>
+          <button type="button" aria-pressed={o.photo} onClick={() => set("photo", !o.photo)} className={chip(o.photo)}>{t.photoOn}</button>
+          {o.photo && CV_PHOTO_SHAPES.map((s) => <button key={s} type="button" aria-pressed={o.shape === s} onClick={() => set("shape", s)} className={chip(o.shape === s)}>{t[s]}</button>)}
+        </div>
+        <div role="group" aria-label={t.lang} className={row}>
+          <span className={label}>{t.lang}</span>
+          {CV_LOCALES.map((l) => <button key={l} type="button" aria-pressed={o.lang === l} onClick={() => set("lang", l)} className={chip(o.lang === l)}>{LANG_NAMES[l]}</button>)}
+        </div>
+        <div role="group" aria-label={t.email} className={row}>
+          <span className={label}>{t.email}</span>
+          {(Object.keys(EMAIL_ADDRESSES) as CvOptions["email"][]).map((e) => <button key={e} type="button" aria-pressed={o.email === e} onClick={() => set("email", e)} className={chip(o.email === e)}>{EMAIL_ADDRESSES[e]}</button>)}
+        </div>
+        <a href={`/${o.lang}/print?${query}&print=1`} target="_blank" rel="noopener noreferrer" className="file-link flex min-h-11 items-center justify-center rounded-lg border border-line bg-white/[0.04] text-sm font-semibold text-ink">{t.pdf}</a>
+        <p className="text-sm text-muted" aria-live="polite">{pages === null ? "…" : `${pages} ${t.pages} · ${pages <= 2 ? t.fits : t.over}`}</p>
+      </div>
+      <div ref={box} className="min-w-0" aria-label={t.preview}>
+        <div style={{ height: height * scale }} className="overflow-hidden rounded-xl border border-line-strong bg-white">
+          <iframe title={t.preview} src={previewSrc} style={{ width: PAGE_PX, height, transform: `scale(${scale})`, transformOrigin: "top left", border: 0 }} />
+        </div>
+      </div>
+    </div>
+  );
+}

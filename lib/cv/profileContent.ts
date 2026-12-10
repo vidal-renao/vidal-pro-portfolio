@@ -52,7 +52,8 @@ const PLANS: Record<Exclude<CvVariant, "general">, VariantPlan> = {
     },
     certIds: ["ccna-training", "de-ecap-b2"],
     competencies: "all",
-    projects: [],
+    // Only systems projects here; AI/automation projects stay in the fullstack and general profiles.
+    projects: ["m365-lab", "helpdesk-ai"],
   },
   fullstack: {
     full: {
@@ -67,31 +68,62 @@ const PLANS: Record<Exclude<CvVariant, "general">, VariantPlan> = {
   },
 };
 
-/** Union of two highlight rules: every bullet either profile shows, in original order. */
-function mergeRules(a: HighlightRule | undefined, b: HighlightRule | undefined): HighlightRule | undefined {
-  if (a === undefined) return b;
-  if (b === undefined) return a;
-  const indices = (rule: HighlightRule): number[] | "all" =>
-    rule === "all" ? "all" : typeof rule === "number" ? Array.from({ length: rule }, (_, i) => i) : rule;
-  const ia = indices(a);
-  const ib = indices(b);
-  if (ia === "all" || ib === "all") return "all";
-  return [...new Set([...ia, ...ib])].sort((x, y) => x - y);
-}
-
 /**
- * General profile: every role either profile shows in full, with the union of their bullets,
- * the certifications of both and the four key software projects. Competencies and knowledge
- * are composed from both profiles' own lists by the renderer (see `selectCompetencies`).
+ * General profile, condensed to fit two pages: the four most relevant roles in full with a short,
+ * explicit bullet selection (the other roles become one line each), both certification sets, and
+ * a hand-picked subset of competencies and knowledge rows from each profile's own lists.
  */
 const GENERAL_PLAN: VariantPlan = {
-  full: Object.fromEntries(
-    [...new Set([...Object.keys(PLANS.systems.full), ...Object.keys(PLANS.fullstack.full)])].map((id) => [id, mergeRules(PLANS.systems.full[id], PLANS.fullstack.full[id]) as HighlightRule]),
-  ),
+  full: {
+    "freelance-2025": [0, 1, 2, 5],
+    "lutelco-2021": [0, 3, 5, 8],
+    "nn-bank-2019": [0, 1],
+    "nsc-2017": [0, 2],
+  },
   certIds: [...new Set([...(PLANS.systems.certIds as readonly string[]), ...(PLANS.fullstack.certIds as readonly string[])])],
   competencies: "all",
-  projects: PLANS.fullstack.projects.slice(0, 4),
+  projects: [...new Set([...PLANS.systems.projects, ...PLANS.fullstack.projects])],
 };
+
+/** Indices into each profile's own (same-order in DE/EN/ES) competency and knowledge lists. */
+const GENERAL_PICKS = {
+  competencies: { fullstack: [0, 1, 2, 6], systems: [4, 5, 6, 8] },
+  knowledge: { fullstack: [0, 1, 2, 5], systems: [1, 2, 3] },
+} as const;
+
+function picked<T>(items: T[], indices: readonly number[]): T[] {
+  return indices.map((i) => items[i]).filter((x): x is T => x !== undefined);
+}
+
+/** General competencies: four software + four systems entries. */
+export function selectGeneralCompetencies(fullstack: string[], systems: string[]): string[] {
+  const c = GENERAL_PICKS.competencies;
+  return [...picked(fullstack, c.fullstack), ...picked(systems, c.systems)];
+}
+
+/** General knowledge rows: software rows first, then systems rows. */
+export function selectGeneralKnowledge(fullstack: CvKnowledge[], systems: CvKnowledge[]): CvKnowledge[] {
+  const k = GENERAL_PICKS.knowledge;
+  return [...picked(fullstack, k.fullstack), ...picked(systems, k.systems)];
+}
+
+export type CvProjectGroupId = "systems" | "ai";
+export interface CvProjectGroupPlan {
+  /** null = a single ungrouped list (fullstack and systems profiles). */
+  id: CvProjectGroupId | null;
+  slugs: readonly string[];
+}
+
+/** Projects for the CV; the general profile groups them under Systems and AI & automation. */
+export function selectProjectGroups(variant: CvVariant): CvProjectGroupPlan[] {
+  if (variant !== "general") return planFor(variant).projects.length > 0 ? [{ id: null, slugs: planFor(variant).projects }] : [];
+  const systems = PLANS.systems.projects;
+  const ai = GENERAL_PLAN.projects.filter((slug) => !systems.includes(slug));
+  return [
+    { id: "systems", slugs: systems },
+    { id: "ai", slugs: ai },
+  ];
+}
 
 function planFor(variant: CvVariant): VariantPlan {
   return variant === "general" ? GENERAL_PLAN : PLANS[variant];

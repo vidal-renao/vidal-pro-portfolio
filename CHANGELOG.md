@@ -2,6 +2,21 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/cv-generator-ui (PR B, SPEC-CV-GEN-001)
+
+### Añadido
+- Renderer único del CV (`components/features/cv/CvDocument.tsx`, `lib/cv/cvView.ts`) con 3 plantillas (ATS, Modern con barra lateral, Executive = aspecto anterior), 10 paletas + color personalizado y tema validado por contraste (`lib/cv/themes.ts`).
+- Foto opcional (circular, rectangular, enmarcada); en ATS queda fuera del flujo de texto.
+- `PageFit`: ajusta el espaciado para mantener el CV en 2 páginas y avisa al visor.
+- Página `/[locale]/cv` (generador con vista previa en vivo, PDF por idioma). `noindex`, sin enlace en la navegación hasta la PR C.
+- Perfil General completo en PDF: proyectos agrupados «Sistemas» / «IA y automatización».
+
+### Cambiado
+- Perfil Sistemas: proyectos M365 Lab y HelpDesk AI (los de IA siguen en Fullstack y General).
+- La vista `/print` usa `parseCvOptions`; los enlaces del formulario de contacto fijan `template=executive&palette=petrol` para conservar el diseño actual. Pie «nacionalidad · carnet» en todos los perfiles.
+- `robots.txt`: `Disallow` también para `/<locale>/cv`.
+- Word (`/api/download`) sin cambios: el perfil General cae a Fullstack hasta la PR C.
+
 ## [Unreleased] — feat/cv-generator-data (PR A, SPEC-CV-GEN-001)
 
 ### Añadido

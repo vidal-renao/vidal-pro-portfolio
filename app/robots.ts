@@ -10,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", ...routing.locales.map((locale) => `/${locale}/print`)],
+        disallow: ["/api/", ...routing.locales.map((locale) => `/${locale}/print`), ...routing.locales.map((locale) => `/${locale}/cv`)],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
