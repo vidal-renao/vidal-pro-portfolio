@@ -2,23 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EMAIL_ADDRESSES } from "@/lib/cv/emailVariants";
-import { CV_LOCALES, CV_PALETTES, CV_PHOTO_SHAPES, CV_PROFILES, CV_TEMPLATES, type CvOptions } from "@/lib/cv/options";
+import { CV_BORDER_COLOR_NAMES, CV_LOCALES, CV_PALETTES, CV_PHOTO_BORDERS, CV_PHOTO_FOCUS, CV_PHOTO_SHAPES, CV_PHOTO_TONES, CV_PROFILES, CV_TEMPLATES, type CvOptions } from "@/lib/cv/options";
 import { contrastRatio, resolveTheme } from "@/lib/cv/themes";
 
 type Copy = Record<string, string>;
 const COPY: Record<string, Copy> = {
   en: { title: "CV generator", intro: "Choose profile, design, colour and language. The preview updates as you change it; the PDF opens the print view; Word keeps the same design.", profile: "Profile", template: "Template", palette: "Colour", custom: "Custom colour", photo: "Photo", photoOn: "Show photo", shape: "Photo shape", lang: "Language", email: "Contact email", pdf: "Open PDF", word: "Download Word", pages: "pages", fits: "Fits the 2-page target", over: "Over 2 pages", lowContrast: "Low contrast: the text colour was adjusted automatically.", preview: "Preview",
-    fullstack: "Fullstack & AI", systems: "IT systems", general: "General", ats: "ATS (one column)", modern: "Modern (sidebar)", executive: "Executive (header band)", circle: "Circle", rect: "Rectangle", framed: "Framed" },
+    fullstack: "Fullstack & AI", systems: "IT systems", general: "General", ats: "ATS (one column)", modern: "Modern (sidebar)", executive: "Executive (header band)", circle: "Circle", rounded: "Rounded", square: "Square", border: "Border", none: "None", thin: "Thin", medium: "Medium", borderColor: "Border colour", accent: "Accent", white: "White", dark: "Dark", customBorder: "Custom border colour", tone: "Tone", color: "Colour", mono: "Black & white", focus: "Framing", top: "Top", center: "Centre" },
   de: { title: "Lebenslauf-Generator", intro: "Profil, Design, Farbe und Sprache wählen. Die Vorschau aktualisiert sich sofort; das PDF öffnet die Druckansicht.", profile: "Profil", template: "Vorlage", palette: "Farbe", custom: "Eigene Farbe", photo: "Foto", photoOn: "Foto anzeigen", shape: "Fotoform", lang: "Sprache", email: "Kontakt-E-Mail", pdf: "PDF öffnen", word: "Word herunterladen", pages: "Seiten", fits: "Im 2-Seiten-Ziel", over: "Mehr als 2 Seiten", lowContrast: "Schwacher Kontrast: Die Textfarbe wurde automatisch angepasst.", preview: "Vorschau",
-    fullstack: "Fullstack & KI", systems: "IT-Systeme", general: "Allgemein", ats: "ATS (einspaltig)", modern: "Modern (Seitenleiste)", executive: "Executive (Kopfband)", circle: "Kreis", rect: "Rechteck", framed: "Mit Rahmen" },
+    fullstack: "Fullstack & KI", systems: "IT-Systeme", general: "Allgemein", ats: "ATS (einspaltig)", modern: "Modern (Seitenleiste)", executive: "Executive (Kopfband)", circle: "Kreis", rounded: "Abgerundet", square: "Quadrat", border: "Rahmen", none: "Ohne", thin: "Dünn", medium: "Mittel", borderColor: "Rahmenfarbe", accent: "Akzent", white: "Weiss", dark: "Dunkel", customBorder: "Eigene Rahmenfarbe", tone: "Farbton", color: "Farbe", mono: "Schwarzweiss", focus: "Ausschnitt", top: "Oben", center: "Mitte" },
   es: { title: "Generador de CV", intro: "Elige perfil, diseño, color e idioma. La vista previa se actualiza al instante; el PDF abre la vista de impresión.", profile: "Perfil", template: "Plantilla", palette: "Color", custom: "Color personalizado", photo: "Foto", photoOn: "Mostrar foto", shape: "Forma de la foto", lang: "Idioma", email: "Correo de contacto", pdf: "Abrir PDF", word: "Descargar Word", pages: "páginas", fits: "Cumple el objetivo de 2 páginas", over: "Más de 2 páginas", lowContrast: "Contraste bajo: el color del texto se ajustó automáticamente.", preview: "Vista previa",
-    fullstack: "Fullstack e IA", systems: "Sistemas IT", general: "General", ats: "ATS (una columna)", modern: "Moderna (barra lateral)", executive: "Ejecutiva (banda superior)", circle: "Círculo", rect: "Rectángulo", framed: "Con marco" },
+    fullstack: "Fullstack e IA", systems: "Sistemas IT", general: "General", ats: "ATS (una columna)", modern: "Moderna (barra lateral)", executive: "Ejecutiva (banda superior)", circle: "Círculo", rounded: "Redondeada", square: "Cuadrada", border: "Borde", none: "Sin borde", thin: "Fino", medium: "Medio", borderColor: "Color del borde", accent: "Acento", white: "Blanco", dark: "Oscuro", customBorder: "Color de borde propio", tone: "Tono", color: "Color", mono: "Blanco y negro", focus: "Encuadre", top: "Arriba", center: "Centro" },
 };
 const LANG_NAMES = { de: "Deutsch", en: "English", es: "Español" } as const;
 const PAGE_PX = 210 * (96 / 25.4);
 
 function toQuery(o: CvOptions): string {
-  const q = new URLSearchParams({ variant: o.variant, template: o.template, palette: o.palette, photo: o.photo ? "1" : "0", shape: o.shape, email: o.email });
+  const q = new URLSearchParams({ variant: o.variant, template: o.template, palette: o.palette, photo: o.photo ? "1" : "0", shape: o.shape, border: o.border, borderColor: o.borderColor, photoTone: o.photoTone, photoFocus: o.photoFocus, email: o.email });
   if (o.accent) q.set("accent", o.accent);
   return q.toString();
 }
@@ -89,11 +89,37 @@ export function CvGenerator({ locale, initial }: { locale: string; initial: CvOp
         <div className={row}>
           <span className={label}>{t.photo}</span>
           <button type="button" aria-pressed={o.photo} onClick={() => set("photo", !o.photo)} className={chip(o.photo)}>{t.photoOn}</button>
-          {o.photo && CV_PHOTO_SHAPES.map((s) => <button key={s} type="button" aria-pressed={o.shape === s} onClick={() => set("shape", s)} className={chip(o.shape === s)}>{t[s]}</button>)}
         </div>
-        <div role="group" aria-label={t.lang} className={row}>
-          <span className={label}>{t.lang}</span>
-          {CV_LOCALES.map((l) => <button key={l} type="button" aria-pressed={o.lang === l} onClick={() => set("lang", l)} className={chip(o.lang === l)}>{LANG_NAMES[l]}</button>)}
+        {o.photo && (
+          <div data-cv-photo-controls className="flex flex-col gap-3 rounded-2xl border border-line p-3">
+            <div role="group" aria-label={t.shape} className={row}>
+              <span className={label}>{t.shape}</span>
+              {CV_PHOTO_SHAPES.map((s) => <button key={s} type="button" aria-pressed={o.shape === s} onClick={() => set("shape", s)} className={chip(o.shape === s)}>{t[s]}</button>)}
+            </div>
+            <div role="group" aria-label={t.border} className={row}>
+              <span className={label}>{t.border}</span>
+              {CV_PHOTO_BORDERS.map((s) => <button key={s} type="button" aria-pressed={o.border === s} onClick={() => set("border", s)} className={chip(o.border === s)}>{t[s]}</button>)}
+            </div>
+            {o.border !== "none" && (
+              <div role="group" aria-label={t.borderColor} className={row}>
+                <span className={label}>{t.borderColor}</span>
+                {CV_BORDER_COLOR_NAMES.map((s) => <button key={s} type="button" aria-pressed={o.borderColor === s} onClick={() => set("borderColor", s)} className={chip(o.borderColor === s)}>{t[s]}</button>)}
+                <input aria-label={t.customBorder} type="color" value={o.borderColor.startsWith("#") ? o.borderColor : "#134e66"} onChange={(e) => set("borderColor", e.target.value as CvOptions["borderColor"])} className="h-10 w-14 cursor-pointer rounded border border-line-strong bg-transparent" />
+              </div>
+            )}
+            <div role="group" aria-label={t.tone} className={row}>
+              <span className={label}>{t.tone}</span>
+              {CV_PHOTO_TONES.map((s) => <button key={s} type="button" aria-pressed={o.photoTone === s} onClick={() => set("photoTone", s)} className={chip(o.photoTone === s)}>{t[s]}</button>)}
+            </div>
+            <div role="group" aria-label={t.focus} className={row}>
+              <span className={label}>{t.focus}</span>
+              {CV_PHOTO_FOCUS.map((s) => <button key={s} type="button" aria-pressed={o.photoFocus === s} onClick={() => set("photoFocus", s)} className={chip(o.photoFocus === s)}>{t[s]}</button>)}
+            </div>
+          </div>
+        )}
+        <div role="group" aria-label={t.lang} data-cv-lang className="flex items-center gap-1">
+          <span className="mr-1 text-xs text-dim">{t.lang}</span>
+          {CV_LOCALES.map((l) => <button key={l} type="button" lang={l} title={LANG_NAMES[l]} aria-label={LANG_NAMES[l]} aria-pressed={o.lang === l} onClick={() => set("lang", l)} className={`min-h-11 min-w-11 rounded-lg border px-2 text-xs font-semibold uppercase tracking-wide transition-colors ${o.lang === l ? "border-sys/60 bg-sys/15 text-sys-soft" : "border-line-strong text-muted hover:border-white/40 hover:bg-white/[0.05] hover:text-ink"}`}>{l}</button>)}
         </div>
         <div role="group" aria-label={t.email} className={row}>
           <span className={label}>{t.email}</span>

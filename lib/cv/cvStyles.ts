@@ -45,9 +45,11 @@ section { padding: 0 30px; margin-top: 10px; }
 .cv-foot-note { font-style: italic; }
 .cv-contact { list-style: none; }
 .cv-photo { flex: none; object-fit: cover; object-position: 50% 28%; }
-.cv-photo.is-circle { width: 112px; height: 112px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
-.cv-photo.is-rect { width: 112px; height: 128px; border-radius: 8px; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
-.cv-photo.is-framed { width: 112px; height: 128px; border-radius: 2px; border: 4px solid var(--cv-accent); outline: 2px solid #fff; outline-offset: -6px; }
+.cv-photo.is-circle { width: 112px; height: 112px; border-radius: 50%; }
+.cv-photo.is-rounded { width: 112px; height: 128px; border-radius: 8px; }
+.cv-photo.is-square { width: 112px; height: 128px; border-radius: 2px; }
+.cv-photo.is-center { object-position: 50% 50%; }
+.cv-photo.is-mono { filter: grayscale(1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* ── Executive: coloured header band (the original look) ── */
 .cv-t-executive .cv-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--cv-accent); color: var(--cv-on); padding: 20px 30px 18px; border-bottom: 4px solid var(--cv-mid); }
