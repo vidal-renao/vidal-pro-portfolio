@@ -2,17 +2,17 @@ import { test, expect } from "@playwright/test";
 import { CV_PALETTES, parseCvOptions } from "../../lib/cv/options";
 
 test("defaults are the approved ones", () => {
-  expect(parseCvOptions({}, "es")).toEqual({ variant: "fullstack", template: "ats", header: "auto", density: "normal", palette: "petrol", accent: undefined, photo: true, shape: "circle", border: "medium", borderColor: "white", photoTone: "color", photoFocus: "top", lang: "es", email: "outlook" });
+  expect(parseCvOptions({}, "es")).toEqual({ variant: "fullstack", template: "ats", header: "auto", density: "normal", palette: "petrol", accent: undefined, photo: true, shape: "circle", border: "medium", borderColor: "white", photoTone: "color", photoFocus: "top", sections: ["profile","competencies","projects","experience","knowledge","education","certs","languages"], lang: "es", email: "outlook" });
 });
 
 test("valid values are kept", () => {
-  const o = parseCvOptions({ variant: "general", template: "modern", header: "none", density: "compact", palette: "navy", accent: "#A1b2C3", photo: "0", shape: "rounded", border: "thin", borderColor: "#A1b2C3", photoTone: "mono", photoFocus: "center", lang: "de", email: "gmx" }, "es");
-  expect(o).toEqual({ variant: "general", template: "modern", header: "none", density: "compact", palette: "navy", accent: "#A1b2C3", photo: false, shape: "rounded", border: "thin", borderColor: "#A1b2C3", photoTone: "mono", photoFocus: "center", lang: "de", email: "gmx" });
+  const o = parseCvOptions({ variant: "general", template: "modern", header: "none", density: "compact", palette: "navy", accent: "#A1b2C3", photo: "0", shape: "rounded", border: "thin", borderColor: "#A1b2C3", photoTone: "mono", photoFocus: "center", sections: "experience,profile", lang: "de", email: "gmx" }, "es");
+  expect(o).toEqual({ variant: "general", template: "modern", header: "none", density: "compact", palette: "navy", accent: "#A1b2C3", photo: false, shape: "rounded", border: "thin", borderColor: "#A1b2C3", photoTone: "mono", photoFocus: "center", sections: ["experience", "profile"], lang: "de", email: "gmx" });
 });
 
 test("invalid values fall back to safe defaults", () => {
   const o = parseCvOptions({ variant: "x", template: "../etc", header: "huge", density: "tiny", palette: "pink", accent: "red; background:url(x)", photo: "yes", shape: "star", border: "huge", borderColor: "red; x:y", photoTone: "sepia", photoFocus: "left", lang: "fr", email: "evil@x.com" }, "en");
-  expect(o).toEqual({ variant: "fullstack", template: "ats", header: "auto", density: "normal", palette: "petrol", accent: undefined, photo: true, shape: "circle", border: "medium", borderColor: "white", photoTone: "color", photoFocus: "top", lang: "en", email: "outlook" });
+  expect(o).toEqual({ variant: "fullstack", template: "ats", header: "auto", density: "normal", palette: "petrol", accent: undefined, photo: true, shape: "circle", border: "medium", borderColor: "white", photoTone: "color", photoFocus: "top", sections: ["profile","competencies","projects","experience","knowledge","education","certs","languages"], lang: "en", email: "outlook" });
 });
 
 test("an unknown fallback locale becomes English and there are 10 palettes", () => {
