@@ -36,7 +36,7 @@ export async function shapePhoto(source: Buffer, shape: CvPhotoShape, accentHex:
     const res = new ImageResponse(box, { width: W, height: H });
     return { data: Buffer.from(await res.arrayBuffer()), type: "png", width: w, height: h };
   } catch (error) {
-    console.error("cv-photo: shaping failed, using the plain JPEG", error instanceof Error ? error.message : String(error));
+    console.error("cv-photo: shaping failed, using the plain JPEG", error instanceof Error ? error.message : String(error), `bytes=${source.length} head=${source.subarray(0, 8).toString("hex")}`);
     return fallback;
   }
 }
