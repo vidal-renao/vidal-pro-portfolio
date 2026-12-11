@@ -9,11 +9,26 @@ function isSupportedLocale(value: string): value is (typeof routing.locales)[num
   return (routing.locales as readonly string[]).includes(value);
 }
 
-// public/ is not on the serverless filesystem, so read the photo from our own origin
+// public/ is not on the serverless filesystem, so read the photo from our own origin.
+// Only a real JPEG/PNG is accepted: a protected preview answers with an HTML sign-in page,
+// which must never end up inside the Word file as a broken image.
+function isImage(bytes: Buffer): boolean {
+  const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
+  const png = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
+  return jpeg || png;
+}
+
 async function loadPhoto(origin: string): Promise<Buffer | undefined> {
   try {
-    const res = await fetch(`${origin}/Photo.jpg`, { cache: "force-cache" });
-    return res.ok ? Buffer.from(await res.arrayBuffer()) : undefined;
+    // Set by Vercel only when "Protection Bypass for Automation" is enabled (preview deployments).
+    const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+    const res = await fetch(`${origin}/Photo.jpg`, {
+      cache: "force-cache",
+      headers: bypass ? { "x-vercel-protection-bypass": bypass } : undefined,
+    });
+    if (!res.ok) return undefined;
+    const bytes = Buffer.from(await res.arrayBuffer());
+    return isImage(bytes) ? bytes : undefined;
   } catch {
     return undefined;
   }
