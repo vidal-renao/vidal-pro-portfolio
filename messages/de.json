@@ -722,7 +722,8 @@
       "rights": "Alle Rechte vorbehalten.",
       "top": "Nach oben",
       "tagline": "IT-Systemadministration · Full-Stack-Entwicklung",
-      "explore": "Entdecken"
+      "explore": "Entdecken",
+    "analytics": "Anonyme, cookiefreie Besuchsstatistik (Vercel Web Analytics). Es werden keine Personenprofile erstellt."
     },
     "scroll": {
       "navigation": "Abschnittsnavigation",

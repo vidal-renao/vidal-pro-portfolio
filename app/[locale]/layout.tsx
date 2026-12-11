@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { geistSans } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/content/site";
 import "@/app/globals.css";
 
@@ -127,6 +128,8 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale, degreeNames)).replace(/</g, "\\u003c") }} />
         {children}
+        {/* Cookie-free visit statistics; production deployments only, so previews, CI and local runs send nothing. */}
+        {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>
     </html>
   );
