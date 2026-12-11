@@ -43,7 +43,8 @@ test.describe("CV sections: visibility, order and memory", () => {
     // the last of profile/experience cannot be switched off
     await list.locator('[data-cv-section="profile"] button').first().click();
     await expect(list.locator('[data-cv-section="experience"] button').first()).toHaveAttribute("aria-disabled", "true");
-    await list.locator('[data-cv-section="experience"] button').first().click();
+    // aria-disabled buttons are not "enabled" for Playwright, so force the click: it must stay a no-op
+    await list.locator('[data-cv-section="experience"] button').first().click({ force: true });
     await expect(list.locator('[data-cv-section="experience"]')).toHaveAttribute("data-on", "true");
     // remembered: a plain /cv restores the choices; the URL wins when it carries options
     await page.goto("/en/cv");
