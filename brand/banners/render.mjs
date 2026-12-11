@@ -8,9 +8,9 @@ const CHROME = process.env.PW_CHROMIUM_PATH;
 const FONT = readFileSync("node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2").toString("base64");
 const MONO = 'ui-monospace,"Cascadia Mono",Consolas,monospace';
 
-const MARK = `<svg class="mark" viewBox="0 0 112 88" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0.9">
+const MARK = `<svg class="mark" viewBox="-1.5 -4.5 122 96" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="0.9">
 <stop offset="0%" stop-color="#17F5E7"/><stop offset="48%" stop-color="#159EFF"/><stop offset="100%" stop-color="#BB58EE"/></linearGradient></defs>
-<g fill="url(#m)"><path d="M3 7h21l28 47L82 7h23L52 85z"/><path d="M75 7h35L99 24H65z"/><path d="M62 35h38L89 52H52z"/><path d="M50 63h47L85 80H39z"/></g></svg>`;
+<g fill="url(#m)"><path d="M3 7 L24 7 L52 54 L82 7 L105 7 L55.4 80 L48.9 80 Z"/><path d="M82 7 L116 7 L105.1 24 L71.1 24 Z"/><path d="M64.1 35 L106 35 L95.1 52 L53.3 52 Z"/><path d="M46 63 L101 63 L90.1 80 L50 80 Z"/></g></svg>`;
 
 const banners = [
   {
