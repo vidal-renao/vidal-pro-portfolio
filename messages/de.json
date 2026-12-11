@@ -603,6 +603,50 @@
       }
     ]
   },
+  "privacy": {
+    "title": "Datenschutz",
+    "updated": "Stand: Dezember 2026",
+    "intro": "Diese Website ist ein persönliches Portfolio. Hier steht, welche Daten beim Besuch oder bei einer Nachricht an mich verarbeitet werden.",
+    "back": "Zurück zum Portfolio",
+    "controller": {
+      "heading": "Verantwortlicher",
+      "body": "Vidal Reñao Lopelo, VIDAL ECOSYSTEM, Basel, Schweiz. Kontakt:"
+    },
+    "sections": [
+      {
+        "heading": "Hosting",
+        "body": "Die Website wird bei Vercel gehostet. Beim Aufruf einer Seite können technische Daten der Anfrage (zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Seite) vom Hosting-Anbieter verarbeitet werden, um die Website auszuliefern und abzusichern."
+      },
+      {
+        "heading": "Besuchsstatistik",
+        "body": "Auf der veröffentlichten Website wird mit Vercel Web Analytics eine anonyme Besuchsstatistik erhoben. Sie funktioniert ohne Cookies und erstellt keine Personenprofile."
+      },
+      {
+        "heading": "Kontaktformular",
+        "body": "Wenn Sie das Kontaktformular nutzen, werden Name, E-Mail-Adresse, Betreff und Nachricht an Formspree übermittelt, das sie an mich weiterleitet. Ich verwende sie nur, um Ihre Anfrage zu beantworten. Bitte senden Sie keine sensiblen Informationen."
+      },
+      {
+        "heading": "Cookies und Speicher",
+        "body": "Die Website speichert ein funktionales Cookie, das die gewählte Sprache merkt. Es identifiziert Sie nicht. Es werden keine Tracking-Cookies verwendet."
+      },
+      {
+        "heading": "Schriften und externe Links",
+        "body": "Schriften werden von dieser Website ausgeliefert. Links zu LinkedIn, GitHub oder anderen Seiten führen zu Dritten mit eigenen Datenschutzerklärungen."
+      },
+      {
+        "heading": "Übermittlung ins Ausland",
+        "body": "Vercel und Formspree sind Anbieter, die Daten auch ausserhalb der Schweiz verarbeiten können, unter anderem in den USA."
+      },
+      {
+        "heading": "Ihre Rechte",
+        "body": "Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen, indem Sie an die oben genannte Adresse schreiben."
+      },
+      {
+        "heading": "Änderungen",
+        "body": "Diese Seite kann aktualisiert werden; das Datum oben zeigt die letzte Fassung."
+      }
+    ]
+  },
   "ui": {
     "projectDetail": {
       "home": "Startseite",
@@ -643,7 +687,7 @@
       "primary": "Leistungen für Unternehmen",
       "secondary": "Berufsprofil und Lebenslauf",
       "statProjects": "Projekte online",
-      "statCerts": "KI-Weiterbildungen",
+      "statYears": "Jahre in der IT",
       "statLanguages": "Arbeitssprachen",
       "role": "IT-Systemadministrator & Full-Stack-Entwickler",
       "studio": {
@@ -723,7 +767,8 @@
       "top": "Nach oben",
       "tagline": "IT-Systemadministration · Full-Stack-Entwicklung",
       "explore": "Entdecken",
-    "analytics": "Anonyme, cookiefreie Besuchsstatistik (Vercel Web Analytics). Es werden keine Personenprofile erstellt."
+    "analytics": "Anonyme, cookiefreie Besuchsstatistik (Vercel Web Analytics). Es werden keine Personenprofile erstellt.",
+      "privacy": "Datenschutz"
     },
     "scroll": {
       "navigation": "Abschnittsnavigation",

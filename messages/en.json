@@ -603,6 +603,50 @@
       }
     ]
   },
+  "privacy": {
+    "title": "Privacy",
+    "updated": "Last updated: December 2026",
+    "intro": "This site is a personal portfolio. This page explains which data is processed when you visit it or write to me.",
+    "back": "Back to the portfolio",
+    "controller": {
+      "heading": "Controller",
+      "body": "Vidal Reñao Lopelo, VIDAL ECOSYSTEM, Basel, Switzerland. Contact:"
+    },
+    "sections": [
+      {
+        "heading": "Hosting",
+        "body": "The site is hosted by Vercel. When a page is requested, technical data of the request (such as IP address, date and time, requested page) may be processed by the hosting provider to deliver and secure the site."
+      },
+      {
+        "heading": "Visit statistics",
+        "body": "On the published site, anonymous visit statistics are collected with Vercel Web Analytics. It works without cookies and does not build personal profiles."
+      },
+      {
+        "heading": "Contact form",
+        "body": "If you use the contact form, your name, email address, subject and message are sent to Formspree, which delivers them to me. I use them only to answer your enquiry. Please do not send sensitive information."
+      },
+      {
+        "heading": "Cookies and storage",
+        "body": "The site stores one functional cookie that remembers the language you chose. It does not identify you. No tracking cookies are used."
+      },
+      {
+        "heading": "Fonts and external links",
+        "body": "Fonts are served from this site. Links to LinkedIn, GitHub or other sites lead to third parties with their own privacy policies."
+      },
+      {
+        "heading": "Transfers abroad",
+        "body": "Vercel and Formspree are providers that may process data outside Switzerland, including in the United States."
+      },
+      {
+        "heading": "Your rights",
+        "body": "You can ask for access, correction or deletion of your data by writing to the contact address above."
+      },
+      {
+        "heading": "Changes",
+        "body": "This page may be updated; the date above shows the latest version."
+      }
+    ]
+  },
   "ui": {
     "projectDetail": {
       "home": "Home",
@@ -643,7 +687,7 @@
       "primary": "Services for businesses",
       "secondary": "Professional profile and CV",
       "statProjects": "live projects",
-      "statCerts": "AI learning courses",
+      "statYears": "years in IT",
       "statLanguages": "working languages",
       "role": "IT Systems Administrator & Full-Stack Developer",
       "studio": {
@@ -723,7 +767,8 @@
       "top": "Back to top",
       "tagline": "IT Systems Administration · Full-Stack Development",
       "explore": "Explore",
-    "analytics": "Anonymous, cookie-free visit statistics (Vercel Web Analytics). No personal profiles are created."
+    "analytics": "Anonymous, cookie-free visit statistics (Vercel Web Analytics). No personal profiles are created.",
+      "privacy": "Privacy"
     },
     "scroll": {
       "navigation": "Section navigation",

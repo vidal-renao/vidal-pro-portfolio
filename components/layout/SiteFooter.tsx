@@ -45,6 +45,7 @@ export async function SiteFooter({ locale, sectionBasePath = "" }: { locale: str
           <p className="text-sm text-dim">© {new Date().getFullYear()} VIDAL ECOSYSTEM · {ui("rights")}</p>
           <p data-footer-analytics className="text-xs text-dim">{ui("analytics")}</p>
         </div>
+        <a data-footer-privacy href={`/${locale}/privacy`} className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline">{ui("privacy")}</a>
         <a href="#top" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3 text-sm font-medium text-muted transition-colors hover:border-line-strong hover:bg-white/[0.05] hover:text-ink"><ArrowUp size={15} />{ui("top")}</a>
       </div>
     </footer>

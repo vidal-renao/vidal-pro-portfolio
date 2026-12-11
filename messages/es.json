@@ -603,6 +603,50 @@
       }
     ]
   },
+  "privacy": {
+    "title": "Privacidad",
+    "updated": "Última actualización: diciembre de 2026",
+    "intro": "Este sitio es un portfolio personal. Aquí se explica qué datos se tratan cuando lo visitas o me escribes.",
+    "back": "Volver al portfolio",
+    "controller": {
+      "heading": "Responsable",
+      "body": "Vidal Reñao Lopelo, VIDAL ECOSYSTEM, Basilea, Suiza. Contacto:"
+    },
+    "sections": [
+      {
+        "heading": "Alojamiento",
+        "body": "El sitio se aloja en Vercel. Cuando se solicita una página, el proveedor de alojamiento puede tratar datos técnicos de la petición (por ejemplo dirección IP, fecha y hora, página solicitada) para servir y proteger el sitio."
+      },
+      {
+        "heading": "Estadísticas de visitas",
+        "body": "En el sitio publicado se recogen estadísticas de visitas anónimas con Vercel Web Analytics. Funciona sin cookies y no crea perfiles personales."
+      },
+      {
+        "heading": "Formulario de contacto",
+        "body": "Si usas el formulario de contacto, tu nombre, correo, asunto y mensaje se envían a Formspree, que me los entrega. Solo los uso para responder a tu consulta. Por favor, no envíes información sensible."
+      },
+      {
+        "heading": "Cookies y almacenamiento",
+        "body": "El sitio guarda una cookie funcional que recuerda el idioma elegido. No te identifica. No se usan cookies de seguimiento."
+      },
+      {
+        "heading": "Tipografías y enlaces externos",
+        "body": "Las tipografías se sirven desde este sitio. Los enlaces a LinkedIn, GitHub u otros sitios llevan a terceros con sus propias políticas de privacidad."
+      },
+      {
+        "heading": "Transferencias al extranjero",
+        "body": "Vercel y Formspree son proveedores que pueden tratar datos fuera de Suiza, incluido Estados Unidos."
+      },
+      {
+        "heading": "Tus derechos",
+        "body": "Puedes pedir acceso, rectificación o supresión de tus datos escribiendo a la dirección de contacto indicada arriba."
+      },
+      {
+        "heading": "Cambios",
+        "body": "Esta página puede actualizarse; la fecha de arriba indica la última versión."
+      }
+    ]
+  },
   "ui": {
     "projectDetail": {
       "home": "Inicio",
@@ -643,7 +687,7 @@
       "primary": "Servicios para empresas",
       "secondary": "Perfil profesional y CV",
       "statProjects": "proyectos en línea",
-      "statCerts": "formaciones de IA",
+      "statYears": "años en IT",
       "statLanguages": "idiomas de trabajo",
       "role": "Administrador de Sistemas IT y Desarrollador Full-Stack",
       "studio": {
@@ -723,7 +767,8 @@
       "top": "Volver arriba",
       "tagline": "Administración de Sistemas IT · Desarrollo Full-Stack",
       "explore": "Explorar",
-    "analytics": "Estadísticas de visitas anónimas y sin cookies (Vercel Web Analytics). No se crean perfiles personales."
+    "analytics": "Estadísticas de visitas anónimas y sin cookies (Vercel Web Analytics). No se crean perfiles personales.",
+      "privacy": "Privacidad"
     },
     "scroll": {
       "navigation": "Navegación por secciones",

@@ -48,13 +48,13 @@ test.describe("SEO indexability and internationalization", () => {
     });
   }
 
-  test("sitemap publishes canonical home and project URLs with matching alternates", async ({ request }) => {
+  test("sitemap publishes canonical home, privacy and project URLs with matching alternates", async ({ request }) => {
     const response = await request.get("/sitemap.xml");
     expect(response.status()).toBe(200);
     const xml = await response.text();
     const entries = xml.match(/<url>[^]*?<\/url>/g) ?? [];
-    expect(entries).toHaveLength(locales.length * (1 + PROJECTS.length));
-    for (const suffix of ["", ...PROJECTS.map(({ slug }) => `/projects/${slug}`)]) {
+    expect(entries).toHaveLength(locales.length * (2 + PROJECTS.length));
+    for (const suffix of ["", "/privacy", ...PROJECTS.map(({ slug }) => `/projects/${slug}`)]) {
       for (const locale of locales) {
         const entry = entries.find((value) => value.includes(`<loc>${origin}/${locale}${suffix}</loc>`));
         expect(entry).toBeDefined();
