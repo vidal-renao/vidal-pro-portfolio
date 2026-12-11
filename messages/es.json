@@ -722,7 +722,8 @@
       "rights": "Todos los derechos reservados.",
       "top": "Volver arriba",
       "tagline": "Administración de Sistemas IT · Desarrollo Full-Stack",
-      "explore": "Explorar"
+      "explore": "Explorar",
+    "analytics": "Estadísticas de visitas anónimas y sin cookies (Vercel Web Analytics). No se crean perfiles personales."
     },
     "scroll": {
       "navigation": "Navegación por secciones",
