@@ -18,6 +18,7 @@ import { projectGroupLabel } from "./groupLabels";
 import { loadCvView, type CvView } from "./cvView";
 import type { CvOptions } from "./options";
 import { resolveLayout } from "./layout";
+import { mainSections, sidebarSections, type CvSectionId } from "./sections";
 import type { ShapedPhoto } from "./cvPhoto";
 import { resolveTheme } from "./themes";
 
@@ -129,17 +130,15 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
     ];
   };
 
-  const credentials = (style: "fill" | "rule" | "side", surface: Surface): Block[] => {
+  const credEntry = (surface: Surface) => (title: string, detail: string) => {
     const strong = surface === "accent" ? pal.on : "0F172A";
     const soft = surface === "accent" ? pal.on : MUTED;
-    const entry = (title: string, detail: string) =>
-      new Paragraph({ spacing: { after: 60 }, keepLines: true, children: [run(`${title}  —  `, { bold: true, size: surface === "accent" ? 16 : 18, color: strong }), run(detail, { size: surface === "accent" ? 15 : 16, color: soft })] });
-    return [
-      bar(l.educationTitle, style),
-      ...view.education.map((e) => entry(e.title, e.detail)),
-      ...(view.certs.length > 0 ? [bar(l.certsTitle, style), ...view.certs.map((c) => entry(c.title, c.detail))] : []),
-    ];
+    return new Paragraph({ spacing: { after: 60 }, keepLines: true, children: [run(`${title}  —  `, { bold: true, size: surface === "accent" ? 16 : 18, color: strong }), run(detail, { size: surface === "accent" ? 15 : 16, color: soft })] });
   };
+  const education = (style: "fill" | "rule" | "side", surface: Surface): Block[] =>
+    view.education.length === 0 ? [] : [bar(l.educationTitle, style), ...view.education.map((e) => credEntry(surface)(e.title, e.detail))];
+  const certs = (style: "fill" | "rule" | "side", surface: Surface): Block[] =>
+    view.certs.length === 0 ? [] : [bar(l.certsTitle, style), ...view.certs.map((c) => credEntry(surface)(c.title, c.detail))];
 
   const languages = (style: "fill" | "rule" | "side", surface: Surface): Block[] => {
     if (surface === "accent")
@@ -170,6 +169,22 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
       }),
     ];
   };
+
+  const gap = (style: string, surface: Surface): Block[] => (style === "fill" && surface === "page" ? [new Paragraph({ spacing: { after: 120 }, children: [] })] : []);
+  /** One section by id, in the order chosen by the user (same ids and order as the print view). */
+  const sectionBlocks = (ids: CvSectionId[], style: "fill" | "rule" | "side", surface: Surface): Block[] =>
+    ids.flatMap((id): Block[] => {
+      switch (id) {
+        case "profile": return profile(style as "fill" | "rule");
+        case "competencies": return [...competencies(style, surface), ...gap(style, surface)];
+        case "projects": return projects(style as "fill" | "rule");
+        case "experience": return experience(style as "fill" | "rule");
+        case "knowledge": return [...knowledge(style, surface), ...gap(style, surface)];
+        case "education": return education(style, surface);
+        case "certs": return certs(style, surface);
+        case "languages": return languages(style, surface);
+      }
+    });
 
   const footer: Block[] = [
     new Paragraph({ spacing: { before: 260 }, border: { top: { style: BorderStyle.SINGLE, size: 4, color: "D5DEE5" } }, children: [] }),
@@ -202,12 +217,9 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
     const sideChildren: Block[] = [
       ...(photo ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: photoRun() })] : []),
       ...view.contact.map((c) => new Paragraph({ spacing: { after: 30 }, children: [run(c, { size: 16, color: pal.on })] })),
-      ...competencies("side", "accent"),
-      ...knowledge("side", "accent"),
-      ...credentials("side", "accent"),
-      ...languages("side", "accent"),
+      ...sectionBlocks(sidebarSections(options.sections), "side", "accent"),
     ];
-    const mainChildren: Block[] = [...identity(pal.dark, pal.ink, TEXT), ...status(pal.dark, MUTED), ...profile("rule"), ...projects("rule"), ...experience("rule")];
+    const mainChildren: Block[] = [...identity(pal.dark, pal.ink, TEXT), ...status(pal.dark, MUTED), ...sectionBlocks(mainSections(options.sections, true), "rule", "page")];
     const table = new Table({
       width: { size: 11906, type: WidthType.DXA },
       columnWidths: [3500, 8406],
@@ -251,21 +263,12 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
       }),
     ],
   });
-  const spacer = (after: number) => (barStyle === "fill" ? [new Paragraph({ spacing: { after }, children: [] })] : []);
   return {
     margin,
     children: [
       headTable,
       ...(layout.head === "line" ? [new Paragraph({ spacing: { after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: pal.accent } }, children: [] })] : [new Paragraph({ spacing: { after: 80 }, children: [] })]),
-      ...profile(barStyle),
-      ...competencies(barStyle, "page"),
-      ...spacer(120),
-      ...projects(barStyle),
-      ...experience(barStyle),
-      ...knowledge(barStyle, "page"),
-      ...spacer(120),
-      ...credentials(barStyle, "page"),
-      ...languages(barStyle, "page"),
+      ...sectionBlocks(mainSections(options.sections, false), barStyle, "page"),
       ...footer,
     ] as Block[],
   };

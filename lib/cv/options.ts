@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { EMAIL_ADDRESSES } from "./emailVariants";
+import { parseSections, type CvSectionId } from "./sections";
 
 export const CV_PROFILES = ["fullstack", "systems", "general"] as const;
 export const CV_TEMPLATES = ["ats", "classic", "minimal", "modern", "executive"] as const;
@@ -43,6 +44,8 @@ export interface CvOptions {
   borderColor: CvBorderColor;
   photoTone: CvPhotoTone;
   photoFocus: CvPhotoFocus;
+  /** Active sections in display order (see sections.ts). */
+  sections: CvSectionId[];
   lang: CvLocale;
   email: keyof typeof EMAIL_ADDRESSES;
 }
@@ -73,5 +76,5 @@ export function parseCvOptions(raw: Record<string, string | undefined>, fallback
   });
   const shape = raw.shape === undefined ? undefined : (SHAPE_ALIASES[raw.shape] ?? raw.shape);
   const parsed = schema.parse({ ...raw, shape, photo: raw.photo ?? "1" });
-  return { ...parsed, accent: parsed.accent, borderColor: parsed.borderColor as CvBorderColor };
+  return { ...parsed, accent: parsed.accent, borderColor: parsed.borderColor as CvBorderColor, sections: parseSections(raw.sections) };
 }

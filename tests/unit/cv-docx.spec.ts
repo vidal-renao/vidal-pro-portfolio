@@ -84,3 +84,19 @@ for (const variant of CV_PROFILES) {
     });
   }
 }
+
+for (const template of CV_TEMPLATES) {
+  test(`word ${template}: sections follow the chosen order and hidden ones are absent`, async () => {
+    const v = view("fullstack");
+    const esc = (s: string) => s.toUpperCase().replace(/&/g, "&amp;");
+    const options = parseCvOptions({ template, sections: "experience,profile,languages" }, "en");
+    const xml = zipEntry(await buildCvDocxFromView(v, options), "word/document.xml");
+    const pos = (s: string) => xml.indexOf(esc(s));
+    expect(pos(v.labels.experienceTitle)).toBeGreaterThan(-1);
+    expect(pos(v.labels.profileTitle)).toBeGreaterThan(-1);
+    expect(pos(v.labels.languagesTitle)).toBeGreaterThan(-1);
+    for (const hidden of [v.labels.competenciesTitle, v.labels.knowledgeTitle, v.labels.educationTitle, v.labels.projectsTitle]) expect(pos(hidden)).toBe(-1);
+    // one-column: the order is the chosen one; modern: main column order (experience before profile)
+    expect(pos(v.labels.experienceTitle)).toBeLessThan(pos(v.labels.profileTitle));
+  });
+}

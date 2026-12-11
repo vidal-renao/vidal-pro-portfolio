@@ -4,6 +4,7 @@ import type { CvView } from "@/lib/cv/cvView";
 import type { CvOptions } from "@/lib/cv/options";
 import { CV_CSS } from "@/lib/cv/cvStyles";
 import { resolveLayout } from "@/lib/cv/layout";
+import { mainSections, sidebarSections, type CvSectionId } from "@/lib/cv/sections";
 import { BORDER_PX, resolveBorderColor } from "@/lib/cv/photoStyle";
 import { resolveTheme, themeCssVars, type CvTheme } from "@/lib/cv/themes";
 
@@ -95,32 +96,40 @@ const Knowledge: Block = ({ v }) => (
   </section>
 );
 
-const Credentials: Block = ({ v }) => (
-  <section className="cv-keep">
-    <div className="cv-split">
-      <div>
-        <h2 className="cv-bar">{v.labels.educationTitle}</h2>
-        {v.education.map((e) => (
-          <div key={e.title} className="cv-cert">
-            <strong>{e.title}</strong>
-            <span>{e.detail}</span>
-          </div>
-        ))}
-      </div>
-      {v.certs.length > 0 && (
-        <div>
-          <h2 className="cv-bar">{v.labels.certsTitle}</h2>
-          {v.certs.map((c) => (
-            <div key={c.id} className="cv-cert">
-              <strong>{c.title}</strong>
-              <span>{c.detail}</span>
+/** Education and certifications: side by side when adjacent, each alone otherwise. */
+function Credentials({ v, parts }: { v: CvView; parts: ("education" | "certs")[] }) {
+  const shown = parts.filter((p) => (p === "education" ? v.education.length > 0 : v.certs.length > 0));
+  if (shown.length === 0) return null;
+  return (
+    <section className="cv-keep">
+      <div className="cv-split">
+        {shown.map((p) =>
+          p === "education" ? (
+            <div key={p}>
+              <h2 className="cv-bar">{v.labels.educationTitle}</h2>
+              {v.education.map((e) => (
+                <div key={e.title} className="cv-cert">
+                  <strong>{e.title}</strong>
+                  <span>{e.detail}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      )}
-    </div>
-  </section>
-);
+          ) : (
+            <div key={p}>
+              <h2 className="cv-bar">{v.labels.certsTitle}</h2>
+              {v.certs.map((c) => (
+                <div key={c.id} className="cv-cert">
+                  <strong>{c.title}</strong>
+                  <span>{c.detail}</span>
+                </div>
+              ))}
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
 
 const Languages: Block = ({ v }) => (
   <section className="cv-keep">
@@ -135,6 +144,27 @@ const Languages: Block = ({ v }) => (
     </div>
   </section>
 );
+
+const SECTION_BLOCKS: Record<Exclude<CvSectionId, "education" | "certs">, Block> = { profile: Profile, competencies: Competencies, projects: Projects, experience: Experience, knowledge: Knowledge, languages: Languages };
+
+/** Renders the chosen sections in order; education and certs that follow each other share one row. */
+function renderSections(ids: CvSectionId[], v: CvView): ReactNode[] {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < ids.length; i++) {
+    const id = ids[i];
+    if (id === "education" || id === "certs") {
+      const next = ids[i + 1];
+      if (next === "education" || next === "certs") {
+        out.push(<Credentials key="cred" v={v} parts={[id, next]} />);
+        i++;
+      } else out.push(<Credentials key={id} v={v} parts={[id]} />);
+      continue;
+    }
+    const Section = SECTION_BLOCKS[id];
+    out.push(<Section key={id} v={v} />);
+  }
+  return out;
+}
 
 function Heading({ v, withContact }: { v: CvView; withContact: boolean }) {
   return (
@@ -196,18 +226,13 @@ export function CvDocument({ view: v, options }: { view: CvView; options: CvOpti
         <aside className="cv-aside">
           {photo}
           <Contact v={v} />
-          <Competencies v={v} />
-          <Knowledge v={v} />
-          <Credentials v={v} />
-          <Languages v={v} />
+          {renderSections(sidebarSections(options.sections), v)}
         </aside>
         <div className="cv-main">
           <header className="cv-head">
             <Heading v={v} withContact={false} />
           </header>
-          <Profile v={v} />
-          <Projects v={v} />
-          <Experience v={v} />
+          {renderSections(mainSections(options.sections, true), v)}
         </div>
         {footer}
       </>
@@ -219,13 +244,7 @@ export function CvDocument({ view: v, options }: { view: CvView; options: CvOpti
           <Heading v={v} withContact />
           {photo}
         </header>
-        <Profile v={v} />
-        <Competencies v={v} />
-        <Projects v={v} />
-        <Experience v={v} />
-        <Knowledge v={v} />
-        <Credentials v={v} />
-        <Languages v={v} />
+        {renderSections(mainSections(options.sections, false), v)}
         {footer}
       </>
     );
