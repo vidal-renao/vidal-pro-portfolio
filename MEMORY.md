@@ -13,6 +13,10 @@ Estado: rama `feat/portfolio-v3-2026-12`, sin merge ni deploy. Fuente de verdad:
 ## Estado verificado (suite completa tras T8b)
 lint 0, typecheck 0, build 0, Playwright 430 passed / 58 skipped / 0 failed.
 
+## Generador de CV (2026-12-10)
+- PR A #44 y PR B #45 mergeadas a `main`; PR C (Word con paridad, atajo en Contacto, QA/ADR) en rama `feat/cv-generator-word`. Ver `docs/adr/0006-cv-generator.md` y `docs/qa/cv-generator-validation.md`.
+- Decisión del propietario: General condensado a 2 páginas; Sistemas = M365 Lab + HelpDesk AI; `/cv` sin enlace en cabecera y `noindex`.
+
 ## Pendiente
 - Decisiones D1–D14 del mapa de alineación (CV PDF, repo `matchpoint-ai`, LinkedIn).
 - Revisión por el propietario de los textos DE/ES/EN de ReservaFácil.

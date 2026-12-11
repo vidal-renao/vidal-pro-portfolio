@@ -83,7 +83,7 @@ test.describe("content", () => {
 
   test("CV download offers both focuses in three languages", async ({ page, request }) => {
     await page.goto("/en");
-    await expect(page.locator("#cv a")).toHaveCount(6);
+    await expect(page.locator("#cv a")).toHaveCount(7); // 3 languages x (PDF, Word) + link to /cv
     await page.locator("#cv").getByRole("button", { name: "IT systems" }).click();
     await expect(page.locator("#cv a").first()).toHaveAttribute("href", /variant=systems/);
     const word = await request.get("/api/download?format=word&locale=de&email=outlook&variant=fullstack");
