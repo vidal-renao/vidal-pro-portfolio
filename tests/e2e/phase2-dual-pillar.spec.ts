@@ -26,13 +26,13 @@ for (const [locale, copy] of Object.entries(PILLARS)) {
     await expect(page.locator("#projects article", { hasText: "MatchPoint AI" })).toHaveCount(0);
   });
 
-  test(`systems CV states 8+ years, 1st/2nd level and ${copy.licence} in ${locale}`, async ({ request }) => {
+  test(`systems CV states 7+ years, 1st/2nd level and ${copy.licence} in ${locale}`, async ({ request }) => {
     const res = await request.get("/api/career-profile");
     expect(res.ok()).toBe(true);
     const profile = await res.json();
     const data = profile.locales[locale];
     expect(data.license).toBe(copy.licence);
-    expect(data.variants.systems.profile).toMatch(/8\+ years|über 8 Jahren|más de 8 años/);
+    expect(data.variants.systems.profile).toMatch(/7\+ years|über 7 Jahren|más de 7 años/);
     expect(data.variants.systems.profile).toContain("Entra Connect");
     expect(JSON.stringify(data.variants.systems)).toContain("Intune");
     expect(JSON.stringify(data)).not.toMatch(/3rd|3\.er|2nd\/3rd/);
