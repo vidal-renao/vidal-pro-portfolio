@@ -2,7 +2,6 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { SITE } from "@/content/site";
 import { PROJECTS, countsAsProject } from "@/content/projects";
-import { CREDENTIALS } from "@/content/credentials";
 import { ArrowDown, ArrowUpRight, Code, Download, Pin, Server } from "@/components/ui/icons";
 import { PILLAR, type Pillar } from "@/components/ui/pillar";
 import { Flag, type FlagCode } from "@/components/ui/Flag";
@@ -32,8 +31,8 @@ export async function Hero({ locale }: { locale: string }) {
   const tracks = specializations.raw("tracks") as HeroTrack[];
   const studio = ui.raw("studio") as { badge: string; text: string; cta: string };
   const stats = [
+    { value: SITE.yearsInIT, label: ui("statYears") },
     { value: PROJECTS.filter(countsAsProject).length, label: ui("statProjects") },
-    { value: CREDENTIALS.filter((c) => c.group === "ai").length, label: ui("statCerts") },
     { value: SITE.languages.length, label: ui("statLanguages") },
   ];
 
@@ -54,6 +53,7 @@ export async function Hero({ locale }: { locale: string }) {
               <h1 className="min-w-0 text-[clamp(2.4rem,6vw,5rem)] font-extrabold leading-[1] tracking-tight text-ink">{SITE.name}</h1>
             </div>
             <p className="mt-6 max-w-3xl text-xl font-bold leading-snug tracking-tight sm:text-2xl"><span className="text-gradient-brand">{ui("role")}</span></p>
+            <p data-hero-stack className="mt-2 font-mono text-sm text-muted">{SITE.heroStack}</p>
             <p className="mt-5 max-w-[62ch] text-base leading-relaxed text-muted sm:text-lg"><strong className="font-semibold text-ink">{t("title2")}</strong> {t("subtitle")}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a data-testid="hero-business-cta" href="#services" className={`${CTA_BASE} cta-sw text-white`}><Code size={18} />{ui("primary")}<ArrowDown size={16} /></a>

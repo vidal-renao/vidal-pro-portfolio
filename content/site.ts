@@ -11,6 +11,8 @@ export const SITE = {
   github: "https://github.com/vidal-renao",
   photo: "/Photo.jpg",
   languages: ["DE", "EN", "ES"],
+  yearsInIT: "7+",
+  heroStack: "Microsoft 365 · Entra ID · Next.js · Supabase",
 } as const;
 
 /** In-page sections, in display order; `key` is the label in `ui.nav`. */
