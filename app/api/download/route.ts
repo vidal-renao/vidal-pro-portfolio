@@ -3,6 +3,7 @@ import { routing } from "@/i18n/routing";
 import { buildCvDocx } from "@/lib/cv/buildCvDocx";
 import { shapePhoto, type ShapedPhoto } from "@/lib/cv/cvPhoto";
 import { parseCvOptions } from "@/lib/cv/options";
+import { resolveBorderColor } from "@/lib/cv/photoStyle";
 import { resolveTheme } from "@/lib/cv/themes";
 
 function isSupportedLocale(value: string): value is (typeof routing.locales)[number] {
@@ -53,7 +54,10 @@ export async function GET(request: NextRequest) {
   let photo: ShapedPhoto | undefined;
   if (options.photo) {
     const raw = await loadPhoto(request.nextUrl.origin);
-    if (raw) photo = await shapePhoto(raw, options.shape, resolveTheme(options.palette, options.accent).accent.slice(1));
+    if (raw) {
+      const theme = resolveTheme(options.palette, options.accent);
+      photo = await shapePhoto(raw, { shape: options.shape, border: options.border, borderColor: resolveBorderColor(options.borderColor, theme), tone: options.photoTone, focus: options.photoFocus });
+    }
   }
   const buffer = await buildCvDocx(localeParam, options, photo);
 

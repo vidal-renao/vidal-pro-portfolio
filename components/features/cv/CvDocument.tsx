@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { projectGroupLabel } from "@/lib/cv/groupLabels";
 import type { CvView } from "@/lib/cv/cvView";
 import type { CvOptions } from "@/lib/cv/options";
 import { CV_CSS } from "@/lib/cv/cvStyles";
-import { resolveTheme, themeCssVars } from "@/lib/cv/themes";
+import { BORDER_PX, resolveBorderColor } from "@/lib/cv/photoStyle";
+import { resolveTheme, themeCssVars, type CvTheme } from "@/lib/cv/themes";
 
 type Block = (props: { v: CvView }) => ReactNode;
 
@@ -161,11 +162,16 @@ function Contact({ v }: { v: CvView }) {
   );
 }
 
-function Photo({ shape }: { shape: CvOptions["shape"] }) {
+function Photo({ options, theme }: { options: CvOptions; theme: CvTheme }) {
+  const px = BORDER_PX[options.border];
+  const style: CSSProperties = px === 0
+    ? {}
+    : { border: `${px}px solid ${resolveBorderColor(options.borderColor, theme)}`, boxShadow: "0 2px 8px rgba(0,0,0,0.25)" };
+  const className = ["cv-photo", `is-${options.shape}`, options.photoFocus === "center" ? "is-center" : "", options.photoTone === "mono" ? "is-mono" : ""].filter(Boolean).join(" ");
   return (
     <div className="cv-photo-wrap">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/Photo.jpg" alt="Vidal Reñao Lopelo" className={`cv-photo is-${shape}`} />
+      <img src="/Photo.jpg" alt="Vidal Reñao Lopelo" className={className} style={style} />
     </div>
   );
 }
@@ -173,7 +179,7 @@ function Photo({ shape }: { shape: CvOptions["shape"] }) {
 /** Single renderer for the PDF/print view and the live preview; the template only changes layout and colour. */
 export function CvDocument({ view: v, options }: { view: CvView; options: CvOptions }) {
   const theme = resolveTheme(options.palette, options.accent);
-  const photo = options.photo ? <Photo shape={options.shape} /> : null;
+  const photo = options.photo ? <Photo options={options} theme={theme} /> : null;
   const footer = (
     <footer className="cv-foot">
       <span>{v.footerLine}</span>
