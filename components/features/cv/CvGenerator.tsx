@@ -2,23 +2,23 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EMAIL_ADDRESSES } from "@/lib/cv/emailVariants";
-import { CV_BORDER_COLOR_NAMES, CV_LOCALES, CV_PALETTES, CV_PHOTO_BORDERS, CV_PHOTO_FOCUS, CV_PHOTO_SHAPES, CV_PHOTO_TONES, CV_PROFILES, CV_TEMPLATES, type CvOptions } from "@/lib/cv/options";
+import { CV_BORDER_COLOR_NAMES, CV_DENSITIES, CV_HEADERS, CV_LOCALES, CV_PALETTES, CV_PHOTO_BORDERS, CV_PHOTO_FOCUS, CV_PHOTO_SHAPES, CV_PHOTO_TONES, CV_PROFILES, CV_TEMPLATES, type CvOptions } from "@/lib/cv/options";
 import { contrastRatio, resolveTheme } from "@/lib/cv/themes";
 
 type Copy = Record<string, string>;
 const COPY: Record<string, Copy> = {
   en: { title: "CV generator", intro: "Choose profile, design, colour and language. The preview updates as you change it; the PDF opens the print view; Word keeps the same design.", profile: "Profile", template: "Template", palette: "Colour", custom: "Custom colour", photo: "Photo", photoOn: "Show photo", shape: "Photo shape", lang: "Language", email: "Contact email", pdf: "Open PDF", word: "Download Word", pages: "pages", fits: "Fits the 2-page target", over: "Over 2 pages", lowContrast: "Low contrast: the text colour was adjusted automatically.", preview: "Preview",
-    fullstack: "Fullstack & AI", systems: "IT systems", general: "General", ats: "ATS (one column)", modern: "Modern (sidebar)", executive: "Executive (header band)", circle: "Circle", rounded: "Rounded", square: "Square", border: "Border", none: "None", thin: "Thin", medium: "Medium", borderColor: "Border colour", accent: "Accent", white: "White", dark: "Dark", customBorder: "Custom border colour", tone: "Tone", color: "Colour", mono: "Black & white", focus: "Framing", top: "Top", center: "Centre" },
+    fullstack: "Fullstack & AI", systems: "IT systems", general: "General", ats: "ATS (one column)", classic: "Classic (line header)", minimal: "Minimal (no header)", header: "Header", hdrauto: "Template default", hdrband: "Band", hdrline: "Line", hdrnone: "No header", density: "Density", normal: "Normal", compact: "Compact", modern: "Modern (sidebar)", executive: "Executive (header band)", circle: "Circle", rounded: "Rounded", square: "Square", border: "Border", none: "None", thin: "Thin", medium: "Medium", borderColor: "Border colour", accent: "Accent", white: "White", dark: "Dark", customBorder: "Custom border colour", tone: "Tone", color: "Colour", mono: "Black & white", focus: "Framing", top: "Top", center: "Centre" },
   de: { title: "Lebenslauf-Generator", intro: "Profil, Design, Farbe und Sprache wählen. Die Vorschau aktualisiert sich sofort; das PDF öffnet die Druckansicht.", profile: "Profil", template: "Vorlage", palette: "Farbe", custom: "Eigene Farbe", photo: "Foto", photoOn: "Foto anzeigen", shape: "Fotoform", lang: "Sprache", email: "Kontakt-E-Mail", pdf: "PDF öffnen", word: "Word herunterladen", pages: "Seiten", fits: "Im 2-Seiten-Ziel", over: "Mehr als 2 Seiten", lowContrast: "Schwacher Kontrast: Die Textfarbe wurde automatisch angepasst.", preview: "Vorschau",
-    fullstack: "Fullstack & KI", systems: "IT-Systeme", general: "Allgemein", ats: "ATS (einspaltig)", modern: "Modern (Seitenleiste)", executive: "Executive (Kopfband)", circle: "Kreis", rounded: "Abgerundet", square: "Quadrat", border: "Rahmen", none: "Ohne", thin: "Dünn", medium: "Mittel", borderColor: "Rahmenfarbe", accent: "Akzent", white: "Weiss", dark: "Dunkel", customBorder: "Eigene Rahmenfarbe", tone: "Farbton", color: "Farbe", mono: "Schwarzweiss", focus: "Ausschnitt", top: "Oben", center: "Mitte" },
+    fullstack: "Fullstack & KI", systems: "IT-Systeme", general: "Allgemein", ats: "ATS (einspaltig)", classic: "Klassisch (Linienkopf)", minimal: "Minimal (ohne Kopf)", header: "Kopfzeile", hdrauto: "Standard der Vorlage", hdrband: "Band", hdrline: "Linie", hdrnone: "Keine Kopfzeile", density: "Dichte", normal: "Normal", compact: "Kompakt", modern: "Modern (Seitenleiste)", executive: "Executive (Kopfband)", circle: "Kreis", rounded: "Abgerundet", square: "Quadrat", border: "Rahmen", none: "Ohne", thin: "Dünn", medium: "Mittel", borderColor: "Rahmenfarbe", accent: "Akzent", white: "Weiss", dark: "Dunkel", customBorder: "Eigene Rahmenfarbe", tone: "Farbton", color: "Farbe", mono: "Schwarzweiss", focus: "Ausschnitt", top: "Oben", center: "Mitte" },
   es: { title: "Generador de CV", intro: "Elige perfil, diseño, color e idioma. La vista previa se actualiza al instante; el PDF abre la vista de impresión.", profile: "Perfil", template: "Plantilla", palette: "Color", custom: "Color personalizado", photo: "Foto", photoOn: "Mostrar foto", shape: "Forma de la foto", lang: "Idioma", email: "Correo de contacto", pdf: "Abrir PDF", word: "Descargar Word", pages: "páginas", fits: "Cumple el objetivo de 2 páginas", over: "Más de 2 páginas", lowContrast: "Contraste bajo: el color del texto se ajustó automáticamente.", preview: "Vista previa",
-    fullstack: "Fullstack e IA", systems: "Sistemas IT", general: "General", ats: "ATS (una columna)", modern: "Moderna (barra lateral)", executive: "Ejecutiva (banda superior)", circle: "Círculo", rounded: "Redondeada", square: "Cuadrada", border: "Borde", none: "Sin borde", thin: "Fino", medium: "Medio", borderColor: "Color del borde", accent: "Acento", white: "Blanco", dark: "Oscuro", customBorder: "Color de borde propio", tone: "Tono", color: "Color", mono: "Blanco y negro", focus: "Encuadre", top: "Arriba", center: "Centro" },
+    fullstack: "Fullstack e IA", systems: "Sistemas IT", general: "General", ats: "ATS (una columna)", classic: "Clásica (cabecera con línea)", minimal: "Mínima (sin cabecera)", header: "Cabecera", hdrauto: "La de la plantilla", hdrband: "Banda", hdrline: "Línea", hdrnone: "Sin cabecera", density: "Densidad", normal: "Normal", compact: "Compacta", modern: "Moderna (barra lateral)", executive: "Ejecutiva (banda superior)", circle: "Círculo", rounded: "Redondeada", square: "Cuadrada", border: "Borde", none: "Sin borde", thin: "Fino", medium: "Medio", borderColor: "Color del borde", accent: "Acento", white: "Blanco", dark: "Oscuro", customBorder: "Color de borde propio", tone: "Tono", color: "Color", mono: "Blanco y negro", focus: "Encuadre", top: "Arriba", center: "Centro" },
 };
 const LANG_NAMES = { de: "Deutsch", en: "English", es: "Español" } as const;
 const PAGE_PX = 210 * (96 / 25.4);
 
 function toQuery(o: CvOptions): string {
-  const q = new URLSearchParams({ variant: o.variant, template: o.template, palette: o.palette, photo: o.photo ? "1" : "0", shape: o.shape, border: o.border, borderColor: o.borderColor, photoTone: o.photoTone, photoFocus: o.photoFocus, email: o.email });
+  const q = new URLSearchParams({ variant: o.variant, template: o.template, header: o.header, density: o.density, palette: o.palette, photo: o.photo ? "1" : "0", shape: o.shape, border: o.border, borderColor: o.borderColor, photoTone: o.photoTone, photoFocus: o.photoFocus, email: o.email });
   if (o.accent) q.set("accent", o.accent);
   return q.toString();
 }
@@ -72,6 +72,14 @@ export function CvGenerator({ locale, initial }: { locale: string; initial: CvOp
         <div role="group" aria-label={t.template} className={row}>
           <span className={label}>{t.template}</span>
           {CV_TEMPLATES.map((v) => <button key={v} type="button" aria-pressed={o.template === v} onClick={() => set("template", v)} className={chip(o.template === v)}>{t[v]}</button>)}
+        </div>
+        <div role="group" aria-label={t.header} data-cv-header-controls className={row}>
+          <span className={label}>{t.header}</span>
+          {CV_HEADERS.filter((h) => o.template !== "modern" || h === "auto" || h === "none").map((h) => <button key={h} type="button" aria-pressed={o.header === h} onClick={() => set("header", h)} className={chip(o.header === h)}>{t[`hdr${h}`]}</button>)}
+        </div>
+        <div role="group" aria-label={t.density} className={row}>
+          <span className={label}>{t.density}</span>
+          {CV_DENSITIES.map((d) => <button key={d} type="button" aria-pressed={o.density === d} onClick={() => set("density", d)} className={chip(o.density === d)}>{t[d]}</button>)}
         </div>
         <div role="group" aria-label={t.palette} className={row}>
           <span className={label}>{t.palette}</span>

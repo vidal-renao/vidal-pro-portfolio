@@ -52,28 +52,29 @@ section { padding: 0 30px; margin-top: 10px; }
 .cv-photo.is-mono { filter: grayscale(1); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* ── Executive: coloured header band (the original look) ── */
-.cv-t-executive .cv-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--cv-accent); color: var(--cv-on); padding: 20px 30px 18px; border-bottom: 4px solid var(--cv-mid); }
+.cv-h-band .cv-head { display: flex; justify-content: space-between; align-items: center; gap: 24px; background: var(--cv-accent); color: var(--cv-on); padding: 20px 30px 18px; border-bottom: 4px solid var(--cv-mid); }
 .cv-head-main { min-width: 0; }
 .cv-head h1 { font-size: 25pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
 .cv-role { font-size: 12pt; font-weight: 600; margin-top: 6px; }
 .cv-spec { font-size: 9.5pt; margin-top: 2px; opacity: 0.88; }
-.cv-t-executive .cv-contact { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 18px; margin-top: 10px; font-size: 9pt; }
-.cv-t-executive .cv-contact li { white-space: nowrap; }
+.cv-h-band .cv-contact { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2px 18px; margin-top: 10px; font-size: 9pt; }
+.cv-h-band .cv-contact li { white-space: nowrap; }
 .cv-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; }
 .cv-avail { display: inline-block; font-size: 9pt; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; }
 .cv-commit { font-size: 8.5pt; opacity: 0.88; }
 
-/* ── ATS: one column, no decoration; photo sits outside the text flow ── */
-.cv-t-ats .cv-head { padding: 22px 30px 8px; border-bottom: 2px solid var(--cv-accent); margin-right: 0; }
-.cv-t-ats .cv-head h1 { color: var(--cv-dark); }
-.cv-t-ats .cv-role { color: var(--cv-ink); }
-.cv-t-ats .cv-spec { color: #374151; opacity: 1; }
-.cv-t-ats .cv-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; font-size: 9pt; color: #374151; }
-.cv-t-ats .cv-contact li:not(:last-child)::after { content: "·"; margin-left: 14px; color: #9CA3AF; }
-.cv-t-ats .cv-status { color: var(--cv-dark); }
-.cv-t-ats .cv-photo-wrap { position: absolute; top: 20px; right: 30px; }
-.cv-t-ats .cv-head-main { padding-right: 130px; }
-.cv-t-ats .cv-bar { background: none; color: var(--cv-dark); border-bottom: 1.5px solid var(--cv-accent); border-radius: 0; padding: 2px 0; }
+/* ── Line and plain headers (ATS, classic, minimal): no decoration; photo sits outside the text flow ── */
+.cv-h-line .cv-head, .cv-h-none .cv-head { padding: 22px 30px 8px; margin-right: 0; }
+.cv-h-line .cv-head { border-bottom: 2px solid var(--cv-accent); }
+.cv-h-line .cv-head h1, .cv-h-none .cv-head h1 { color: var(--cv-dark); }
+.cv-h-line .cv-role, .cv-h-none .cv-role { color: var(--cv-ink); }
+.cv-h-line .cv-spec, .cv-h-none .cv-spec { color: #374151; opacity: 1; }
+.cv-h-line .cv-contact, .cv-h-none .cv-contact { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; font-size: 9pt; color: #374151; }
+.cv-h-line .cv-contact li:not(:last-child)::after, .cv-h-none .cv-contact li:not(:last-child)::after { content: "·"; margin-left: 14px; color: #9CA3AF; }
+.cv-h-line .cv-status, .cv-h-none .cv-status { color: var(--cv-dark); }
+.cv-h-line .cv-photo-wrap, .cv-h-none .cv-photo-wrap { position: absolute; top: 20px; right: 30px; }
+.cv-h-line .cv-head-main, .cv-h-none .cv-head-main { padding-right: 130px; }
+.cv-b-rule .cv-bar { background: none; color: var(--cv-dark); border-bottom: 1.5px solid var(--cv-accent); border-radius: 0; padding: 2px 0; }
 
 /* ── Modern: tinted sidebar on the left, main column on the right ── */
 .cv-t-modern { display: grid; grid-template-columns: 64mm 1fr; min-height: 297mm; }
@@ -99,6 +100,12 @@ section { padding: 0 30px; margin-top: 10px; }
 .cv-t-modern .cv-aside .cv-lang { border-bottom-color: rgba(255,255,255,0.3); }
 .cv-t-modern .cv-aside .cv-split { grid-template-columns: 1fr; }
 .cv-t-modern .cv-foot { grid-column: 1 / -1; margin-top: 0; }
+
+/* ── compact density (kept apart from PageFit's cv-tight so the choice is not undone) ── */
+.cv.cv-compact { font-size: 9.5pt; line-height: 1.3; }
+.cv.cv-compact section { margin-top: 7px; }
+.cv.cv-compact .cv-entry { margin-bottom: 5px; }
+.cv.cv-compact.cv-t-modern .cv-aside section, .cv.cv-compact.cv-t-modern .cv-main section { margin-top: 8px; }
 
 /* ── fit to two pages: PageFit adds these when the content runs over ── */
 .cv.cv-tight { font-size: 9.5pt; line-height: 1.3; }
