@@ -17,12 +17,15 @@ const CSP = [
   "img-src 'self' data: blob: https://vercel.live https://vercel.com",
   "font-src 'self' data: https://vercel.live",
   "connect-src 'self' https://formspree.io https://vercel.live wss://ws-us3.pusher.com",
-  "frame-src https://vercel.live",
+  "frame-src 'self' https://vercel.live",
   "form-action 'self' https://formspree.io",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
 ].join("; ");
+
+/** The CV preview is the print page inside an iframe of this same site: only that route may be framed, and only by itself. */
+const CSP_PRINT = CSP.replace("frame-ancestors 'none'", "frame-ancestors 'self'");
 
 const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CSP },
@@ -44,6 +47,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      // Later rule wins for the same header key: same-origin framing for the CV preview only.
+      { source: "/:locale(en|de|es)/print", headers: [{ key: "Content-Security-Policy", value: CSP_PRINT }, { key: "X-Frame-Options", value: "SAMEORIGIN" }] },
       // Replacement service worker that removes the old PWA cache must never be cached itself.
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }] },
     ];
