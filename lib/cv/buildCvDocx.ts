@@ -17,6 +17,7 @@ import {
 import { projectGroupLabel } from "./groupLabels";
 import { loadCvView, type CvView } from "./cvView";
 import type { CvOptions } from "./options";
+import { resolveLayout } from "./layout";
 import type { ShapedPhoto } from "./cvPhoto";
 import { resolveTheme } from "./themes";
 
@@ -52,6 +53,7 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
   const th = resolveTheme(options.palette, options.accent);
   const pal: Pal = { accent: hex(th.accent), on: hex(th.on), ink: hex(th.ink), mid: hex(th.mid), tint: hex(th.tint), dark: hex(th.dark) };
   const l = view.labels;
+  const layout = resolveLayout(options);
   const photoRun = () => (photo ? [new ImageRun({ type: photo.type, data: photo.data, transformation: { width: photo.width, height: photo.height } })] : []);
 
   // ── section headings ──
@@ -196,7 +198,7 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
     });
 
   // ── templates ──
-  if (options.template === "modern") {
+  if (layout.template === "modern") {
     const sideChildren: Block[] = [
       ...(photo ? [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 160 }, children: photoRun() })] : []),
       ...view.contact.map((c) => new Paragraph({ spacing: { after: 30 }, children: [run(c, { size: 16, color: pal.on })] })),
@@ -222,42 +224,17 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
     return { margin: { top: 0, bottom: 567, left: 0, right: 0 }, children: [table, ...footer] as Block[] };
   }
 
-  if (options.template === "ats") {
-    const headerTable = new Table({
-      width: { size: 100, type: WidthType.PERCENTAGE },
-      rows: [
-        new TableRow({
-          children: [
-            new TableCell({
-              borders: cellBorders,
-              width: { size: photo ? 80 : 100, type: WidthType.PERCENTAGE },
-              margins: { top: 60, bottom: 60, left: 0, right: 120 },
-              children: [...identity(pal.dark, pal.ink, MUTED), new Paragraph({ spacing: { after: 40 }, children: [run(contactLine, { size: 17, color: MUTED })] }), ...status(pal.dark, MUTED)],
-            }),
-            ...(photo ? [photoCell(false)] : []),
-          ],
-        }),
-      ],
-    });
-    return {
-      margin: { top: 720, bottom: 720, left: 720, right: 720 },
-      children: [
-        headerTable,
-        new Paragraph({ spacing: { after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: pal.accent } }, children: [] }),
-        ...profile("rule"),
-        ...competencies("rule", "page"),
-        ...projects("rule"),
-        ...experience("rule"),
-        ...knowledge("rule", "page"),
-        ...credentials("rule", "page"),
-        ...languages("rule", "page"),
-        ...footer,
-      ] as Block[],
-    };
-  }
-
-  // executive: coloured header band, filled section bars
-  const band = new Table({
+  // One column (ats, classic, minimal, executive): header style and section bars come from the layout
+  const margin = layout.compact ? { top: 540, bottom: 540, left: 620, right: 620 } : { top: 720, bottom: 720, left: 720, right: 720 };
+  const band = layout.head === "band";
+  const barStyle = layout.bars;
+  const headColor = band ? pal.on : pal.dark;
+  const headChildren: Paragraph[] = [
+    ...identity(headColor, band ? pal.on : pal.ink, band ? pal.on : MUTED),
+    new Paragraph({ spacing: { after: 40 }, children: [run(contactLine, { size: 17, color: band ? pal.on : MUTED })] }),
+    ...status(headColor, band ? pal.on : MUTED),
+  ];
+  const headTable = new Table({
     width: { size: 100, type: WidthType.PERCENTAGE },
     rows: [
       new TableRow({
@@ -265,29 +242,30 @@ function build(view: CvView, options: CvOptions, photo: ShapedPhoto | undefined)
           new TableCell({
             borders: cellBorders,
             width: { size: photo ? 80 : 100, type: WidthType.PERCENTAGE },
-            shading: fill(pal.accent),
-            margins: { top: 160, bottom: 160, left: 220, right: 120 },
-            children: [...identity(pal.on, pal.on, pal.on), new Paragraph({ spacing: { after: 40 }, children: [run(contactLine, { size: 17, color: pal.on })] }), ...status(pal.on, pal.on)],
+            shading: band ? fill(pal.accent) : undefined,
+            margins: band ? { top: 160, bottom: 160, left: 220, right: 120 } : { top: 60, bottom: 60, left: 0, right: 120 },
+            children: headChildren,
           }),
-          ...(photo ? [photoCell(true)] : []),
+          ...(photo ? [photoCell(band)] : []),
         ],
       }),
     ],
   });
+  const spacer = (after: number) => (barStyle === "fill" ? [new Paragraph({ spacing: { after }, children: [] })] : []);
   return {
-    margin: { top: 720, bottom: 720, left: 720, right: 720 },
+    margin,
     children: [
-      band,
-      new Paragraph({ spacing: { after: 80 }, children: [] }),
-      ...profile("fill"),
-      ...competencies("fill", "page"),
-      new Paragraph({ spacing: { after: 120 }, children: [] }),
-      ...projects("fill"),
-      ...experience("fill"),
-      ...knowledge("fill", "page"),
-      new Paragraph({ spacing: { after: 120 }, children: [] }),
-      ...credentials("fill", "page"),
-      ...languages("fill", "page"),
+      headTable,
+      ...(layout.head === "line" ? [new Paragraph({ spacing: { after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: pal.accent } }, children: [] })] : [new Paragraph({ spacing: { after: 80 }, children: [] })]),
+      ...profile(barStyle),
+      ...competencies(barStyle, "page"),
+      ...spacer(120),
+      ...projects(barStyle),
+      ...experience(barStyle),
+      ...knowledge(barStyle, "page"),
+      ...spacer(120),
+      ...credentials(barStyle, "page"),
+      ...languages(barStyle, "page"),
       ...footer,
     ] as Block[],
   };

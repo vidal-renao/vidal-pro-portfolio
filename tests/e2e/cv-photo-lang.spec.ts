@@ -46,3 +46,47 @@ test.describe("CV photo options and compact language control", () => {
     await expect(controls.getByRole("group", { name: "Border colour" })).toHaveCount(0);
   });
 });
+
+test.describe("CV header, density and new templates", () => {
+  test("print view reflects template, header and density", async ({ page }) => {
+    const cases: Array<[string, string, string]> = [
+      ["template=classic", "classic", "line"],
+      ["template=minimal", "minimal", "none"],
+      ["template=executive&header=none", "executive", "none"],
+      ["template=ats&header=band", "ats", "band"],
+      ["template=modern&header=none", "minimal", "none"],
+    ];
+    for (const [query, template, header] of cases) {
+      await page.goto(`/en/print?variant=general&${query}`);
+      const cv = page.locator(".cv");
+      await expect(cv).toHaveAttribute("data-cv-template", template);
+      await expect(cv).toHaveAttribute("data-cv-header", header);
+      await expect(cv).toContainText("IT Systems Administrator & Full-Stack Developer");
+    }
+    await page.goto("/en/print?density=compact");
+    await expect(page.locator(".cv")).toHaveClass(/cv-compact/);
+    await expect.poll(async () => Number(await page.locator(".cv").getAttribute("data-cv-pages"))).toBeLessThanOrEqual(2);
+  });
+
+  test("Word download works for every template and header", async ({ request }) => {
+    for (const q of ["template=classic", "template=minimal", "template=executive&header=none", "template=ats&header=band", "template=modern&header=none&density=compact"]) {
+      const res = await request.get(`/api/download?format=word&locale=en&${q}`);
+      expect(res.status()).toBe(200);
+      expect((await res.body()).subarray(0, 2).toString()).toBe("PK");
+    }
+  });
+
+  test("generator: header and density controls drive the URL; modern offers only auto and none", async ({ page }) => {
+    await page.goto("/en/cv");
+    const header = page.locator("[data-cv-header-controls]");
+    await expect(header.getByRole("button")).toHaveCount(4);
+    await header.getByRole("button", { name: "Band" }).click();
+    await expect(page).toHaveURL(/header=band/);
+    await page.getByRole("button", { name: "Compact" }).click();
+    await expect(page).toHaveURL(/density=compact/);
+    await page.getByRole("button", { name: "Minimal (no header)" }).click();
+    await expect(page).toHaveURL(/template=minimal/);
+    await page.getByRole("button", { name: "Modern (sidebar)" }).click();
+    await expect(header.getByRole("button")).toHaveCount(2);
+  });
+});

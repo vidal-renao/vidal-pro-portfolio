@@ -3,6 +3,7 @@ import { projectGroupLabel } from "@/lib/cv/groupLabels";
 import type { CvView } from "@/lib/cv/cvView";
 import type { CvOptions } from "@/lib/cv/options";
 import { CV_CSS } from "@/lib/cv/cvStyles";
+import { resolveLayout } from "@/lib/cv/layout";
 import { BORDER_PX, resolveBorderColor } from "@/lib/cv/photoStyle";
 import { resolveTheme, themeCssVars, type CvTheme } from "@/lib/cv/themes";
 
@@ -179,6 +180,7 @@ function Photo({ options, theme }: { options: CvOptions; theme: CvTheme }) {
 /** Single renderer for the PDF/print view and the live preview; the template only changes layout and colour. */
 export function CvDocument({ view: v, options }: { view: CvView; options: CvOptions }) {
   const theme = resolveTheme(options.palette, options.accent);
+  const layout = resolveLayout(options);
   const photo = options.photo ? <Photo options={options} theme={theme} /> : null;
   const footer = (
     <footer className="cv-foot">
@@ -188,7 +190,7 @@ export function CvDocument({ view: v, options }: { view: CvView; options: CvOpti
   );
 
   let body: ReactNode;
-  if (options.template === "modern") {
+  if (layout.template === "modern") {
     body = (
       <>
         <aside className="cv-aside">
@@ -231,7 +233,7 @@ export function CvDocument({ view: v, options }: { view: CvView; options: CvOpti
 
   return (
     <>
-      <div className={`cv cv-t-${options.template}`} data-cv-variant={v.variant} data-cv-template={options.template} style={{ ...cssVarStyle(themeCssVars(theme)) }}>
+      <div className={`cv cv-t-${layout.template}${layout.head === "side" ? "" : ` cv-h-${layout.head}`} cv-b-${layout.bars}${layout.compact ? " cv-compact" : ""}`} data-cv-variant={v.variant} data-cv-template={layout.template} data-cv-header={layout.head} data-cv-density={layout.compact ? "compact" : "normal"} style={{ ...cssVarStyle(themeCssVars(theme)) }}>
         {body}
       </div>
       <style>{CV_CSS}</style>
