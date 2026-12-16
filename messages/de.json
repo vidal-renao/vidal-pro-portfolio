@@ -266,7 +266,32 @@
           "Deterministische Schweizer Validierung (UID CHE, IBAN, Beträge mit 0,05 CHF Toleranz, Duplikate) und Pflichtfreigabe durch einen Menschen vor dem CSV-Export",
           "Mandantenfähig mit Row Level Security, HMAC-signierten Webhooks, Warteschlange mit Wiederholungen und Kategorievorschlägen per Embeddings (pgvector)",
           "MVP mit Testdaten in Betrieb; 15 ADR, CI mit RLS-Tests, E2E-Tests und Trivy-Scan des Worker-Images"
-        ]
+        ],
+        "process": {
+          "title": "So wurde es gebaut",
+          "steps": [
+            {
+              "title": "Architektur",
+              "text": "Die App auf Vercel nimmt jedes Dokument entgegen, prüft die Signatur, validiert es und speichert es in Supabase. n8n verkettet nur die Schritte über Aufrufe der API: Es startet mit einer Ausführungs-ID, nie mit dem Dokument, und hält keine Schlüssel."
+            },
+            {
+              "title": "Lokale Umgebung",
+              "text": "Docker Desktop und Docker Compose betreiben n8n, eine Postgres-Datenbank für n8n und den Worker. Ein Bootstrap-Skript legt die Zugangsdaten an und importiert die Workflows, die als JSON im Repository versioniert sind."
+            },
+            {
+              "title": "Warteschlange und Wiederholungen",
+              "text": "Aufträge liegen in einer Warteschlange in Supabase; der Worker holt sie ab und ruft n8n auf. Fehlgeschlagene Schritte werden bis zu viermal wiederholt, und fällt n8n aus, geht nichts verloren."
+            },
+            {
+              "title": "Validierung und Prüfung",
+              "text": "Die Schweizer Prüfungen (UID, IBAN, Beträge mit 0,05 CHF Toleranz, Duplikate) laufen als feste Regeln, und eine Person gibt jedes Dokument frei, bevor der CSV-Export erfolgt."
+            },
+            {
+              "title": "Vorgehen",
+              "text": "Jede Funktion beginnt als Spezifikation, jede Entscheidung wird als ADR festgehalten (bisher 15). Row Level Security wird in der CI automatisch getestet, dazu kommen End-to-End-Tests und ein Image-Scan des Workers (Trivy). Das MVP läuft ausschliesslich mit Testdaten."
+            }
+          ]
+        }
       },
       "invoice-auto": {
         "title": "Invoice Auto",

@@ -266,7 +266,32 @@
           "Validación suiza determinista (UID CHE, IBAN, importes con tolerancia de 0,05 CHF, duplicados) y aprobación humana obligatoria antes del export CSV",
           "Multi-cliente con Row Level Security, webhooks firmados con HMAC, cola con reintentos y sugerencia de categoría con embeddings (pgvector)",
           "MVP desplegado con datos de prueba; 15 ADR, CI con tests de RLS, E2E y escaneo Trivy de la imagen del worker"
-        ]
+        ],
+        "process": {
+          "title": "Cómo se construyó",
+          "steps": [
+            {
+              "title": "Arquitectura",
+              "text": "La app en Vercel recibe cada documento, comprueba su firma, lo valida y lo guarda en Supabase. n8n solo encadena los pasos llamando a la API: arranca con un id de ejecución, nunca con el documento, y no guarda claves."
+            },
+            {
+              "title": "Entorno local",
+              "text": "Docker Desktop y Docker Compose ejecutan n8n, una base Postgres para n8n y el worker. Un script de arranque crea las credenciales e importa los workflows, versionados como JSON en el repositorio."
+            },
+            {
+              "title": "Cola y reintentos",
+              "text": "Los trabajos esperan en una cola en Supabase; el worker los recoge y llama a n8n. Los pasos fallidos se reintentan hasta cuatro veces y, si n8n se cae, no se pierde nada."
+            },
+            {
+              "title": "Validación y revisión",
+              "text": "Las comprobaciones suizas (CHE, IBAN, importes con tolerancia de 0,05 CHF, duplicados) son reglas fijas, y una persona aprueba cada documento antes de la exportación CSV."
+            },
+            {
+              "title": "Método",
+              "text": "Cada funcionalidad empieza como especificación y cada decisión queda en un ADR (15 hasta ahora). La seguridad por filas (RLS) se prueba automáticamente en CI, junto con pruebas E2E y un escaneo de la imagen del worker (Trivy). El MVP funciona solo con datos de prueba."
+            }
+          ]
+        }
       },
       "invoice-auto": {
         "title": "Invoice Auto",

@@ -2,6 +2,18 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/flowpilot-process-2026-12
+
+### Añadido
+- Sección «Cómo se construyó» (5 pasos, DE/EN/ES) en la página de detalle de FlowPilot AI: arquitectura híbrida, entorno local con Docker Desktop y Compose, cola y reintentos, validación y revisión, método (SDD, ADR, pruebas, Trivy). Datos tomados del repositorio público `flowpilot-ai` (ADR-0001, ADR-0008, `docker/README.md`, CI).
+- Soporte opcional `projects.items.<slug>.process` en la página de detalle; solo FlowPilot AI lo usa.
+- Pruebas: `tests/unit/flowpilot-process.spec.ts`, `tests/e2e/flowpilot-process.spec.ts`; spec y QA en `docs/`.
+
+### Decisiones del propietario
+- El proceso va como sección de la página de detalle (no página aparte).
+- Kubernetes/k3s no se menciona (en el repo es una fase 2 prevista, no implementada).
+- Sin incidentes de producción en el texto público.
+
 ## [Unreleased] — feat/portfolio-qr-2026-12
 
 ### Añadido

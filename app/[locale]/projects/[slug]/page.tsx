@@ -59,6 +59,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+interface ProcessStep { title: string; text: string }
+interface ProjectProcess { title: string; steps: ProcessStep[] }
+
+function parseProcess(raw: unknown, where: string): ProjectProcess {
+  const value = raw as Partial<ProjectProcess> | null;
+  const valid = typeof value?.title === "string" && Array.isArray(value.steps)
+    && value.steps.every((step) => typeof step?.title === "string" && typeof step?.text === "string");
+  if (!valid) throw new Error(`Invalid project process: ${where}`);
+  return value as ProjectProcess;
+}
+
 export default async function ProjectDetailPage({ params }: Props) {
   const { locale, project } = resolveProject(await params);
   setRequestLocale(locale);
@@ -74,6 +85,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   if (!Array.isArray(rawHighlights) || !rawHighlights.every((item): item is string => typeof item === "string")) {
     throw new Error(`Invalid project highlights: ${locale}/${project.slug}`);
   }
+  const process = t.has(`${project.slug}.process`) ? parseProcess(t.raw(`${project.slug}.process`), `${locale}/${project.slug}`) : null;
   const home = `/${locale}`;
   const path = `/projects/${project.slug}`;
   const canonical = `${SITE.url}${home}${path}`;
@@ -143,6 +155,22 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <ul data-project-highlights className="space-y-5">
                   {rawHighlights.map((highlight) => <li key={highlight} className="flex gap-3 text-base leading-relaxed text-muted"><CheckCircle size={20} className="mt-1 shrink-0 text-accent" />{highlight}</li>)}
                 </ul>
+                {process && (
+                  <div data-project-process className="mt-12 border-t border-line-strong pt-10">
+                    <h2 className="mb-6 text-2xl font-bold tracking-tight text-ink">{process.title}</h2>
+                    <ol className="space-y-6">
+                      {process.steps.map((step, index) => (
+                        <li key={step.title} className="flex gap-4">
+                          <span aria-hidden="true" className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-mono text-sm font-semibold text-accent-strong">{index + 1}</span>
+                          <div className="min-w-0">
+                            <h3 className="text-lg font-semibold text-ink">{step.title}</h3>
+                            <p className="mt-2 text-base leading-relaxed text-muted">{step.text}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
               </section>
               <section aria-labelledby="project-stack-title" className="min-w-0 rounded-2xl border border-line bg-raised p-6">
                 <h2 id="project-stack-title" className="mb-5 text-lg font-semibold text-ink">{ui("techStackLabel")}</h2>
