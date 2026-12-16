@@ -5,6 +5,7 @@ import { GitHub, LinkedIn, Mail, Phone, WhatsApp } from "@/components/ui/icons";
 import { ContactForm } from "@/components/features/contact/ContactForm";
 import { CopyEmail } from "@/components/features/contact/CopyEmail";
 import { CvDownload } from "@/components/features/contact/CvDownload";
+import { PortfolioQr } from "@/components/features/qr/PortfolioQr";
 
 /** Direct channels, the contact form and the CV download in one place. */
 export async function Contact({ locale }: { locale: string }) {
@@ -34,6 +35,7 @@ export async function Contact({ locale }: { locale: string }) {
             <div className="mt-4"><CopyEmail email={SITE.email} label={t("copy")} done={t("copied")} /></div>
           </div>
           <CvDownload locale={locale} />
+          <PortfolioQr locale={locale} />
         </div>
         <div className="order-1 lg:order-2"><ContactForm fallbackEmail={SITE.email} labels={{
           title: t("form_label"), name: t("form_name"), namePh: t("form_name_ph"), email: t("form_email"), emailPh: t("form_email_ph"),
