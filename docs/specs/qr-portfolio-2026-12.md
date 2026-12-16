@@ -34,3 +34,6 @@
 
 ## Fuera de alcance / acciones del propietario
 Borrar el perfil de Bold.pro, revisar idiomas y enlaces de LinkedIn, pedir a Google que actualice resultados, decidir el dominio antes de imprimir QR (hoy apunta a `vercel.app`; un dominio propio tiene coste y requiere aprobación).
+
+## Revisión de diseño (16 dic, aprobada por el propietario)
+Tarjeta pequeña de estilo sobrio suizo (filete de marca, logo, nombre y cargo, QR de 112 px, pie traducido, Compartir). Se recoge sola a los 12 s o al pasar ~80 % de la primera pantalla; el icono QR de la cabecera la reabre cuando se quiera (con foco en Cerrar y sin recogida automática). Sin botón «Acceder» (ya se está en la web) y sin descargas en la tarjeta (quedan en Contacto).

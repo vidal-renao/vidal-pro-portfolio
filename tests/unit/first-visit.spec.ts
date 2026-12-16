@@ -30,3 +30,13 @@ test("the card stays off the CV, print and privacy pages", () => {
   for (const p of ["/cv", "/cv/", "/print", "/privacy", "/print/x"]) expect(isQrExcludedPath(p)).toBe(true);
   for (const p of ["/", "/projects/helpdesk-ai", "/cvx", "/printer", "/privacy-extra"]) expect(isQrExcludedPath(p)).toBe(false);
 });
+
+import { RECEDE_AFTER_MS, shouldRecedeOnScroll } from "../../lib/first-visit";
+
+test("the auto-shown card recedes after a while or once the first screen has been scrolled past", () => {
+  expect(RECEDE_AFTER_MS).toBeGreaterThanOrEqual(8000);
+  expect(RECEDE_AFTER_MS).toBeLessThanOrEqual(15000);
+  expect(shouldRecedeOnScroll(0, 800)).toBe(false);
+  expect(shouldRecedeOnScroll(500, 800)).toBe(false);
+  expect(shouldRecedeOnScroll(700, 800)).toBe(true);
+});

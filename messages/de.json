@@ -771,7 +771,12 @@
       "title": "Portfolio",
       "caption": "Scannen, um das Portfolio zu öffnen",
       "alt": "QR-Code, der das Portfolio öffnet",
-      "close": "Schliessen"
+      "close": "Schliessen",
+      "role": "IT-Systeme & Full-Stack",
+      "share": "Teilen",
+      "copied": "Link kopiert",
+      "copyFailed": "Link konnte nicht kopiert werden",
+      "button": "QR-Code des Portfolios anzeigen"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten.",

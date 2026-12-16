@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Close, Download, Menu } from "@/components/ui/icons";
+import { Close, Download, Menu, QrCode } from "@/components/ui/icons";
+import { TOGGLE_QR_EVENT } from "@/components/features/qr/FirstVisitQr";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Flag } from "@/components/ui/Flag";
 
@@ -16,6 +17,8 @@ interface Props {
   labels: {
     cv: string; menu: string; close: string; language: string;
     skip: string; more: string; contact: string;
+    /** Label of the QR button; the button is omitted when absent. */
+    qr?: string;
   };
 }
 
@@ -251,6 +254,12 @@ export function SiteHeader({ locale, brand, sections, labels, sectionBasePath = 
             <a href={`${sectionBasePath}#contact`} className="cta-sw hidden min-h-11 items-center rounded-xl px-4 text-sm font-semibold text-white xl:inline-flex">
               {labels.contact}
             </a>
+            {labels.qr && (
+              <button type="button" data-qr-trigger onClick={() => window.dispatchEvent(new Event(TOGGLE_QR_EVENT))} aria-label={labels.qr} title={labels.qr}
+                className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.04] text-ink transition-colors hover:border-accent/50 hover:bg-accent/10">
+                <QrCode size={19} />
+              </button>
+            )}
             <button data-mobile-menu-trigger ref={menuTriggerRef} type="button" onClick={() => setOpen((value) => !value)}
               aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? labels.close : labels.menu}
               className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-white/[0.04] text-ink transition-colors hover:border-accent/50 hover:bg-accent/10 xl:hidden">

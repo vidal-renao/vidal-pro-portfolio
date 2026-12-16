@@ -24,3 +24,11 @@ export function claimFirstVisit(storage: Pick<Storage, "getItem" | "setItem"> | 
     return false;
   }
 }
+
+/** The auto-shown card steps aside after this long, so it never stays over the content. */
+export const RECEDE_AFTER_MS = 12000;
+
+/** True once the visitor has scrolled past most of the first screen. */
+export function shouldRecedeOnScroll(scrollY: number, viewportHeight: number): boolean {
+  return scrollY > viewportHeight * 0.8;
+}

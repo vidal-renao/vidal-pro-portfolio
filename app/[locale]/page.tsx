@@ -25,6 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const nav = await getTranslations({ locale, namespace: "ui.nav" });
   const scroll = await getTranslations({ locale, namespace: "ui.scroll" });
+  const qr = await getTranslations({ locale, namespace: "ui.firstVisit" });
   const projectTexts = await getTranslations({ locale, namespace: "projects.items" });
   const itemList = projectsItemList(locale, PROJECTS, (slug) => projectTexts(`${slug}.title`));
 
@@ -34,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         locale={locale}
         brand={SITE.shortName}
         sections={SECTIONS.map((s) => ({ id: s.id, label: nav(s.key) }))}
-        labels={{ cv: nav("cv"), menu: nav("menu"), close: nav("close"), language: nav("language"), skip: nav("skip"), more: nav("more"), contact: nav("contact") }}
+        labels={{ cv: nav("cv"), menu: nav("menu"), close: nav("close"), language: nav("language"), skip: nav("skip"), more: nav("more"), contact: nav("contact"), qr: qr("button") }}
       />
       <main id="main">
         <Hero locale={locale} />

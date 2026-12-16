@@ -32,12 +32,14 @@ for (const locale of ["en", "de", "es"]) {
 }
 
 test.describe("first-visit QR card", () => {
-  test("shows once, closes with Esc and the button, and does not come back", async ({ page }) => {
+  test("shows once, closes with Esc and does not come back", async ({ page }) => {
     await page.goto("/en");
     const card = page.locator("[data-first-visit-qr]");
     await expect(card).toHaveCount(0); // not in the server HTML
     await expect(card).toBeVisible({ timeout: 8000 });
     await expect(card.getByRole("img", { name: /QR/i })).toBeVisible();
+    await expect(card.getByText("Vidal Reñao")).toBeVisible();
+    await expect(card.getByRole("button", { name: "Share" })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(card).toHaveCount(0);
     await page.reload();
@@ -45,7 +47,65 @@ test.describe("first-visit QR card", () => {
     await expect(page.locator("[data-first-visit-qr]")).toHaveCount(0);
   });
 
-  test("the card fits the screen, keeps the QR at least 112 px and stays above the bottom bar", async ({ page }) => {
+  test("steps aside by itself after a while", async ({ page }) => {
+    await page.goto("/en");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await expect(card).toHaveCount(0, { timeout: 16000 });
+  });
+
+  test("steps aside when the first screen is scrolled past", async ({ page }) => {
+    await page.goto("/en");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.5));
+    await expect(card).toHaveCount(0);
+  });
+
+  test("the header QR button brings it back, with focus on Close, and toggles it", async ({ page }) => {
+    await page.goto("/de");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await card.getByRole("button", { name: "Schliessen" }).click();
+    await expect(card).toHaveCount(0);
+    const trigger = page.locator("[data-qr-trigger]");
+    await expect(trigger).toHaveAttribute("aria-label", "QR-Code des Portfolios anzeigen");
+    expect((await trigger.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(44);
+    await trigger.click();
+    await expect(card).toBeVisible();
+    await expect(card.getByRole("button", { name: "Schliessen" })).toBeFocused();
+    await page.waitForTimeout(13000); // opened by the visitor: it must stay
+    await expect(card).toBeVisible();
+    await trigger.click();
+    await expect(card).toHaveCount(0);
+  });
+
+  test("Share copies the link when there is no native share sheet", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.addInitScript(() => { Object.defineProperty(navigator, "share", { value: undefined, configurable: true }); });
+    await page.goto("/es");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await card.getByRole("button", { name: "Compartir" }).click();
+    await expect(card.getByRole("status")).toHaveText("Enlace copiado");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(SITE_URL);
+  });
+
+  test("Share uses the native share sheet when there is one", async ({ page }) => {
+    await page.addInitScript(() => {
+      (window as unknown as { __shared: unknown[] }).__shared = [];
+      Object.defineProperty(navigator, "share", { value: async (d: unknown) => { (window as unknown as { __shared: unknown[] }).__shared.push(d); }, configurable: true });
+    });
+    await page.goto("/en");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    await card.getByRole("button", { name: "Share" }).click();
+    const shared = await page.evaluate(() => (window as unknown as { __shared: { url: string }[] }).__shared);
+    expect(shared).toHaveLength(1);
+    expect(shared[0].url).toBe(SITE_URL);
+  });
+
+  test("the card is small, fits the screen, keeps the QR at least 112 px and stays above the bottom bar", async ({ page }) => {
     await page.goto("/en");
     const card = page.locator("[data-first-visit-qr]");
     await expect(card).toBeVisible({ timeout: 8000 });
@@ -55,17 +115,10 @@ test.describe("first-visit QR card", () => {
     expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
     expect(box.y).toBeGreaterThanOrEqual(0);
     expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+    expect(box.height).toBeLessThanOrEqual(vp.width < 768 ? 190 : 340);
     const qr = (await card.getByRole("img", { name: /QR/i }).boundingBox())!;
     expect(qr.width).toBeGreaterThanOrEqual(112);
     expect(Math.abs(qr.width - qr.height)).toBeLessThan(1);
-  });
-
-  test("the close button works", async ({ page }) => {
-    await page.goto("/de");
-    const card = page.locator("[data-first-visit-qr]");
-    await expect(card).toBeVisible({ timeout: 8000 });
-    await card.getByRole("button", { name: "Schliessen" }).click();
-    await expect(card).toHaveCount(0);
   });
 
   for (const path of ["/en/cv", "/en/privacy"]) {

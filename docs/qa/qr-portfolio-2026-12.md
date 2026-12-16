@@ -14,3 +14,7 @@ Entorno: clon en la nube, Node 22, build de producción local (`npm run build` +
 | E2E completo (regresión, 596 pruebas) | Verified: 536 pasan, 58 omitidas (las de proyecto no aplicable); 2 fallos por límite de peticiones (429) al repetir la batería en el mismo servidor; `contact-release-gate` pasa 22/22 con servidor limpio |
 | PageSpeed tras el despliegue | Pending |
 | Escaneo con un teléfono real | Pending (lo hace el propietario) |
+
+## Revisión de diseño (16 dic)
+- Unit 70/70 (nuevos: `share`, recogida). E2E del QR 34/34. Regresión completa: 548 OK, 0 fallos, 58 omitidas. typecheck, lint y build OK.
+- Revisión visual en 4 tamaños (390×844, 844×390, 1440×900, 320×568): cabe en pantalla en todos. Pending: comprobación en un móvil real y PageSpeed sobre la preview.
