@@ -12,7 +12,7 @@ export async function FirstVisitQrMount({ locale }: { locale: string }) {
       path={qrPathData(qr)}
       viewSize={qrViewSize(qr)}
       host={SITE.url.replace("https://", "")}
-      labels={{ title: t("title"), caption: t("caption"), alt: t("alt"), close: t("close"), open: t("open"), bar: t("bar") }}
+      labels={{ title: t("title"), caption: t("caption"), alt: t("alt"), close: t("close") }}
     />
   );
 }

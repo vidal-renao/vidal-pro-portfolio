@@ -771,9 +771,7 @@
       "title": "Portfolio",
       "caption": "Scannen, um das Portfolio zu öffnen",
       "alt": "QR-Code, der das Portfolio öffnet",
-      "close": "Schliessen",
-      "open": "QR-Code des Portfolios öffnen",
-      "bar": "QR-Code"
+      "close": "Schliessen"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten.",

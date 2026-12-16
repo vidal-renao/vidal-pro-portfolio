@@ -10,7 +10,7 @@
 - Sin niveles de idioma en lo público: solo Deutsch · English · Español. Los niveles quedan solo en los CV (PDF/Word/vista de impresión). El nivel del curso ECAP (B2.1/B2.2) también solo en CV.
 - Solo 3 enlaces públicos de perfil: portfolio, LinkedIn y GitHub. Bold.pro no debe aparecer.
 - `/api/career-profile` (JobPilot) no cambia (schemaVersion 1).
-- Móvil (delegado): barra compacta sin QR que lo abre al pulsar; en ≥ 768 px, tarjeta con el QR.
+- Móvil (revisado 16 dic): en lugar de barra compacta, tarjeta abierta adaptada al tamaño (hoja inferior sobre la barra fija en móvil; esquina inferior derecha desde 768 px; el QR se reduce en pantallas bajas).
 
 ## Requisitos
 | ID | Requisito | Verificación |

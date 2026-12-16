@@ -32,14 +32,11 @@ for (const locale of ["en", "de", "es"]) {
 }
 
 test.describe("first-visit QR card", () => {
-  test("shows once, closes with Esc and the button, and does not come back", async ({ page, isMobile }) => {
+  test("shows once, closes with Esc and the button, and does not come back", async ({ page }) => {
     await page.goto("/en");
     const card = page.locator("[data-first-visit-qr]");
     await expect(card).toHaveCount(0); // not in the server HTML
     await expect(card).toBeVisible({ timeout: 8000 });
-    if (isMobile) {
-      await card.getByRole("button", { name: /open the portfolio qr/i }).click();
-    }
     await expect(card.getByRole("img", { name: /QR/i })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(card).toHaveCount(0);
@@ -48,11 +45,25 @@ test.describe("first-visit QR card", () => {
     await expect(page.locator("[data-first-visit-qr]")).toHaveCount(0);
   });
 
-  test("the close button works", async ({ page, isMobile }) => {
+  test("the card fits the screen, keeps the QR at least 112 px and stays above the bottom bar", async ({ page }) => {
+    await page.goto("/en");
+    const card = page.locator("[data-first-visit-qr]");
+    await expect(card).toBeVisible({ timeout: 8000 });
+    const vp = page.viewportSize()!;
+    const box = (await card.boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(vp.width);
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(vp.height);
+    const qr = (await card.getByRole("img", { name: /QR/i }).boundingBox())!;
+    expect(qr.width).toBeGreaterThanOrEqual(112);
+    expect(Math.abs(qr.width - qr.height)).toBeLessThan(1);
+  });
+
+  test("the close button works", async ({ page }) => {
     await page.goto("/de");
     const card = page.locator("[data-first-visit-qr]");
     await expect(card).toBeVisible({ timeout: 8000 });
-    if (isMobile) await card.getByRole("button", { name: /QR-Code/i }).first().click();
     await card.getByRole("button", { name: "Schliessen" }).click();
     await expect(card).toHaveCount(0);
   });

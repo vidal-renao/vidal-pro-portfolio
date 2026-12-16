@@ -6,7 +6,7 @@ Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
 ### Añadido
 - QR del portfolio en Contacto (DE/EN/ES) con pie traducido y descargas SVG y PNG (≥ 1024 px), generado en el servidor con `qrcode` 1.5.4.
-- Tarjeta con el QR en la primera visita (marca local `vidal-qr-seen-v1`, se cierra con botón y Esc, no aparece en `/cv`, `/print` ni `/privacy`); en móvil, barra compacta que abre el QR.
+- Tarjeta con el QR en la primera visita (marca local `vidal-qr-seen-v1`, se cierra con botón y Esc, no aparece en `/cv`, `/print` ni `/privacy`); en móvil, tarjeta adaptada al tamaño (hoja inferior en móvil, esquina en pantallas anchas).
 - Pruebas: `tests/unit/qr.spec.ts`, `first-visit.spec.ts`, `public-languages.spec.ts`, `tests/e2e/portfolio-qr.spec.ts`; spec y QA en `docs/`.
 
 ### Cambiado
