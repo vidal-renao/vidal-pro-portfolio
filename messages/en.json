@@ -266,7 +266,32 @@
           "Deterministic Swiss validation (CHE UID, IBAN, amounts with a 0.05 CHF tolerance, duplicates) and mandatory human approval before the CSV export",
           "Multi-tenant with Row Level Security, HMAC-signed webhooks, a job queue with retries and category suggestions from embeddings (pgvector)",
           "MVP live with test data; 15 ADRs, CI with RLS tests, E2E tests and a Trivy scan of the worker image"
-        ]
+        ],
+        "process": {
+          "title": "How it was built",
+          "steps": [
+            {
+              "title": "Architecture",
+              "text": "The app on Vercel receives each document, checks its signature, validates it and stores it in Supabase. n8n only chains the steps by calling the API: it starts from an execution id, never from the document, and holds no keys."
+            },
+            {
+              "title": "Local environment",
+              "text": "Docker Desktop and Docker Compose run n8n, a Postgres database for n8n and the worker. A bootstrap script creates the credentials and imports the workflows, which are versioned as JSON in the repository."
+            },
+            {
+              "title": "Queue and retries",
+              "text": "Jobs wait in a queue in Supabase; the worker picks them up and calls n8n. Failed steps are retried up to four times, and if n8n goes down nothing is lost."
+            },
+            {
+              "title": "Validation and review",
+              "text": "The Swiss checks (CHE UID, IBAN, amounts with a 0.05 CHF tolerance, duplicates) run as fixed rules, and a person approves every document before the CSV export."
+            },
+            {
+              "title": "Method",
+              "text": "Each feature starts as a specification and each decision is recorded as an ADR (15 so far). Row Level Security is tested automatically in CI, alongside end-to-end tests and an image scan of the worker (Trivy). The MVP runs on test data only."
+            }
+          ]
+        }
       },
       "invoice-auto": {
         "title": "Invoice Auto",
