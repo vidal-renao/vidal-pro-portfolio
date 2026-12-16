@@ -6,6 +6,7 @@ import { geistSans } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE } from "@/content/site";
+import { FirstVisitQrMount } from "@/components/features/qr/FirstVisitQrMount";
 import "@/app/globals.css";
 
 const BASE_URL = SITE.url;
@@ -128,6 +129,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(locale, degreeNames)).replace(/</g, "\\u003c") }} />
         {children}
+        <FirstVisitQrMount locale={locale} />
         {/* Cookie-free visit statistics; production deployments only, so previews, CI and local runs send nothing. */}
         {process.env.VERCEL_ENV === "production" && <Analytics />}
       </body>

@@ -94,7 +94,7 @@
     "asir_issuer": "Higher vocational training",
     "asir_year": "2014",
     "asir_meaning": "Systems and networks from the ground up",
-    "german_course_title": "German standard course B2.1/B2.2",
+    "german_course_title": "German standard course",
     "german_course_issuer": "ECAP Basel",
     "german_course_year": "2026",
     "german_course_meaning": "Course confirmation (Kursbestätigung), 80 lessons"
@@ -371,6 +371,11 @@
     "availability": "Immediately Available · Switzerland & Liechtenstein",
     "copy": "Copy Email",
     "copied": "Copied!",
+    "qr_title": "Portfolio QR code",
+    "qr_caption": "Scan to open the portfolio",
+    "qr_alt": "QR code that opens the portfolio",
+    "qr_download_svg": "SVG",
+    "qr_download_png": "PNG",
     "form_label": "Send a message",
     "form_name": "Name",
     "form_name_ph": "Your name",
@@ -627,7 +632,7 @@
       },
       {
         "heading": "Cookies and storage",
-        "body": "The site stores one functional cookie that remembers the language you chose. It does not identify you. No tracking cookies are used."
+        "body": "The site stores one functional cookie that remembers the language you chose. It does not identify you. No tracking cookies are used. The first-visit QR card is remembered with one local flag in your browser (no cookie, never sent to a server)."
       },
       {
         "heading": "Fonts and external links",
@@ -761,6 +766,14 @@
     },
     "contact": {
       "cv": "Download CV"
+    },
+    "firstVisit": {
+      "title": "Portfolio",
+      "caption": "Scan to open the portfolio",
+      "alt": "QR code that opens the portfolio",
+      "close": "Close",
+      "open": "Open the portfolio QR code",
+      "bar": "QR code"
     },
     "footer": {
       "rights": "All rights reserved.",

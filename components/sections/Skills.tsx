@@ -2,10 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { Section } from "@/components/ui/Section";
 import { Code, Languages, Server } from "@/components/ui/icons";
 import { PILLAR } from "@/components/ui/pillar";
+import { publicLanguages } from "@/lib/public-languages";
 
 interface Area { area: string; detail: string }
 interface FullstackArea extends Area { pillar: "software" | "systems" }
-interface Language { id: string; lang: string; level: string }
+interface Language { id: string; lang: string }
 
 /**
  * Skills grouped by pillar, straight from the CV data so the page and both CVs never disagree:
@@ -21,7 +22,8 @@ export async function Skills({ locale }: { locale: string }) {
     { id: "systems", pillar: PILLAR.systems, Icon: Server, title: ui("groups.systems"), areas: cvSystems.raw("knowledge") as Area[] },
     { id: "software", pillar: PILLAR.software, Icon: Code, title: ui("groups.software"), areas: (cv.raw("knowledge") as FullstackArea[]).filter((a) => a.pillar === "software") },
   ];
-  const languages = cv.raw("languages") as Language[];
+  // Public page: only the three working languages, without levels (levels stay in the CVs).
+  const languages = publicLanguages(cv.raw("languages") as Language[]);
   return (
     <Section id="skills" label={ui("label")} title={ui("title")} subtitle={ui("subtitle")}>
       {groups.map((group) => (
@@ -64,7 +66,7 @@ export async function Skills({ locale }: { locale: string }) {
           <ul className="mt-4 flex flex-col gap-3 border-t border-line pt-5">
             {languages.map((l) => (
               <li key={l.id} className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="text-ink">{l.lang}</span><span className="text-right text-sm text-muted">{l.level}</span>
+                <span className="text-ink">{l.lang}</span>
               </li>
             ))}
           </ul>

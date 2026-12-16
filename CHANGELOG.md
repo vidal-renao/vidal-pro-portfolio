@@ -2,6 +2,18 @@
 
 Formato basado en Keep a Changelog. Sin versión publicada aún para esta rama.
 
+## [Unreleased] — feat/portfolio-qr-2026-12
+
+### Añadido
+- QR del portfolio en Contacto (DE/EN/ES) con pie traducido y descargas SVG y PNG (≥ 1024 px), generado en el servidor con `qrcode` 1.5.4.
+- Tarjeta con el QR en la primera visita (marca local `vidal-qr-seen-v1`, se cierra con botón y Esc, no aparece en `/cv`, `/print` ni `/privacy`); en móvil, barra compacta que abre el QR.
+- Pruebas: `tests/unit/qr.spec.ts`, `first-visit.spec.ts`, `public-languages.spec.ts`, `tests/e2e/portfolio-qr.spec.ts`; spec y QA en `docs/`.
+
+### Cambiado
+- La web pública lista solo Deutsch · English · Español, sin niveles; los niveles siguen en los CV.
+- La credencial pública del curso de alemán ya no muestra B2.1/B2.2 (sigue en los CV).
+- `/privacy` (DE/EN/ES) menciona la marca local de la tarjeta QR.
+
 ## [Unreleased] — feat/cv-generator-word (PR C, SPEC-CV-GEN-001)
 
 ### Añadido

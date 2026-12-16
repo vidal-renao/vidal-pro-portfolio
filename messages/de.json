@@ -94,7 +94,7 @@
     "asir_issuer": "Höhere Berufsbildung",
     "asir_year": "2014",
     "asir_meaning": "Systeme und Netzwerke von Grund auf",
-    "german_course_title": "Deutsch Standardkurs B2.1/B2.2",
+    "german_course_title": "Deutsch-Standardkurs",
     "german_course_issuer": "ECAP Basel",
     "german_course_year": "2026",
     "german_course_meaning": "Kursbestätigung, 80 Lektionen"
@@ -371,6 +371,11 @@
     "availability": "Sofort Verfügbar · Schweiz & Liechtenstein",
     "copy": "E-Mail kopieren",
     "copied": "Kopiert!",
+    "qr_title": "QR-Code zum Portfolio",
+    "qr_caption": "Scannen, um das Portfolio zu öffnen",
+    "qr_alt": "QR-Code, der das Portfolio öffnet",
+    "qr_download_svg": "SVG",
+    "qr_download_png": "PNG",
     "form_label": "Nachricht senden",
     "form_name": "Name",
     "form_name_ph": "Ihr Name",
@@ -627,7 +632,7 @@
       },
       {
         "heading": "Cookies und Speicher",
-        "body": "Die Website speichert ein funktionales Cookie, das die gewählte Sprache merkt. Es identifiziert Sie nicht. Es werden keine Tracking-Cookies verwendet."
+        "body": "Die Website speichert ein funktionales Cookie, das die gewählte Sprache merkt. Es identifiziert Sie nicht. Es werden keine Tracking-Cookies verwendet. Dass die QR-Karte beim ersten Besuch gezeigt wurde, merkt sich ein lokaler Eintrag in Ihrem Browser (kein Cookie, wird nie an einen Server gesendet)."
       },
       {
         "heading": "Schriften und externe Links",
@@ -761,6 +766,14 @@
     },
     "contact": {
       "cv": "Lebenslauf herunterladen"
+    },
+    "firstVisit": {
+      "title": "Portfolio",
+      "caption": "Scannen, um das Portfolio zu öffnen",
+      "alt": "QR-Code, der das Portfolio öffnet",
+      "close": "Schliessen",
+      "open": "QR-Code des Portfolios öffnen",
+      "bar": "QR-Code"
     },
     "footer": {
       "rights": "Alle Rechte vorbehalten.",

@@ -94,7 +94,7 @@
     "asir_issuer": "Formación Profesional de Grado Superior",
     "asir_year": "2014",
     "asir_meaning": "Sistemas y redes desde la base",
-    "german_course_title": "Curso estándar de alemán B2.1/B2.2",
+    "german_course_title": "Curso estándar de alemán",
     "german_course_issuer": "ECAP Basel",
     "german_course_year": "2026",
     "german_course_meaning": "Confirmación de curso (Kursbestätigung), 80 lecciones"
@@ -371,6 +371,11 @@
     "availability": "Disponible Inmediatamente · Suiza & Liechtenstein",
     "copy": "Copiar Email",
     "copied": "¡Copiado!",
+    "qr_title": "Código QR del portfolio",
+    "qr_caption": "Escanea para abrir el portfolio",
+    "qr_alt": "Código QR que abre el portfolio",
+    "qr_download_svg": "SVG",
+    "qr_download_png": "PNG",
     "form_label": "Enviar un mensaje",
     "form_name": "Nombre",
     "form_name_ph": "Tu nombre",
@@ -627,7 +632,7 @@
       },
       {
         "heading": "Cookies y almacenamiento",
-        "body": "El sitio guarda una cookie funcional que recuerda el idioma elegido. No te identifica. No se usan cookies de seguimiento."
+        "body": "El sitio guarda una cookie funcional que recuerda el idioma elegido. No te identifica. No se usan cookies de seguimiento. Que la tarjeta QR de la primera visita ya se mostró se recuerda con un único dato local en tu navegador (no es una cookie y nunca se envía a un servidor)."
       },
       {
         "heading": "Tipografías y enlaces externos",
@@ -761,6 +766,14 @@
     },
     "contact": {
       "cv": "Descargar CV"
+    },
+    "firstVisit": {
+      "title": "Portfolio",
+      "caption": "Escanea para abrir el portfolio",
+      "alt": "Código QR que abre el portfolio",
+      "close": "Cerrar",
+      "open": "Abrir el código QR del portfolio",
+      "bar": "Código QR"
     },
     "footer": {
       "rights": "Todos los derechos reservados.",
